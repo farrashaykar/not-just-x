@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, utimesSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { sweepStaleEvalTemps } from "../evals/compare/run.mjs";
 import { rates, steady, summary, worse } from "../evals/summary.mjs";
 import { evalCases, folders, globMatch, judgeGraders, judgeList, judgePrompt, patternGraders, skillState } from "../evals/run.mjs";
 import behaviour from "../evals/cases/behaviour.mjs";
@@ -67,6 +70,17 @@ test("skill calls are found and failed skill calls are told apart", () => {
   assert.deepEqual(skillState([call, ok]), { called: 1, loaded: 1, failed: 0 });
   assert.deepEqual(skillState([call, bad]), { called: 1, loaded: 0, failed: 1 });
   assert.deepEqual(skillState([{ type: "assistant", message: { content: [{ type: "tool_use", id: "t3", name: "Skill", input: { skill: "other" } }] } }]).called, 0);
+});
+test("stale eval temp folders are swept without touching active runs or other temp data", () => {
+  const root = mkdtempSync(join(tmpdir(), "njx-sweep-test-"));
+  try {
+    const old = new Date(Date.now() - 2 * 60 * 60 * 1000), fresh = new Date();
+    for (const name of ["claude-eval-old123", "njx-compare-old123", "other-old-dir"]) { mkdirSync(join(root, name)); utimesSync(join(root, name), old, old); }
+    for (const name of ["claude-eval-fresh123", "other-old123"]) { mkdirSync(join(root, name)); utimesSync(join(root, name), fresh, fresh); }
+    assert.equal(sweepStaleEvalTemps(root, 60 * 60 * 1000, Date.now()), 2);
+    assert.ok(!existsSync(join(root, "claude-eval-old123")) && !existsSync(join(root, "njx-compare-old123")));
+    assert.ok(existsSync(join(root, "claude-eval-fresh123")) && existsSync(join(root, "other-old123")) && existsSync(join(root, "other-old-dir")));
+  } finally { rmSync(root, { recursive: true, force: true }); }
 });
 test("keep patterns and judge checks become named graders", () => {
   assert.deepEqual(patternGraders("We sold 15 seats in October.", ["\\b15\\b", "November"]).map((g) => [g.name, g.passed]), [["keep-1", true], ["keep-2", false]]);

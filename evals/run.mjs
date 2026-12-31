@@ -15,7 +15,7 @@ import { isMain } from "../skills/not-just-x/scripts/cli.mjs";
 import behaviour from "./cases/behaviour.mjs";
 import trigger from "./cases/trigger.mjs";
 import { summary } from "./summary.mjs";
-import { EDITOR, askModel, hash, opencodeCall, opencodeDefaultModel, versionOf } from "./compare/run.mjs";
+import { EDITOR, askModel, hash, opencodeCall, opencodeDefaultModel, sweepStaleEvalTemps, versionOf } from "./compare/run.mjs";
 
 const HERE = import.meta.dirname, ROOT = join(HERE, ".."), OUT = join(HERE, "generated"), SKILL_DIR = join(ROOT, "skills/not-just-x");
 const yaml = (v) => JSON.stringify(v), SKILL_RE = '"skill"\\s*:\\s*"(?:[\\w-]+:)?not-just-x"';
@@ -184,6 +184,7 @@ async function runOpencode({ set, lang, pattern, model, judgeModel, runs, jobs, 
 }
 
 if (isMain(import.meta.url)) {
+  sweepStaleEvalTemps();
   const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : process.argv[i + 1]; };
   const positive = (name, fallback) => { const raw = arg(name, fallback), n = Number(raw); if (!Number.isFinite(n) || n <= 0) throw new Error(`--${name} must be a positive number, got: ${raw}`); return n; };
   const positiveInt = (name, fallback) => { const raw = arg(name, fallback), n = Number(raw); if (!Number.isInteger(n) || n < 1) throw new Error(`--${name} must be a positive integer, got: ${raw}`); return n; };

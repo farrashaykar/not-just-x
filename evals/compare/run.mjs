@@ -138,6 +138,29 @@ async function gateway(prompt, args, minutes) {
   const end = { type: "result", subtype: "success", is_error: false, result: content, structured_output: structured, duration_ms: Date.now() - started, total_cost_usd: u.cost ?? u.market_cost ?? 0, num_turns: 1, usage: { input_tokens: u.prompt_tokens ?? 0, output_tokens: u.completion_tokens ?? 0, cache_creation_input_tokens: u.cache_creation_input_tokens ?? 0, cache_read_input_tokens: u.prompt_tokens_details?.cached_tokens ?? 0 } };
   return { raw: text, events: [end], end, broken: null };
 }
+// Eval runs create temp dirs (claude-eval-*, njx-*) under the OS temp dir; interrupted runs can leak them.
+// Large leaks can stall Windows logon, so at startup remove only our own stale prefixes; active runs are younger than maxAgeMs.
+export function sweepStaleEvalTemps(root = tmpdir(), maxAgeMs = 60 * 60 * 1000, now = Date.now()) {
+  let removed = 0;
+  for (const name of readdirSync(root)) {
+    if (!/^(?:claude-eval-|njx-)/.test(name)) continue;
+    const path = join(root, name);
+    try {
+      const st = statSync(path); if (!st.isDirectory() || now - st.mtimeMs < maxAgeMs) continue;
+      rmSync(path, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
+      if (!existsSync(path)) removed++;
+    } catch {}
+  }
+  return removed;
+}
+// Delete the sessions an eval call created in the shared OpenCode database, so repeated runs do not bloat it.
+function cleanupOpencodeSessions(cwd, ocEnv) {
+  try {
+    const r = spawnSync("opencode", ["session", "list", "--format", "json", "-n", "20"], { cwd, env: ocEnv, encoding: "utf8", shell: true, timeout: 20000 });
+    const list = JSON.parse(r.stdout || "[]");
+    for (const s of Array.isArray(list) ? list : []) if (s?.id) spawnSync("opencode", ["session", "delete", s.id], { cwd, env: ocEnv, encoding: "utf8", shell: true, timeout: 20000 });
+  } catch {}
+}
 // An edit run through OpenCode: `opencode run` in the temp folder, with shell, web, subagents and every skill except the arm's own switched off, then translated to the event shape the rest of this file reads.
 export function opencodeCall(prompt, args, cwd, minutes) {
   const spec = modelSpec(flag(args, "--model") ?? EDITOR), selector = spec.selector + (spec.variant ? `#${spec.variant}` : ""), started = Date.now(), skills = existsSync(join(cwd, ".claude/skills")) ? readdirSync(join(cwd, ".claude/skills")) : [];
@@ -176,6 +199,7 @@ export function opencodeCall(prompt, args, cwd, minutes) {
       const answer = lastTextMsg ? [...texts.get(lastTextMsg).values()].join("\n\n") : "";
       const end = { type: "result", subtype: "success", is_error: false, result: answer, duration_ms: Date.now() - started, total_cost_usd: cost, num_turns: steps, usage: { input_tokens: inT, output_tokens: outT, cache_creation_input_tokens: cW, cache_read_input_tokens: cR } };
       const broken = late ? `stopped after ${minutes} minutes` : forbidden.size ? `used forbidden tool: ${[...forbidden].join(", ")}` : sawError ? sawError : !steps ? String(err || "no result").slice(0, 200) : null;
+      cleanupOpencodeSessions(cwd, ocEnv);
       done({ raw: out, events, end, broken });
     });
     p.stdin.end(prompt);
@@ -205,6 +229,7 @@ function opencodeJson(prompt, args, minutes) {
       let structured; try { structured = JSON.parse(answer); } catch { const m = answer.match(/\{[\s\S]*\}/); if (m) try { structured = JSON.parse(m[0]); } catch {} }
       const end = { type: "result", subtype: "success", is_error: false, result: answer, structured_output: structured, duration_ms: Date.now() - started, total_cost_usd: cost, num_turns: steps, usage: { input_tokens: inT, output_tokens: outT, cache_creation_input_tokens: cW, cache_read_input_tokens: cR } };
       const broken = late ? `stopped after ${minutes} minutes` : sawError ? sawError : !steps ? String(err || "no result").slice(0, 200) : null;
+      cleanupOpencodeSessions(cwd, ocEnv);
       try { rmSync(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch {}
       done({ raw: out, events: [end], end, broken });
     });
@@ -268,6 +293,7 @@ export function saved(task, arm) {
 }
 
 if (isMain(import.meta.url)) {
+  sweepStaleEvalTemps();
   const jobsRaw = arg("jobs", "2"), jobs = Number(jobsRaw);
   if (!Number.isInteger(jobs) || jobs < 1) throw new Error(`--jobs must be a positive integer, got: ${jobsRaw}`);
   if (!process.argv.includes("--list") && (process.argv.includes("--fresh") || !existsSync(FROZEN))) { rmSync(FROZEN, { recursive: true, force: true }); cpSync(OWN, FROZEN, { recursive: true }); }

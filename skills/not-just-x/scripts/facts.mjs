@@ -128,7 +128,8 @@ const FR_WEEKDAYS = "[Ll]undi|[Mm]ardi|[Mm]ercredi|[Jj]eudi|[Vv]endredi|[Ss]amed
 // days ("the 12th", "tanggal 12", "12 日") are "day 12" so a day cannot silently turn into a month.
 // Korean dates use 년/월/일, and French dates use weekday names or day + month + optional year.
 const DATE_WORDS = new RegExp(
-  `(?<![\\p{L}\\p{N}])(?:January|February|March|April|May(?![ \\t]+(?:I|we|you|he|she|it|they|there|this|that|be|have|need|want|seem|sound|look|feel|become)\\b)|June|July|August|September|October|November|December|Januari|Februari|Maret|Mei|Juni|Juli|Agustus|Oktober|Desember|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)(?![\\p{L}\\p{N}])` +
+  `(?<![\\p{L}\\p{N}])\\d{4}[-/]\\d{1,2}[-/]\\d{1,2}(?![\\p{L}\\p{N}])` +
+  `|(?<![\\p{L}\\p{N}])(?:January|February|March|April|May(?![ \\t]+(?:I|we|you|he|she|it|they|there|this|that|be|have|need|want|seem|sound|look|feel|become)\\b)|June|July|August|September|October|November|December|Januari|Februari|Maret|Mei|Juni|Juli|Agustus|Oktober|Desember|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)(?![\\p{L}\\p{N}])` +
   `|(?:上|下|这|本)?(?:星期|周|礼拜)[一二三四五六日天]` +
   `|(?:(?:\\d{4})\\s*年\\s*)?\\d{1,2}\\s*月(?:\\s*\\d{1,2}\\s*[日号號])?` +
   `|(?:(?:\\d{4})\\s*년\\s*)?\\d{1,2}\\s*월(?:\\s*\\d{1,2}\\s*일)?` +
@@ -143,6 +144,11 @@ const DATE_WORDS = new RegExp(
 const DAY_WORDS = /(?<![\p{L}\p{N}])\d{1,2}(?:st|nd|rd|th)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])(?:[Tt]anggal|[Tt]gl\.?)\s*\d{1,2}(?!\d)|\d{1,2}\s*[日号號]/gu;
 function canonDate(raw, after = "") {
   const s = raw.replace(/\s+/g, " ").trim();
+  const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+  if (iso) {
+    const month = Number(iso[2]), day = Number(iso[3]);
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) return `${iso[1]} year month ${month} day ${day}`;
+  }
   const ko = s.replace(/년/g, "年").replace(/월/g, "月").replace(/일/g, "日");
   if (/[月日号號]/.test(ko)) {
     const compact = ko.replace(/\s+/g, "").replace(/[号號]/g, "日");
@@ -233,6 +239,58 @@ const CJK_CERTAINTY = {
   role: /负责|领导|管理|带领|主持/g,
   negation: /没有|不是|不会|不能|不要|不用|不得|未曾|并未|无法|并非|禁止|避免|缺乏|缺少|没(?!有|错)|不(?!过|错|少|断|仅|只|但|论|管|光|久|同|如|妨|愧)|未(?!来|必)|无(?!论|数|比|尽)|非(?!常|凡)/g,
 };
+const bounded = (list) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, "giu");
+const POLARITY = [
+  { pos: bounded("approv(?:e|es|ed|ing|al|als)|accept(?:s|ed|ing|ance)?|endors(?:e|es|ed|ing|ement)"), neg: bounded("reject(?:s|ed|ing|ion|ions)?|refus(?:e|es|ed|ing|al)|oppos(?:e|es|ed|ing|ition)") },
+  { pos: bounded("allow(?:s|ed|ing)?|permit(?:s|ted|ting)?|permitted"), neg: bounded("forbid(?:s|den|ding)?|forbade|prohibit(?:s|ed|ing|ion)?|ban(?:s|ned|ning)?") },
+  { pos: bounded("includ(?:e|es|ed|ing|ion)|include"), neg: bounded("exclud(?:e|es|ed|ing|ion)|exclude") },
+  { pos: bounded("increas(?:e|es|ed|ing)|ris(?:e|es|ing|en)|rose|rais(?:e|es|ed|ing)|grow(?:s|ing)?|grew|grown"), neg: bounded("decreas(?:e|es|ed|ing)|fall(?:s|ing)?|fell|fallen|drop(?:s|ped|ping)?|lower(?:s|ed|ing)?|reduc(?:e|es|ed|ing|tion)") },
+  { pos: bounded("win(?:s|ning)?|won"), neg: bounded("los(?:e|es|ing|t)") },
+  { pos: bounded("open(?:s|ed|ing)?"), neg: bounded("clos(?:e|es|ed|ing)") },
+  { pos: bounded("agree(?:s|d|ing|ment)?"), neg: bounded("disagree(?:s|d|ing|ment)?|oppos(?:e|es|ed|ing|ition)") },
+  { pos: bounded("confirm(?:s|ed|ing|ation)?"), neg: bounded("den(?:y|ies|ied|ying|ial)") },
+  { pos: bounded("enabl(?:e|es|ed|ing)|active"), neg: bounded("disabl(?:e|es|ed|ing)|inactive") },
+  { pos: bounded("pass(?:es|ed|ing)?"), neg: bounded("fail(?:s|ed|ing|ure)?") },
+  { pos: bounded("setuju|menyetujui|disetujui|terima|menerima|diterima|izin|mengizinkan|diizinkan"), neg: bounded("tolak|menolak|ditolak|larang|melarang|dilarang|naik|meningkat|menaikkan|turun|menurun|menurunkan") },
+  { pos: bounded("buka|membuka|dibuka|lulus|lolos|aktif|benar"), neg: bounded("tutup|menutup|ditutup|gagal|nonaktif|salah") },
+  { pos: bounded("approuv(?:e|es|é|ée|és|ées|er)|accept(?:e|es|é|ée|és|ées|er)|autoris(?:e|es|é|ée|és|ées|er)|augment(?:e|es|é|ée|és|ées|er)|ouvr(?:e|es|ert|erte|er)|gagn(?:e|es|é|ée|er)|réuss(?:i|it|ie|ir)|actif|vrai"), neg: bounded("rejet(?:e|es|é|ée|és|ées|er)|refus(?:e|es|é|ée|és|ées|er)|interdi(?:t|te|s|tes|re)|diminu(?:e|es|é|ée|er)|baiss(?:e|es|é|ée|er)|ferm(?:e|es|é|ée|er)|perd(?:u|ue|us|ues|re)|échou(?:e|es|é|ée|er)|inactif|faux") },
+];
+const POLARITY_CJK = [
+  { pos: /批准|接受|允许|增加|上升|提高|开始|成功|同意|确认|启用|打开/g, neg: /拒绝|禁止|减少|下降|降低|停止|失败|反对|否认|禁用|关闭/g },
+  { pos: /承認|受け入れ|許可|増加|上昇|開始|成功|賛成|確認|有効|開く/g, neg: /拒否|禁止|減少|下降|停止|失敗|反対|否認|無効|閉じる/g },
+  { pos: /승인|수락|허용|증가|상승|시작|성공|찬성|확인|활성|열다/g, neg: /거부|거절|금지|감소|하락|중지|실패|반대|부인|비활성|닫다/g },
+];
+const FUTURE = [
+  /(?<![\p{L}\p{N}-])(?:will|shall|gonna|going to|\p{L}+['’]ll)(?![\p{L}\p{N}-])/giu,
+  /(?<![\p{L}\p{N}-])(?:akan|bakal)(?![\p{L}\p{N}-])/giu,
+  /(?:将要|将会|即将)/gu,
+  /(?:予定|つもり)/gu,
+  /(?<![\p{L}\p{N}-])예정(?![\p{L}\p{N}-])/gu,
+];
+const COMPLETED = [
+  /(?<![\p{L}\p{N}-])(?:has|have|had)\s+(?:\p{L}{3,}ed|been|done|gone|known|seen|taken|given|written|made|built|paid|sent|held|sold|told|found|kept|left|met|run|begun|become|come|brought|bought|caught|chosen|driven|eaten|fallen|felt|fought|forgotten|gotten|grown|heard|hidden|hit|hurt|laid|led|lent|let|lain|lost|meant|put|read|ridden|rung|risen|said|shaken|shown|shut|sung|sunk|sat|slept|spoken|spent|stood|stolen|stuck|struck|sworn|swept|swum|taught|torn|thought|thrown|understood|woken|worn|won)(?![\p{L}\p{N}-])/giu,
+  /(?<![\p{L}\p{N}-])(?:sudah|telah)(?![\p{L}\p{N}-])/giu,
+  /(?:已经|已(?=[\p{Script=Han}]))/gu,
+];
+const matchesOf = (re, text) => [...text.matchAll(new RegExp(re.source, re.flags.includes("g") ? re.flags : `${re.flags}g`))].map((m) => m[0].toLowerCase());
+const NAME_STOP = new Set("the this that these those we they he she it i you our their his her its my your a an and or but in on at for with from by as if when while after before however meanwhile yet so then there here what who which why how also some many most all no not new kami kita mereka dia ini itu para semua namun tetapi tapi karena jika saat setelah sebelum dalam pada di ke dari yang untuk dengan sebagai oleh adalah akan sudah telah le la les un une des ce cette ces nous vous ils elles il elle mais dans pour avec sur par en au aux du de et ou si quand après avant cependant toutefois néanmoins comme on cela ceux".split(/\s+/));
+const ACTOR_DETERMINERS = new Set("the a an this that these those our my their his her its your some many several most all each every no one two three le la les un une des ce cette ces mon ma mes notre nos votre vos leur leurs plusieurs certains chaque aucun para semua seorang seekor sebuah itu ini".split(/\s+/));
+const ACTOR_PRONOUNS = new Set("it he she they we you i this that these those there here one someone everyone nobody somebody who what which kami kita mereka dia saya anda nous vous ils elles il elle on ce cela ceux".split(/\s+/));
+const ACTOR_SKIP = new Set("in on at after before during while when if although though because however meanwhile today yesterday tomorrow en dans sur après avant quand si mais cependant toutefois puis alors di pada ke dari setelah sebelum ketika jika tetapi namun karena untuk dengan sebagai oleh dalam hari ini itu kemarin besok sekarang kemudian lalu juga dan atau tapi yang".split(/\s+/));
+const ACTOR_VERBS = new Set("is are was were be been being have has had do does did can could will would should must may might make makes made get gets got go goes went come comes came take takes took give gives gave see sees saw know knows knew think thinks thought say says said use uses used help helps helped led lead leads build builds built create creates created add adds added remove removes removed change changes changed update updates updated launch launches launched open opens opened close closes closed start starts started stop stops stopped show shows showed report reports reported write writes wrote read reads tell tells told find finds found keep keeps kept send sends sent pay pays paid sell sells sold buy buys bought bring brings brought hold holds held meet meets met run runs ran begin begins began become becomes became leave leaves left feel feels felt put puts set sets sit sits sat stand stands stood lose loses lost win wins won speak speaks spoke mean means meant move moves moved live lives lived believe believes believed include includes included continue continues continued set sets happen happens happened write writes wrote provide provides provided sit sits sat stand stands stood lose loses lost pay pays paid meet meets met include includes included continue continues continued set sets happened membantu mengelola membuat meningkatkan menurunkan mengubah membuka menutup memulai menghentikan menyelesaikan menggunakan mengatakan menyatakan menulis melaporkan".split(/\s+/));
+function actorParts(sentence) {
+  const tokens = sentence.replace(/^[\s"'“”‘’(\[]+/, "").match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu);
+  if (!tokens || tokens.length < 2) return null;
+  let i = 0;
+  while (i < tokens.length && ACTOR_DETERMINERS.has(tokens[i].toLowerCase())) i++;
+  if (i >= tokens.length - 1) return null;
+  if (i === 0 && (ACTOR_SKIP.has(tokens[0].toLowerCase()) || ACTOR_VERBS.has(tokens[0].toLowerCase()) || /(?:ed|ing)$/i.test(tokens[0]))) return null;
+  const actor = tokens[i].toLowerCase();
+  if (!/^[\p{Script=Latin}][\p{Script=Latin}\p{N}'’.-]*$/u.test(actor)) return null; // the actor heuristic is for spaced Latin-script sentences
+  if (ACTOR_PRONOUNS.has(actor) || ACTOR_SKIP.has(actor) || ACTOR_VERBS.has(actor) || actor.length < 2 || actor.length > 30) return null;
+  const rest = tokens.slice(i + 1).map((t) => t.toLowerCase()).join(" ");
+  return rest ? { actor, rest } : null;
+}
 
 /**
  * Read a number written with either thousands and decimal notation: "1.250,5", "1,250.5" and "1250.5" all become 1250.5.
@@ -297,6 +355,9 @@ export function extract(source) {
   out.quote = [...state.text.matchAll(/“([^”]{12,}?)”|"([^"\n]{12,}?)"/g)].map((m) => (m[1] ?? m[2]).replace(/\s+/g, " ").replace(/[.,]$/, "").trim()).filter((q) => q.split(" ").length >= 3);
   out.aliases = entityAliases(state.text);
   out.marker = Object.fromEntries(Object.entries(MARKERS).map(([k, { re }]) => [k, [...state.text.matchAll(re)].map((m) => m[0].replace(/\s+/g, " ").trim().toLowerCase())]));
+  out.future = FUTURE.flatMap((re) => matchesOf(re, state.text));
+  out.completed = COMPLETED.flatMap((re) => matchesOf(re, state.text));
+  out.polarity = [...POLARITY, ...POLARITY_CJK].map(({ pos, neg }) => ({ pos: matchesOf(pos, state.text), neg: matchesOf(neg, state.text) }));
   out.date = take(state, DATE_WORDS, (m) => canonDate(m[0]));
   for (const m of state.text.matchAll(DAY_WORDS)) {
     const d = canonDate(m[0], state.text.slice(m.index + m[0].length, m.index + m[0].length + 16));
@@ -329,9 +390,10 @@ export function extract(source) {
   // Names: Han personal names with a person cue, capitalised Latin words, and tokens ordinary words are not (SATUSEHAT, GitHub, COVID-19)
   const names = new Set([...version, ...hanNames(state.text)]), body = state.text.replace(/^#+ .*$/gm, (h) => `. ${h.replace(/^#+ /, "").replace(/(?<=\s)\p{Lu}(?=\p{Ll})/gu, (c) => c.toLowerCase())}`);
   const Word = "\\p{Lu}(?:[\\p{L}\\p{N}'’&-]|\\.(?=[\\p{L}\\p{N}]))*";
-  for (const m of body.matchAll(new RegExp(`(?<=[\\p{L}\\p{N},;:)’'"”] ["“(]?|\\()${Word}(?: (?:of|and|de|bin|van|von)(?= \\p{Lu})| ${Word})*`, "gu"))) {
+  for (const m of body.matchAll(new RegExp(`(?<=^|[\\p{L}\\p{N},;:)’'"”] ["“(]?|\\()${Word}(?: (?:of|de|bin|van|von)(?= \\p{Lu})| ${Word})*`, "gu"))) {
     const n = m[0].replace(/[.'’-]+$/, "").replace(/['’]s$/, "");
-    if (n.length > 1 && !/^(I['’]\w+|Anda)$/.test(n)) names.add(n);
+    if (m.index === 0 && !n.includes(" ") && !/^[A-Z0-9-]{2,}$/.test(n)) continue;
+    if (n.length > 1 && !/^(I['’]\w+|Anda)$/.test(n) && !NAME_STOP.has(n.toLowerCase())) names.add(n);
   }
   for (const m of body.matchAll(/(?<![\p{L}\p{N}])(?:\p{Lu}{2,}[\p{L}\p{N}]*(?:-\p{N}+)?|\p{L}+\p{Ll}\p{Lu}[\p{L}\p{N}]*)(?![\p{L}])/gu)) names.add(m[0]);
   out.name = [...names];
@@ -397,9 +459,10 @@ export function compare(before, after) {
   const aliasKnown = (name, own, otherText) => own.aliases.some(({ full, acronym }) =>
     (flat(full) === flat(name) && hasToken(otherText, acronym)) || (flat(acronym) === flat(name) && hasToken(otherText, full)));
   const han = (n) => /\p{Script=Han}/u.test(n);
-  const known = (n, text, own, raw) => text.includes(flat(n)) || (!han(n) && n.split(" ").every((w) => w.length < 3 || text.includes(flat(w)))) || aliasKnown(n, own, raw);
-  for (const n of a.name) if (!known(n, textB, a, after)) add("changed", "name", "name is gone or altered", n);
-  for (const n of b.name) if (!known(n, textA, b, before)) add("changed", "name", "name was not in the original", undefined, n);
+  const phraseKnown = (raw, n) => han(n) ? flat(raw).includes(flat(n)) : new RegExp(`(?<![\\p{L}\\p{N}])${escape(flat(n))}(?![\\p{L}\\p{N}])`, "u").test(flat(raw));
+  const known = (n, own, raw) => (/^[A-Z0-9-]{2,}$/.test(n) ? hasToken(raw, n) : phraseKnown(raw, n) || aliasKnown(n, own, raw));
+  for (const n of a.name) if (!known(n, a, after)) add("changed", "name", "name is gone or altered", n);
+  for (const n of b.name) if (!known(n, b, before)) add("changed", "name", "name was not in the original", undefined, n);
 
   // A citation that stands in a sentence made of other claims now supports something its source may not say
   const [saidA, saidB] = [claims(before), claims(after)];
@@ -440,7 +503,105 @@ export function compare(before, after) {
     if (recB < recA) add("check", "modality", "a recommendation marker is gone", seenTokens(a, ["recommendation"]));
     if (recB > recA) add("check", "modality", "a recommendation marker was added", undefined, seenTokens(b, ["recommendation"]));
   }
+
+  // A range that turns into separate options (or separate values that become a range) changes the claim even when the endpoints remain.
+  for (const r of a.range) {
+    if (b.range.some((s) => s.from === r.from && s.to === r.to)) continue;
+    if (b.range.some((s) => s.from === r.to && s.to === r.from)) continue;
+    if (hasNumber(b, String(r.from)) && hasNumber(b, String(r.to))) add("check", "number", "a range became separate values", `${r.from}-${r.to}`);
+  }
+  for (const r of b.range) {
+    if (a.range.some((s) => s.from === r.from && s.to === r.to)) continue;
+    if (a.range.some((s) => s.from === r.to && s.to === r.from)) continue;
+    if (hasNumber(a, String(r.from)) && hasNumber(a, String(r.to))) add("check", "number", "separate values became a range", undefined, `${r.from}-${r.to}`);
+  }
+
+  for (let i = 0; i < a.polarity.length; i++) {
+    const x = a.polarity[i], y = b.polarity[i];
+    if (x.pos.length && !x.neg.length && y.neg.length && !y.pos.length) add("changed", "polarity", "a positive term became negative", [...new Set(x.pos)].join(", "), [...new Set(y.neg)].join(", "));
+    else if (x.neg.length && !x.pos.length && y.pos.length && !y.neg.length) add("changed", "polarity", "a negative term became positive", [...new Set(x.neg)].join(", "), [...new Set(y.pos)].join(", "));
+  }
+
+  const futureA = a.future, futureB = b.future, completedB = b.completed.length, completedA = a.completed.length;
+  if (futureA.length > futureB.length && completedB > completedA) add("changed", "tense", "a future plan became a completed action", [...new Set(futureA)].join(", "), [...new Set(b.completed)].join(", "));
+  else if (futureA.length > futureB.length) add("check", "tense", "a future marker is gone", [...new Set(futureA)].join(", "));
+  else if (futureB.length > futureA.length) add("check", "tense", "a future marker was added", undefined, [...new Set(futureB)].join(", "));
+
+  const sentencesOf = (t) => t.replace(/\r/g, "").split(/(?<=[.!?。！？])[\s\n]+|[\n]+/).map((s) => s.trim()).filter(Boolean);
+  const afterSentences = sentencesOf(after);
+  for (const s of sentencesOf(before)) {
+    const x = actorParts(s);
+    if (!x) continue;
+    for (const t of afterSentences) {
+      const y = actorParts(t);
+      if (y && x.actor !== y.actor && x.rest === y.rest) { add("changed", "actor", "the actor or subject changed", x.actor, y.actor); break; }
+    }
+  }
   return { changed: items.filter((x) => x.level === "changed").length, check: items.filter((x) => x.level === "check").length, items };
+}
+
+function sentenceList(text) {
+  return text.replace(/\r/g, "").split(/(?<=[.!?。！？])[\s\n]+|[\n]+/).map((s) => s.trim()).filter(Boolean);
+}
+function phraseInText(text, phrase) {
+  const t = flat(text), p = flat(phrase).replace(/\s+/g, " ").trim();
+  if (!p) return false;
+  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(p)) return t.includes(p);
+  const esc = p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+");
+  return new RegExp(`${/^[\p{L}\p{N}]/u.test(p) ? "(?<![\\p{L}\\p{N}])" : ""}${esc}${/[\p{L}\p{N}]$/u.test(p) ? "(?![\\p{L}\\p{N}])" : ""}`, "u").test(t);
+}
+function sentenceHasFact(sentence, kind, value) {
+  if (value === undefined) return false;
+  const f = extract(sentence);
+  if (["code", "link", "citation", "quote", "date", "name"].includes(kind)) return (f[kind] ?? []).some((v) => flat(v) === flat(value));
+  if (kind === "number" || kind === "range") {
+    if (f.number.some((x) => flat(x.raw) === flat(value) || String(x.value) === String(value))) return true;
+    if (kind === "range" && f.range.some((r) => `${r.from}-${r.to}` === String(value))) return true;
+  }
+  return phraseInText(sentence, String(value));
+}
+function bestSentence(sentence, candidates) {
+  const words = (s) => new Set((flat(s).match(/[\p{L}\p{N}]{2,}/gu) ?? []).filter((w) => !/^\d+$/.test(w)));
+  const a = words(sentence); let best = null, score = 0;
+  for (const c of candidates) {
+    const b = words(c), shared = [...a].filter((w) => b.has(w)).length, union = new Set([...a, ...b]).size || 1, j = shared / union;
+    if (shared && j > score) { score = j; best = c; }
+  }
+  return score >= 0.25 ? best : null;
+}
+function factContextTexts(item, before, after) {
+  const bs = sentenceList(before), as = sentenceList(after), out = new Set();
+  const addPair = (sentence, other) => { out.add(sentence); const best = bestSentence(sentence, other); if (best) out.add(best); };
+  if (item.from !== undefined) for (const s of bs) if (sentenceHasFact(s, item.kind, item.from)) addPair(s, as);
+  if (item.to !== undefined) for (const s of as) if (sentenceHasFact(s, item.kind, item.to)) addPair(s, bs);
+  return [...out];
+}
+
+/**
+ * Decide whether an allow-facts entry approves one fact item. A bare value or ISO date matches an exact from/to value;
+ * a phrase (two or more words, or a CJK phrase) matches in the before/after sentence pair around the changed fact.
+ * Bare kind names such as "date" no longer approve every change in a class.
+ * @param {{ kind: string, from?: string, to?: string }} item
+ * @param {string[]} allow
+ * @param {string} before
+ * @param {string} after
+ * @returns {boolean}
+ */
+export function allowFact(item, allow, before, after) {
+  const norm = (s) => flat(String(s)).replace(/\s+/g, " ").trim();
+  for (const raw of allow ?? []) {
+    const needle = norm(raw);
+    if (!needle) continue;
+    if ((item.from !== undefined && norm(item.from) === needle) || (item.to !== undefined && norm(item.to) === needle)) return true;
+    if (item.kind === "date") {
+      const canon = canonDate(String(raw).trim());
+      if (canon && ((item.from !== undefined && norm(item.from) === norm(canon)) || (item.to !== undefined && norm(item.to) === norm(canon)))) return true;
+    }
+    if (/^[\p{N}\p{Sc}.,%+\-]+$/u.test(needle)) continue;
+    if (!/\s/.test(needle) && !/[^\p{ASCII}]/u.test(needle)) continue;
+    if (factContextTexts(item, before, after).some((s) => phraseInText(s, needle))) return true;
+  }
+  return false;
 }
 
 if (isMain(import.meta.url)) {

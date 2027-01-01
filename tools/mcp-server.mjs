@@ -10,7 +10,7 @@ import { profile, differences } from "../skills/not-just-x/scripts/voice.mjs";
 import { check } from "../skills/not-just-x/scripts/paper.mjs";
 import { routeQuery } from "../skills/not-just-x/scripts/route.mjs";
 
-const VERSION = "0.36.0";
+const VERSION = "0.37.0";
 const LANG_HELP = "Force en, id, zh, ja, ko or fr instead of auto-detecting (ja, ko and fr are beta).";
 const TOOLS = [
   { name: "score_text", description: "Score text for machine-made habits (0-100) and list findings with reasons, rule frequencies and optional rule subset. Read-only; changes nothing.", inputSchema: { type: "object", properties: { text: { type: "string" }, mode: { type: "string", enum: MODES, description: "General, medium or code mode." }, preset: { type: "string", enum: Object.keys(PRESETS), description: "Job preset; use instead of mode." }, lang: { type: "string", enum: LANGUAGES, description: LANG_HELP }, only: { type: "array", items: { type: "string" }, description: "Run only these rule ids or trailing-* prefixes." }, skip: { type: "array", items: { type: "string" }, description: "Leave out these rule ids or trailing-* prefixes." } }, required: ["text"], additionalProperties: false } },

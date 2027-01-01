@@ -38,11 +38,11 @@ skills/not-just-x/
 │   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
-│   ├── zh.mjs                   36 Mandarin Chinese rules (beta, corpus-fitted)
+│   ├── zh.mjs                   36 Mandarin Chinese rules (beta, 9 with corpus weights)
 │   ├── ja.mjs                   17 beta Japanese rules
 │   ├── ko.mjs                   17 beta Korean rules
 │   ├── fr.mjs                   17 beta French rules
-│   └── weights.json             fitted weights + bias for the 0–100 score
+│   └── weights.json             fitted weights + bias for 84 of 185 rules (100 language slots); the rest use defaults
 ├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/
     ├── slop.mjs                 findings + score + rule selection (--preset, --only, --skip, --list-rules)
@@ -58,7 +58,7 @@ skills/not-just-x/
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
-    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, failOnFacts, allowFacts, only, skip) and defines presets
+    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only, skip) and defines presets
     └── update.mjs               checks GitHub for a newer release; --apply syncs only this skill folder from the exact release
 ```
 

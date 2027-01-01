@@ -8,7 +8,7 @@ or download a release. The other scoring, fact, typography, alt-text, register, 
 network requests. The evaluation runners and data generation or fetch tools contact model APIs or public dataset endpoints only
 when you run them, and you supply the credentials.
 
-`skills/not-just-x/SKILL.md` declares its tool scope with `allowed-tools`. No script runs automatically on skill load, and
+`skills/not-just-x/SKILL.md` declares its tool scope with `allowed-tools`. `Bash(node:*)` is kept because every optional guard is a local Node script under `scripts/`; `check.mjs` reads `LOCALAPPDATA`, `USERPROFILE`, `USER` or `USERNAME` only to choose and verify the private temp-store path, and sends nothing. No script runs automatically on skill load, and
 no editing or scoring script uploads user text. The ClawHub audit follow-up is recorded in
 [docs/SECURITY-AUDIT.md](docs/SECURITY-AUDIT.md).
 
@@ -37,9 +37,9 @@ You should get an initial response within a few days.
 - `repro.mjs --out` refuses any output path that resolves to an input file (including relative aliases, symlinks and hard links),
   so a report cannot overwrite the draft it scored.
 - Pasted drafts: `references/cli.md` requires a private temporary folder outside the project and cloud sync, owner-only permissions
-  where supported, and immediate deletion after the check. `check.mjs --start` stores kept copies in a per-user private system
-  temp folder `not-just-x-<user-hash>` with directory mode `0700` and file mode `0600` where supported; it refuses a pre-created
-  symlink, foreign-owned directory or loose permissions instead of trusting a shared cache, and removes copies older than one day on later runs;
+  where supported, and immediate deletion after the check. `check.mjs --start` stores kept copies in a per-user private folder
+  `not-just-x-<user-hash>` under the POSIX temp directory or Windows `LOCALAPPDATA`, with directory mode `0700` and file mode `0600` on POSIX and an owner-only `icacls` principal check on Windows; it refuses a pre-created
+  symlink, foreign-owned directory, loose POSIX permissions or broad Windows ACL instead of trusting a shared cache, and removes copies older than one day when a later run cleans up (no background process deletes them while the tool is not run);
   delete that folder earlier for confidential drafts. Never save drafts in the repository or a persistent `notes.md`.
 - Career guidance keeps sensitive notes in a private temporary file outside the project and deletes it after the check; pass
   `--redact` to `facts.mjs` when reports contain contact details. The Mandarin guidance keeps substantive limits, risk warnings

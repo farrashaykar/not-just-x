@@ -18,6 +18,7 @@ test("action.yml is a zero-dependency composite action", () => {
   assert.match(yml, /INPUT_SKIP: \$\{\{ inputs\.skip \}\}/);
   assert.match(yml, /INPUT_FACT_GATE: \$\{\{ inputs\.fact-gate \}\}/);
   assert.match(yml, /INPUT_ALLOW_FACTS: \$\{\{ inputs\.allow-facts \}\}/);
+  assert.match(yml, /INPUT_STRICT_FACTS: \$\{\{ inputs\.strict-facts \}\}/);
   assert.match(yml, /INPUT_FAIL_ON: \$\{\{ inputs\.fail-on \}\}/);
   assert.match(yml, /tools\/action\.mjs/);
   assert.match(yml, /Force language: en, id, zh, ja, ko or fr/);
@@ -100,14 +101,14 @@ test("the action fact gate compares files with BASE_SHA and honours allow-facts"
     const base = git("rev-parse", "HEAD");
     writeFileSync(join(dir, "draft.md"), "We sold 50 loaves on Monday.\n");
     const summary = join(dir, "summary.md");
-    const env = { ...process.env, INPUT_FILES: "", INPUT_MODE: "", INPUT_PRESET: "", INPUT_LANG: "", INPUT_ONLY: "", INPUT_SKIP: "", INPUT_FACT_GATE: "true", INPUT_ALLOW_FACTS: "", INPUT_FAIL_ON: "", BASE_SHA: base, HEAD_SHA: "HEAD", GITHUB_STEP_SUMMARY: summary };
+    const env = { ...process.env, INPUT_FILES: "", INPUT_MODE: "", INPUT_PRESET: "", INPUT_LANG: "", INPUT_ONLY: "", INPUT_SKIP: "", INPUT_FACT_GATE: "true", INPUT_ALLOW_FACTS: "", INPUT_STRICT_FACTS: "", INPUT_FAIL_ON: "", BASE_SHA: base, HEAD_SHA: "HEAD", GITHUB_STEP_SUMMARY: summary };
     const blocked = spawnSync(process.execPath, [ACTION, "draft.md"], { cwd: dir, env, encoding: "utf8" });
     assert.equal(blocked.status, 3, blocked.stderr);
-    assert.match(blocked.stdout, /fact gate blocked 2 changed facts/);
+    assert.match(blocked.stdout, /fact gate blocked 2 fact changes/);
     assert.match(readFileSync(summary, "utf8"), /Fact gate: 1 compared/);
     const zero = spawnSync(process.execPath, [ACTION, "draft.md"], { cwd: dir, env: { ...env, BASE_SHA: "0".repeat(40) }, encoding: "utf8" });
     assert.equal(zero.status, 3, zero.stderr);
-    assert.match(zero.stdout, /fact gate blocked 2 changed facts/);
+    assert.match(zero.stdout, /fact gate blocked 2 fact changes/);
     const allowed = spawnSync(process.execPath, [ACTION, "--allow-facts", "40,50", "draft.md"], { cwd: dir, env, encoding: "utf8" });
     assert.equal(allowed.status, 0, allowed.stderr);
     assert.match(allowed.stdout, /fact gate passed with 2 allowed changes/);
@@ -115,6 +116,31 @@ test("the action fact gate compares files with BASE_SHA and honours allow-facts"
     assert.equal(normal.status, 0, normal.stderr);
     const noGate = spawnSync(process.execPath, [ACTION, "draft.md"], { cwd: dir, env: { ...env, INPUT_FACT_GATE: "", INPUT_ALLOW_FACTS: "", INPUT_FAIL_ON: "" }, encoding: "utf8" });
     assert.equal(noGate.status, 0, noGate.stderr);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the action fact gate supports --strict-facts for check-level changes", () => {
+  const dir = mkdtempSync(join(tmpdir(), "njx-action-strict-"));
+  try {
+    const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    git("init");
+    git("config", "user.email", "test@example.com");
+    git("config", "user.name", "Test");
+    writeFileSync(join(dir, "soft.md"), "Applicants must submit by Friday.\n");
+    git("add", "soft.md");
+    git("commit", "-m", "base");
+    const base = git("rev-parse", "HEAD");
+    writeFileSync(join(dir, "soft.md"), "Applicants should submit by Friday.\n");
+    const env = { ...process.env, INPUT_FILES: "", INPUT_MODE: "", INPUT_PRESET: "", INPUT_LANG: "", INPUT_ONLY: "", INPUT_SKIP: "", INPUT_FACT_GATE: "true", INPUT_ALLOW_FACTS: "", INPUT_STRICT_FACTS: "true", INPUT_FAIL_ON: "", BASE_SHA: base, HEAD_SHA: "HEAD", GITHUB_STEP_SUMMARY: "" };
+    const strict = spawnSync(process.execPath, [ACTION, "soft.md"], { cwd: dir, env, encoding: "utf8" });
+    assert.equal(strict.status, 3, strict.stderr);
+    assert.match(strict.stdout, /fact gate blocked 1 fact change/);
+    const relaxed = spawnSync(process.execPath, [ACTION, "soft.md"], { cwd: dir, env: { ...env, INPUT_STRICT_FACTS: "" }, encoding: "utf8" });
+    assert.equal(relaxed.status, 0, relaxed.stderr);
+    const allowed = spawnSync(process.execPath, [ACTION, "--strict-facts", "--allow-facts", "must,should", "soft.md"], { cwd: dir, env, encoding: "utf8" });
+    assert.equal(allowed.status, 0, allowed.stderr);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

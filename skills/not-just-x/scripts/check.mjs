@@ -6,26 +6,27 @@
 //   node check.mjs docs/a.md docs/b.md docs/c.md           three or more files: one report per file, code files get code mode
 //   cat draft.md | node check.mjs --stdin --lang id         force en, id, zh, ja, ko or fr and read standard input
 //   node check.mjs draft.md --preset caption                pick a mode by job name
-//   node check.mjs original.md edited.md --fail-on-facts --allow-facts "approved text"   hard gate: exit 3 on a changed fact outside the whitelist
+//   node check.mjs original.md edited.md --fail-on-facts --allow-facts "40 loaves,18 April"   hard gate: exit 3 on a fact change outside the whitelist; add --strict-facts to block check-level items too
 //   node check.mjs draft.md --only en-* --skip en-triads    run only a subset of rules (--rules is an alias for --only)
-// A .notjustx.json in the working directory or a parent can set mode, preset, lang, failOn, failOnFacts, allowFacts, only and skip.
-// Exit codes: 0 clean, 1 usage or file error, 2 score threshold reached, 3 changed fact outside the allow-facts whitelist.
-// Without a kept copy, one file gives its score and findings. Copies live in the system's temporary folder (owner-only POSIX modes where supported) and expire after a day; delete them earlier for confidential drafts.
+// A .notjustx.json in the working directory or a parent can set mode, preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only and skip.
+// Exit codes: 0 clean, 1 usage or file error, 2 score threshold reached, 3 fact change outside the allow-facts whitelist.
+// Without a kept copy, one file gives its score and findings. Copies live in a private per-user folder (POSIX temp or Windows LOCALAPPDATA) and are removed when check.mjs runs again after they are older than a day; delete them earlier for confidential drafts.
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir, userInfo } from "node:os";
 import { extname, join, resolve } from "node:path";
-import { compare } from "./facts.mjs";
+import { compare, allowFact } from "./facts.mjs";
 import { LANGUAGES, PRESETS, assertFlags, flagValue, loadConfig, parseSelectors, positionals } from "./config.mjs";
 import { CODE_FILES, MODES, inspect, report, resolveSelection, selectionNote } from "./slop.mjs";
 import { redactText } from "./redact.mjs";
 
-const usage = `Usage: node check.mjs [--start] draft.md | original.md edited.md | file.md [more.md ...] | --stdin [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--json] [--redact] [--fail-on 0..100] [--fail-on-facts] [--allow-facts list] [--only ids] [--skip ids]`;
+const usage = `Usage: node check.mjs [--start] draft.md | original.md edited.md | file.md [more.md ...] | --stdin [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--json] [--redact] [--fail-on 0..100] [--fail-on-facts] [--strict-facts] [--allow-facts list] [--only ids] [--skip ids]`;
 const fail = (message) => { if (message) console.error(`not-just-x: ${message}`); console.error(usage); process.exit(1); };
 let config = { file: null };
 try { config = loadConfig(process.cwd(), { modes: MODES }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
 const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin"), start = args.includes("--start"), redactOn = args.includes("--redact");
-try { assertFlags(args, { value: ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts"], flags: ["--start", "--stdin", "--json", "--redact", "--fail-on-facts"] }); } catch (e) { fail(e.message); }
+try { assertFlags(args, { value: ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts"], flags: ["--start", "--stdin", "--json", "--redact", "--fail-on-facts", "--strict-facts"] }); } catch (e) { fail(e.message); }
 const say = (...parts) => console.log(...parts.map((part) => (redactOn && typeof part === "string" ? redactText(part) : part)));
 const cliMode = flagValue(args, "--mode"), cliPreset = flagValue(args, "--preset"), cliLang = flagValue(args, "--lang");
 const onlyFlag = flagValue(args, "--only", "--rules"), skipFlag = flagValue(args, "--skip"), failFlag = flagValue(args, "--fail-on"), allowFlag = flagValue(args, "--allow-facts");
@@ -51,6 +52,7 @@ const failRaw = failFlag !== undefined ? failFlag : config.failOn;
 const failOn = failRaw === undefined || failRaw === null || failRaw === "" ? null : Number(failRaw);
 if (failOn !== null && (!Number.isFinite(failOn) || failOn < 0 || failOn > 100)) fail(`--fail-on must be 0..100, got: ${failRaw}`);
 const gateOn = factsGateFlag || config.failOnFacts === true;
+const strictFacts = args.includes("--strict-facts") || config.strictFacts === true;
 let allowFacts;
 try { allowFacts = parseSelectors(allowFlag !== undefined ? allowFlag : config.allowFacts).map((x) => x.toLowerCase()); } catch (e) { fail(e.message); }
 const files = positionals(args);
@@ -58,18 +60,41 @@ const modeFor = (f) => fixedMode ?? (CODE_FILES.has(extname(f).toLowerCase()) ? 
 const mode = modeFor(stdin ? "" : files[0] ?? ""), batch = !stdin && !start && files.length > 2;
 if ((stdin && (files.length || start)) || (!stdin && !files.length) || (start && files.length !== 1)) fail();
 
-const userKey = process.env.USER ?? process.env.USERNAME ?? (typeof process.getuid === "function" ? `uid-${process.getuid()}` : "user");
-const store = join(tmpdir(), `not-just-x-${createHash("sha256").update(userKey).digest("hex").slice(0, 12)}`);
-const kept = stdin || batch ? null : join(store, `${createHash("sha256").update(resolve(files[0])).digest("hex").slice(0, 24)}.txt`);
+const osUser = (() => { try { return userInfo().username; } catch { return ""; } })();
+const home = (() => { try { return homedir(); } catch { return ""; } })();
+const userKey = osUser || process.env.USER || process.env.USERNAME || (typeof process.getuid === "function" ? `uid-${process.getuid()}` : "");
+const winRoot = process.platform === "win32" ? (process.env.LOCALAPPDATA || (process.env.USERPROFILE || home ? join(process.env.USERPROFILE || home, "AppData", "Local") : "")) : null;
+const storeRoot = process.platform === "win32" ? winRoot : tmpdir();
+const store = userKey && storeRoot ? join(storeRoot, `not-just-x-${createHash("sha256").update(userKey).digest("hex").slice(0, 12)}`) : null;
+if (start && !store) fail("cannot identify a private per-user temporary store for --start");
+const kept = stdin || batch || files.length > 1 || !store ? null : join(store, `${createHash("sha256").update(resolve(files[0])).digest("hex").slice(0, 24)}.txt`);
 const read = (f) => { try { return readFileSync(f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } };
+const winOwnerPrivate = (p) => {
+  try {
+    const out = execFileSync("icacls", [p], { encoding: "utf8", timeout: 5000, windowsHide: true });
+    const me = (osUser || process.env.USERNAME || "").toLowerCase();
+    const allowed = new Set(["nt authority\\system", "system", "builtin\\administrators", "administrators", "creator owner", "nt authority\\creator owner", "s-1-5-18", "s-1-5-32-544", "s-1-3-0"]);
+    const prefix = p.toLowerCase();
+    const aces = [];
+    for (const raw of out.split(/\r?\n/)) {
+      let line = raw.trim();
+      if (line.toLowerCase().startsWith(prefix)) line = line.slice(p.length).trim();
+      if (line.includes(":(")) aces.push(line);
+    }
+    if (!aces.length) return false;
+    return aces.every((ace) => {
+      const principal = ace.slice(0, ace.indexOf(":(")).trim().toLowerCase();
+      return (me && (principal === me || principal.endsWith(`\\${me}`))) || allowed.has(principal);
+    });
+  } catch { return false; }
+};
 const privateStore = (p) => {
   try {
     const st = lstatSync(p);
     if (!st.isDirectory() || st.isSymbolicLink()) return false;
-    if (process.platform !== "win32") {
-      if (typeof process.getuid === "function" && st.uid !== process.getuid()) return false;
-      if ((st.mode & 0o077) !== 0) return false;
-    }
+    if (process.platform === "win32") return winOwnerPrivate(p);
+    if (typeof process.getuid === "function" && st.uid !== process.getuid()) return false;
+    if ((st.mode & 0o077) !== 0) return false;
     return true;
   } catch (e) { return e.code === "ENOENT" ? null : false; }
 };
@@ -86,6 +111,7 @@ if (kept) {
       try { mkdirSync(store, { mode: 0o700 }); } catch (e) {
         if (e.code !== "EEXIST" || privateStore(store) !== true) { console.error(`not-just-x: cannot create safe temporary store ${store}`); process.exit(1); }
       }
+      if (privateStore(store) !== true) { console.error(`not-just-x: refusing unsafe temporary store ${store}`); process.exit(1); }
     }
     if (existsSync(kept)) {
       const st = lstatSync(kept);
@@ -127,8 +153,8 @@ if (texts.length === 1) {
   const sentences = (t) => t.split(/(?<=[.!?…]["”')*]*)\s+|\n+/).map((s) => s.replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase()).filter((s) => s.split(" ").length >= 4);
   const old = sentences(texts[0]), now = new Set(sentences(texts[1])), same = old.filter((s) => now.has(s)).length;
   const facts = compare(texts[0], texts[1]);
-  const gateBlocked = gateOn ? facts.items.filter((x) => x.level === "changed" && !allowFacts.some((needle) => `${x.kind} ${x.message} ${x.from ?? ""} ${x.to ?? ""}`.toLowerCase().includes(needle))) : [];
-  const factsGate = { enabled: gateOn, allow: allowFacts, blocked: gateBlocked.length };
+  const gateBlocked = gateOn ? facts.items.filter((x) => (x.level === "changed" || strictFacts) && !allowFact(x, allowFacts, texts[0], texts[1])) : [];
+  const factsGate = { enabled: gateOn, allow: allowFacts, blocked: gateBlocked.length, strict: strictFacts };
   if (json) say(JSON.stringify({ files, mode, before: brief(results[0]), after: brief(last), unchangedSentences: { same, of: old.length }, newPatterns: fresh, facts, ...(gateOn ? { factsGate } : {}), gaps }, null, 2));
   else {
     say(`${last.score == null ? `findings ${results[0].findings.length} -> ${last.findings.length}` : `slop score ${results[0].score} -> ${last.score}`}, words ${results[0].words} -> ${last.words}`);
@@ -138,7 +164,7 @@ if (texts.length === 1) {
     say(last.findings.length ? `\nStill there:\n${report(last, false)}` : "\nNo known pattern left.");
     say(facts.items.length ? "\nFacts, each one needs a reason:" : "\nFacts: nothing changed.");
     for (const x of facts.items) say(`  [${x.level}] ${x.message}: ${[x.from, x.to].filter((v) => v !== undefined).map((v) => JSON.stringify(v.length > 90 ? `${v.slice(0, 87)}...` : v)).join(" -> ")}`);
-    if (gateOn) say(gateBlocked.length ? `\nFact gate: blocked ${gateBlocked.length} changed fact${gateBlocked.length === 1 ? "" : "s"} outside the allow-facts list.` : "\nFact gate: passed (no changed fact outside the allow-facts list).");
+    if (gateOn) say(gateBlocked.length ? `\nFact gate: blocked ${gateBlocked.length} fact change${gateBlocked.length === 1 ? "" : "s"} outside the allow-facts list.` : "\nFact gate: passed (no fact change outside the allow-facts list).");
   }
   if (gateOn && gateBlocked.length) process.exitCode = 3;
 }

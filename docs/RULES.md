@@ -80,7 +80,7 @@ A `.notjustx.json` file in the working directory or a parent applies to `slop.mj
 }
 ```
 
-Allowed keys are `mode`, `preset`, `lang`, `failOn`, `failOnFacts`, `allowFacts`, `only` and `skip`. Use either `mode` or `preset`, not both. `only` and `skip` accept an array of selectors or one comma-separated string. `failOnFacts` is a boolean and `allowFacts` is a string or array for the hard fact gate in [QA-GATE.md](QA-GATE.md).
+Allowed keys are `mode`, `preset`, `lang`, `failOn`, `failOnFacts`, `allowFacts`, `strictFacts`, `only` and `skip`. Use either `mode` or `preset`, not both. `only` and `skip` accept an array of selectors or one comma-separated string. `failOnFacts` and `strictFacts` are booleans and `allowFacts` is a string or array for the hard fact gate in [QA-GATE.md](QA-GATE.md).
 
 ## Read rule ids and frequencies in JSON
 

@@ -235,7 +235,7 @@ if (isMain(import.meta.url)) {
   const failOn = failRaw === undefined || failRaw === null || failRaw === "" ? null : Number(failRaw);
   if (failOn !== null && (!Number.isFinite(failOn) || failOn < 0 || failOn > 100)) fail(`--fail-on must be 0..100, got: ${failRaw}`);
   const files = positionals(args);
-  if (stdin) { if (files.length) fail("--stdin cannot be combined with file paths"); files.push("-"); }
+  if (stdin) { if (files.length && !(files.length === 1 && files[0] === "-")) fail("--stdin cannot be combined with file paths"); files.length = 0; files.push("-"); }
   if (!files.length) fail("No input file. Pass a file, - for stdin, or --list-rules.");
   const read = (f) => { try { return readFileSync(f === "-" ? 0 : f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f === "-" ? "stdin" : f}: ${e.code ?? e.message}`); process.exit(1); } };
   const results = files.map((f) => { const ext = extname(f).toLowerCase(); return { file: f, ...inspect(read(f), { file: f, mode: mode ?? (SLASH.has(ext) || HASH.has(ext) ? "code" : "general"), lang, only, skip }) }; });

@@ -27,7 +27,7 @@ Facts, each one needs a reason:
   [check] a qualifier or precision marker is gone: "just"
 ```
 
-Zero facts are at level `changed`: the numbers, code and date survive. The two `check` lines are the removed "not just ... it's" frame and the word "just"; they are warnings for a person to read, not changed facts. If a hard gate is wanted, add `--fail-on-facts`: it exits 3 when a `changed` fact is outside an allowlist such as `--allow-facts "Pella 2,400,92,6,RIDE10,10,30 November"`.
+Zero facts are at level `changed`: the numbers, code and date survive. The two `check` lines are the removed "not just ... it's" frame and the word "just"; they are warnings for a person to read, not changed facts. If a hard gate is wanted, add `--fail-on-facts`: it exits 3 when a `changed` fact is outside an allowlist such as `--allow-facts "Pella 2,400,92,6,RIDE10,10,30 November"`; add `--strict-facts` to block check-level items too (this demo would then need those items allowed or removed).
 
 To save the same check as JSON with rule frequencies, the fact diff and timings:
 

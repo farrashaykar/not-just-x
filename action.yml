@@ -26,11 +26,15 @@ inputs:
     required: false
     default: ""
   fact-gate:
-    description: "Set to true to compare each file with its BASE_SHA version and exit 3 when a changed fact is outside allow-facts."
+    description: "Set to true to compare each file with its BASE_SHA version and exit 3 when a fact change is outside allow-facts."
+    required: false
+    default: ""
+  strict-facts:
+    description: "Set to true with fact-gate to also block check-level items such as a softened duty or lost bound."
     required: false
     default: ""
   allow-facts:
-    description: "Comma-separated values or phrases allowed through the fact gate."
+    description: "Comma-separated values or exact/contextual phrases allowed through the fact gate."
     required: false
     default: ""
   fail-on:
@@ -50,6 +54,7 @@ runs:
         INPUT_ONLY: ${{ inputs.only }}
         INPUT_SKIP: ${{ inputs.skip }}
         INPUT_FACT_GATE: ${{ inputs.fact-gate }}
+        INPUT_STRICT_FACTS: ${{ inputs.strict-facts }}
         INPUT_ALLOW_FACTS: ${{ inputs.allow-facts }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}

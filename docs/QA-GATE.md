@@ -1,6 +1,6 @@
 # Content QA gate
 
-Use `check.mjs --fail-on-facts` as a hard gate in CI, a pre-commit hook or a content pipeline. It compares an original text with an edited text and exits with code 3 when a `changed` fact falls outside an explicit allowlist. It uses only local Node scripts: no model, no API key, no network.
+Use `check.mjs --fail-on-facts` as a hard gate in CI, a pre-commit hook or a content pipeline. It compares an original text with an edited text and exits with code 3 when a `changed` fact falls outside an explicit allowlist. Add `--strict-facts` to also block `check`-level items such as a softened duty, a lost bound or a range that became separate choices. It uses only local Node scripts: no model, no API key, no network.
 
 ## One command
 
@@ -10,17 +10,19 @@ node skills/not-just-x/scripts/check.mjs before.md after.md --fail-on-facts --al
 
 - Exit code 0: no changed fact outside the allowlist.
 - Exit code 2: the slop score reached `--fail-on`, if that flag is also used.
-- Exit code 3: at least one `changed` fact is outside the allowlist.
+- Exit code 3: at least one blocked fact change is outside the allowlist.
 - Exit code 1: usage or file error.
 
-`--allow-facts` takes a comma-separated list of case-insensitive substrings. Each entry is matched against the fact kind, message, old value and new value, so `"40,50"` allows a 40 to 50 change and `"date"` allows all date changes. Only level `changed` items block the gate. Level `check` items (a dropped hedge, a softened duty, a moved citation) appear in the report but do not fail the gate; read them or add your own review step.
+`--allow-facts` takes a comma-separated list of case-insensitive values or contextual phrases. A bare value matches an old or new value exactly (`"40"` allows that side only; `"40,50"` allows both sides). A phrase of two or more words, or a CJK phrase, matches the before/after sentence pair around the changed fact: `"40 loaves"` allows the change from `We sold 40 loaves` to `We sold 41 loaves`, and `"18 April"` allows a date change in that sentence. Bare kind names such as `"date"` no longer approve every change in a class; name the value or the phrase. The same rules apply to ISO dates and CJK date phrases.
+
+By default the gate blocks `changed` items. Level `check` items (a dropped hedge, a softened duty, a lost bound, a moved citation) are reported as warnings without failing the gate unless you add `--strict-facts` (or `strictFacts: true` in `.notjustx.json`); with strict mode they block too and need an allowlist entry or a rewrite. Enable `--strict-facts` (or the config equivalent; in the composite Action use `strict-facts: true`).
 
 JSON output adds a `factsGate` object when the gate is enabled:
 
 ```json
 {
   "facts": { "changed": 0, "check": 2, "items": [] },
-  "factsGate": { "enabled": true, "allow": ["40 loaves", "18 April"], "blocked": 0 }
+  "factsGate": { "enabled": true, "allow": ["40 loaves", "18 April"], "blocked": 0, "strict": false }
 }
 ```
 
@@ -30,6 +32,7 @@ JSON output adds a `factsGate` object when the gate is enabled:
 {
   "preset": "docs",
   "failOnFacts": true,
+  "strictFacts": false,
   "allowFacts": ["40 loaves", "18 April"]
 }
 ```
@@ -71,5 +74,5 @@ The same pattern works in GitLab CI, a pre-commit hook or a release script: expo
 
 - It checks fidelity to the draft you pass in, not whether the draft's facts are true. Verify sources separately; use `paper.mjs` for citations, p-values, reference lists and optional DOI lookup.
 - It does not compare files in batch mode. Pass two versions explicitly.
-- It does not block `check`-level warnings by default; pair it with `--fail-on` if you also want a style threshold.
+- It does not block `check`-level warnings by default; add `--strict-facts` to block them, and pair it with `--fail-on` if you also want a style threshold.
 - Names written in Han characters and month-less dates in Mandarin are documented limits and still need a human read; see [FAQ.md](FAQ.md).

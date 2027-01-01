@@ -237,6 +237,55 @@ test("Japanese, Korean and French dates, units and precision markers are tracked
   clean("La réunion est lundi.", "La réunion aura lieu lundi.");
 });
 
+test("ISO and numeric calendar dates compare by date value", () => {
+  flags("Dates: 2027-01-02.", "Dates: 2027-02-01.", "changed:date");
+  flags("Report issued 2027/01/02.", "Report issued 2027/02/01.", "changed:date");
+  clean("Dates: 2027-01-02.", "Dates: 2027-01-02.");
+  clean("Report issued 2027/01/02.", "Report issued on 2027-01-02.");
+  const j = compare("Dates: 2027-01-02.", "Dates: 2027-02-01.");
+  assert.ok(j.items.some((x) => x.from === "2027 year month 1 day 2" || x.from === "2 January 2027" || /2027 year month 1 day 2/.test(x.from ?? "")), JSON.stringify(j.items));
+});
+
+test("range meaning is guarded when a range becomes separate choices", () => {
+  flags("The range is 3-5 days.", "The range is 3 or 5 days.", "check:number");
+  flags("The range is 3 or 5 days.", "The range is 3-5 days.", "check:number");
+  clean("The range is 3-5 days.", "The range is 3 to 5 days.");
+});
+
+test("polarity flips are reported", () => {
+  flags("The board approved the plan.", "The board rejected the plan.", "changed:polarity");
+  flags("Peserta setuju dengan rencana.", "Peserta menolak rencana.", "changed:polarity");
+  flags("Le conseil a approuvé le plan.", "Le conseil a rejeté le plan.", "changed:polarity");
+  flags("会议批准了计划。", "会议拒绝了计划。", "changed:polarity");
+  clean("The board approved the plan after it rejected the draft.", "The board approved the plan after it rejected the draft.");
+  clean("The board approved the plan.", "The board approved the plan.");
+});
+
+test("future plans do not silently become completed actions", () => {
+  flags("The board will approve the plan.", "The board has approved the plan.", "changed:tense");
+  flags("The board will approve the plan.", "The board approved the plan.", "check:tense");
+  clean("The board will approve the plan.", "The board is going to approve the plan.");
+  flags("Dewan akan menyetujui rencana.", "Dewan sudah menyetujui rencana.", "changed:tense");
+  clean("Dewan akan menyetujui rencana.", "Dewan bakal menyetujui rencana.");
+});
+
+test("actor swaps are reported when the rest of the sentence stays", () => {
+  flags("Volunteers painted the fence.", "The council painted the fence.", "changed:actor");
+  const sameActor = compare("The board approved the plan.", "The board rejected the plan.");
+  assert.ok(!sameActor.items.some((x) => x.kind === "actor"), JSON.stringify(sameActor.items));
+  clean("SATUSEHAT menerima data dari 3.057 rumah sakit.", "Data dari 3.057 rumah sakit diterima SATUSEHAT.");
+  const named = compare("The report came from the ministry.", "The report came from the World Bank.");
+  assert.ok(named.items.some((x) => x.kind === "name"), JSON.stringify(named.items));
+  assert.ok(!named.items.some((x) => x.kind === "actor"), JSON.stringify(named.items));
+});
+
+test("short names and sentence-initial names are not silently lost", () => {
+  flags("AI and Bo Li wrote this.", "Bo Li wrote this.", "changed:name");
+  flags("Bo Li wrote this.", "Wrote this.", "changed:name");
+  clean("AI and Bo Li wrote this.", "The report was written by AI and Bo Li.");
+  assert.ok(extract("Bo Li wrote this.").name.includes("Bo Li"));
+});
+
 test("the fact guard checks fidelity to the draft, not whether the draft is true", () => {
   const r = compare("The study reports a 42% saving in 2025.", "The study reports a 42% saving in 2025.");
   assert.deepEqual(r.items, []);

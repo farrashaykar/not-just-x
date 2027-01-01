@@ -1,10 +1,10 @@
 // Loads the nearest .notjustx.json from the working directory upwards.
-// Allowed keys: mode, preset, lang, failOn, failOnFacts, allowFacts, only and skip. Use either mode or preset, not both.
+// Allowed keys: mode, preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only and skip. Use either mode or preset, not both.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 export const LANGUAGES = ["en", "id", "zh", "ja", "ko", "fr"];
-export const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "only", "skip"];
+export const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "strictFacts", "only", "skip"];
 
 // Friendly names for common jobs. A preset picks a mode; the mode controls which rules apply.
 export const PRESETS = {
@@ -110,7 +110,7 @@ export function findConfig(start = process.cwd()) {
  * Load and validate the nearest .notjustx.json upward from start.
  * @param {string} [start]
  * @param {{ modes?: string[] }} [options]
- * @returns {{ file: string | null, mode?: string, preset?: string, lang?: string, failOn?: number, failOnFacts?: boolean, allowFacts?: string[], only?: string[], skip?: string[] }}
+ * @returns {{ file: string | null, mode?: string, preset?: string, lang?: string, failOn?: number, failOnFacts?: boolean, allowFacts?: string[], strictFacts?: boolean, only?: string[], skip?: string[] }}
  */
 export function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   const file = findConfig(start);
@@ -145,6 +145,10 @@ export function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   if (raw.allowFacts !== undefined) {
     try { out.allowFacts = parseSelectors(raw.allowFacts); }
     catch (e) { throw new Error(`Invalid allowFacts in ${file}: ${e.message}`); }
+  }
+  if (raw.strictFacts !== undefined) {
+    if (typeof raw.strictFacts !== "boolean") throw new Error(`Invalid strictFacts in ${file}: ${String(raw.strictFacts)}`);
+    out.strictFacts = raw.strictFacts;
   }
   for (const key of ["only", "skip"]) {
     if (raw[key] === undefined) continue;

@@ -599,16 +599,9 @@
             "rag",
             "citations",
             "structured output",
-            "json output prompt",
-            "json schema prompt",
-            "grading rubric",
-            "evaluation rubric",
-            "judge prompt",
-            "prompt judge",
             "kontrak output",
             "structured data",
-            "prompt schema",
-            "output schema prompt"
+            "answer schema"
           ]
         },
         "image-prompts": {
@@ -789,13 +782,11 @@
             "pidato perpisahan",
             "sambutan perpisahan",
             "formal remarks",
-            "remarks",
-            "toast",
-            "toasts",
             "wedding toast",
-            "mc",
+            "wedding speech",
+            "mc script",
             "master of ceremonies",
-            "pembawa"
+            "pembawa acara"
           ]
         },
         "slides": {

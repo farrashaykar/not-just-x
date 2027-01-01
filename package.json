@@ -1,6 +1,6 @@
 {
   "name": "not-just-x",
-  "version": "0.36.0",
+  "version": "0.37.0",
   "description": "Anti-slop and humanizer skill and CLI for every medium, in English, Indonesian, Mandarin and beta language packs. No frontier model required.",
   "license": "MIT",
   "author": "Farras Haykar",

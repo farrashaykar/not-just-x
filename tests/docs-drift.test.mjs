@@ -7,6 +7,28 @@ import { RULES } from "../skills/not-just-x/scripts/slop.mjs";
 
 const ROOT = join(import.meta.dirname, ".."), read = (file) => readFileSync(join(ROOT, file), "utf8");
 
+test("every manifest domain and sub-medium is named in SKILL.md", () => {
+  const manifest = JSON.parse(read("skills/not-just-x/references/manifest.json")), skill = read("skills/not-just-x/SKILL.md");
+  for (const [domain, value] of Object.entries(manifest.domains)) {
+    assert.ok(skill.includes(`\`${domain}\``), `SKILL.md is missing domain ${domain}`);
+    for (const sub of Object.keys(value.subs)) assert.ok(skill.includes(`\`${sub}\``), `SKILL.md is missing sub-medium ${domain}/${sub}`);
+  }
+});
+
+test("public docs do not regress to stale 61-case, 22-run or weight claims", () => {
+  for (const file of ["README.md", "README.id.md", "README.ms.md", "README.es.md", "README.ja.md", "README.zh.md"]) {
+    const text = read(file);
+    assert.doesNotMatch(text, /96% (?:to|sampai|hingga|a|〜|到) 100%/, `${file}: stale 61-case headline remains`);
+    assert.doesNotMatch(text, /four drafts each|empat draf masing-masing|quatre brouillons chacun|cuatro borradores cada/, `${file}: stale draft count wording remains`);
+  }
+  for (const file of ["docs/MODELS.md", "docs/ROADMAP.md", "CHANGELOG.md", "docs/AUTONOMOUS-PLAN.md"]) {
+    assert.doesNotMatch(read(file), /39 failed checks across 22 runs/, `${file}: wrong 22-run total remains`);
+  }
+  assert.match(read("docs/MODELS.md"), /39 failed checks across 20 runs/);
+  assert.doesNotMatch(read("docs/BENCHMARKS.md"), /All four beta packs have fitted weights/);
+  assert.match(read("docs/BENCHMARKS.md"), /84 of the 185 rule ids/);
+});
+
 test("config keys, rule counts and backlog IDs stay aligned with the docs", () => {
   const rulesDoc = read("docs/RULES.md"), arch = read("docs/ARCHITECTURE.md"), audit = read("docs/AUDIT.md"), roadmap = read("docs/ROADMAP.md");
   for (const key of CONFIG_KEYS) {

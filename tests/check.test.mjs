@@ -18,7 +18,7 @@ test("an edit in place is compared with the kept original", () => {
 });
 test("--start refuses a pre-created symlink or loose temp store", () => {
   const fake = mkdtempSync(join(tmpdir(), "njx-check-tmp-")), outside = mkdtempSync(join(tmpdir(), "njx-check-outside-"));
-  const env = { ...process.env, TMPDIR: fake, TMP: fake, TEMP: fake }, f = file("store-safe.md", "We sold 40 loaves on Monday.");
+  const env = { ...process.env, TMPDIR: fake, TMP: fake, TEMP: fake, LOCALAPPDATA: fake }, f = file("store-safe.md", "We sold 40 loaves on Monday.");
   try {
     const first = spawnSync(process.execPath, [SCRIPT, "--start", f], { encoding: "utf8", env });
     assert.equal(first.status, 0, first.stderr);
@@ -33,6 +33,34 @@ test("--start refuses a pre-created symlink or loose temp store", () => {
     assert.equal(readdirSync(outside).length, 0);
   } finally {
     rmSync(fake, { recursive: true, force: true }); rmSync(outside, { recursive: true, force: true });
+  }
+});
+test("slop accepts - with --stdin as the same input, and still rejects real paths with --stdin", () => {
+  const text = "It's not just a shop, it's a movement. We sold 40 loaves on Monday.";
+  const r = spawnSync(process.execPath, [SLOP, "-", "--stdin", "--json"], { encoding: "utf8", input: text });
+  assert.equal(r.status, 0, r.stderr);
+  const j = JSON.parse(r.stdout);
+  assert.equal(j.file, "-");
+  assert.ok(j.findings.some((f) => f.rule === "en-contrast-frame"));
+  const both = spawnSync(process.execPath, [SLOP, "-", "--stdin", file("stdin-extra.md", "Plain text.")], { encoding: "utf8", input: text });
+  assert.equal(both.status, 1);
+  assert.match(both.stderr, /cannot be combined with file paths/);
+});
+test("win32 refuses a temp store with a broad ACL", { skip: process.platform !== "win32" }, () => {
+  const fake = mkdtempSync(join(tmpdir(), "njx-win-acl-")), f = file("store-acl.md", "We sold 40 loaves on Monday.");
+  try {
+    const env = { ...process.env, LOCALAPPDATA: fake, TMPDIR: fake, TMP: fake, TEMP: fake };
+    const first = spawnSync(process.execPath, [SCRIPT, "--start", f], { encoding: "utf8", env });
+    assert.equal(first.status, 0, first.stderr);
+    const store = readdirSync(fake).find((n) => n.startsWith("not-just-x-"));
+    assert.ok(store, "private store created under LOCALAPPDATA");
+    const grant = spawnSync("icacls", [join(fake, store), "/grant", "*S-1-5-32-545:(OI)(CI)R"], { encoding: "utf8" });
+    assert.equal(grant.status, 0, grant.stderr);
+    const bad = spawnSync(process.execPath, [SCRIPT, "--start", f], { encoding: "utf8", env });
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /refusing unsafe temporary store/);
+  } finally {
+    rmSync(fake, { recursive: true, force: true });
   }
 });
 test("one file without a kept original gives a report", () => assert.match(run(file("b.md", "Kami bukan sekadar toko, tapi rumah kedua.")).stdout, /^slop score \d+ of 100/));
@@ -79,14 +107,15 @@ test("three or more files get one report each, per-file code mode and batch fail
   assert.equal(missing.status, 1); assert.match(missing.stderr, /cannot read .*nope\.md/);
 });
 
-test("--fail-on-facts exits 3 for changed facts and accepts an allow-facts whitelist", () => {
+test("--fail-on-facts blocks changed facts and accepts exact values or contextual phrases", () => {
   const a = file("gate-a.md", "We sold 40 loaves on Monday."), b = file("gate-b.md", "We sold 50 loaves on Monday."), c = file("gate-c.md", "We sold 40 loaves on Monday and opened at seven.");
   const blocked = run(a, b, "--fail-on-facts");
   assert.equal(blocked.status, 3, blocked.stderr);
-  assert.match(blocked.stdout, /Fact gate: blocked 2 changed facts outside the allow-facts list\./);
+  assert.match(blocked.stdout, /Fact gate: blocked 2 fact changes outside the allow-facts list\./);
   const partial = JSON.parse(run(a, b, "--fail-on-facts", "--allow-facts", "50", "--json").stdout);
   assert.equal(partial.factsGate.enabled, true);
   assert.equal(partial.factsGate.blocked, 1);
+  assert.equal(partial.factsGate.strict, false);
   assert.deepEqual(partial.factsGate.allow, ["50"]);
   assert.equal(run(a, b, "--fail-on-facts", "--allow-facts", "50").status, 3);
   const passed = JSON.parse(run(a, b, "--fail-on-facts", "--allow-facts", "40,50", "--json").stdout);
@@ -95,10 +124,35 @@ test("--fail-on-facts exits 3 for changed facts and accepts an allow-facts white
   assert.equal(human.status, 0, human.stderr);
   assert.match(human.stdout, /Fact gate: passed/);
 
+  const p1 = file("gate-loaves-1.md", "We sold 40 loaves on Monday."), p2 = file("gate-loaves-2.md", "We sold 41 loaves on Monday.");
+  const phrase = JSON.parse(run(p1, p2, "--fail-on-facts", "--allow-facts", "40 loaves", "--json").stdout);
+  assert.equal(phrase.factsGate.blocked, 0, JSON.stringify(phrase.facts));
+  assert.equal(run(p1, p2, "--fail-on-facts", "--allow-facts", "40 loaves").status, 0);
+  assert.equal(run(p1, p2, "--fail-on-facts", "--allow-facts", "40").status, 3);
+  assert.equal(run(p1, p2, "--fail-on-facts", "--allow-facts", "41").status, 3);
+
+  const d1 = file("gate-date-1.md", "The report is due 18 April."), d2 = file("gate-date-2.md", "The report is due 19 April.");
+  assert.equal(run(d1, d2, "--fail-on-facts", "--allow-facts", "18 April").status, 0);
+  assert.equal(run(d1, d2, "--fail-on-facts", "--allow-facts", "date").status, 3);
+  assert.equal(run(d1, d2, "--fail-on-facts", "--allow-facts", "18 April,19 April").status, 0);
+  const i1 = file("gate-iso-1.md", "Dates: 2027-01-02."), i2 = file("gate-iso-2.md", "Dates: 2027-02-01.");
+  assert.equal(run(i1, i2, "--fail-on-facts", "--allow-facts", "2027-01-02,2027-02-01").status, 0);
+  assert.equal(run(i1, i2, "--fail-on-facts").status, 3);
+
   const soft = file("gate-soft.md", "Applicants must submit by Friday."), softer = file("gate-softer.md", "Applicants should submit by Friday.");
   const softRun = run(soft, softer, "--fail-on-facts", "--json");
   assert.equal(softRun.status, 0);
+  assert.equal(JSON.parse(softRun.stdout).factsGate.strict, false);
   assert.ok(JSON.parse(softRun.stdout).facts.items.some((x) => x.level === "check"));
+  const strictSoft = run(soft, softer, "--fail-on-facts", "--strict-facts", "--json");
+  assert.equal(strictSoft.status, 3);
+  const strictJson = JSON.parse(strictSoft.stdout);
+  assert.equal(strictJson.factsGate.strict, true);
+  assert.equal(strictJson.factsGate.blocked, 1);
+  assert.equal(run(soft, softer, "--fail-on-facts", "--strict-facts", "--allow-facts", "must,should").status, 0);
+  const bound = file("gate-bound.md", "It takes up to 12 hours."), boundEdit = file("gate-bound-2.md", "It takes 12 hours.");
+  assert.equal(run(bound, boundEdit, "--fail-on-facts").status, 0);
+  assert.equal(run(bound, boundEdit, "--fail-on-facts", "--strict-facts").status, 3);
   assert.equal(run(a, "--fail-on-facts").status, 1);
   const batch = run(a, b, c, "--fail-on-facts");
   assert.equal(batch.status, 1);

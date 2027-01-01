@@ -74,10 +74,15 @@ test(".notjustx.json can turn on the facts gate and whitelist values", () => {
     assert.equal(JSON.parse(passed.stdout).factsGate.blocked, 0);
     const overridden = run(CHECK, ["before.md", "after.md", "--allow-facts", "40"], { cwd: dir });
     assert.equal(overridden.status, 3);
+    writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ failOnFacts: true, allowFacts: ["40", "50"], strictFacts: true }));
+    const strict = JSON.parse(run(CHECK, ["before.md", "after.md", "--json"], { cwd: dir }).stdout);
+    assert.equal(strict.factsGate.strict, true);
     writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ failOnFacts: "yes" }));
     assert.match(run(CHECK, ["before.md", "after.md"], { cwd: dir }).stderr, /Invalid failOnFacts/);
     writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ allowFacts: 5 }));
     assert.match(run(CHECK, ["before.md", "after.md"], { cwd: dir }).stderr, /Invalid allowFacts/);
+    writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ strictFacts: "yes" }));
+    assert.match(run(CHECK, ["before.md", "after.md"], { cwd: dir }).stderr, /Invalid strictFacts/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -102,12 +102,38 @@
       "commit": "ee3ec4b84ec1b3a04e105696e634f67cf2b7ff2e",
       "version": "0.12.0 (main; latest release v0.11.0)",
       "licence": "MIT",
-      "stars": 1261,
+      "stars": 1264,
       "languages": ["zh"],
       "skills": { "qu-ai-wei": "." },
       "start": {},
       "about": "Simplified Chinese rewrite and humanizer skill with a pattern catalogue, editing boundaries and examples; excludes Traditional Chinese and translation",
-      "source": "README, 安装: npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei; SKILL.md name qu-ai-wei; README asks for the final version only."
+      "source": "README, Install: npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei; SKILL.md name qu-ai-wei; README asks for the final version only. A newer main commit d1285f7 was checked on 1 January 2027; this pin stays on ee3ec4b until re-pinned."
+    },
+    {
+      "name": "humanizer-zh",
+      "repo": "op7418/Humanizer-zh",
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "version": "main, updated 23 September 2026 (no releases)",
+      "licence": "MIT",
+      "stars": 26031,
+      "languages": ["zh"],
+      "skills": { "humanizer-zh": "." },
+      "start": {},
+      "about": "Simplified Chinese editing guidance with 31 checkpoints, constraint priority, Chinese-specific syntax checks and before/after examples; says it is not a detector and allows unchanged text",
+      "source": "README, Install: npx skills add https://github.com/op7418/Humanizer-zh.git; SKILL.md at root; README says final rewrite by default and review-only when asked."
+    },
+    {
+      "name": "shuorenhua",
+      "repo": "MrGeDiao/shuorenhua",
+      "commit": "74358ec363d0b7272aa3372a42d6ef4a0fe6ebb0",
+      "version": "3.0.1 (release v3.0.1)",
+      "licence": "MIT",
+      "stars": 3223,
+      "languages": ["zh", "en"],
+      "skills": { "shuorenhua": "skills/shuorenhua" },
+      "start": {},
+      "about": "Chinese-first writing editor with a safe/guessed revision list, rollback, project preferences and note-to-draft mode; also handles English",
+      "source": "README, Install: npx skills add MrGeDiao/shuorenhua; the full version is four Markdown files under skills/shuorenhua; README documents revision lists, undo commands and .shuorenhua.md preferences."
     },
     {
       "name": "japanese-humanizer",
@@ -119,8 +145,47 @@
       "languages": ["ja"],
       "skills": { "japanese-humanizer": "plugins/japanese-humanizer/skills/japanese-humanizer" },
       "start": {},
-      "about": "Japanese-specific Agent Skill for natural Japanese prose with taxonomy, quick rules, revision playbook and an optional Node profiling script; very small adoption",
-      "source": "README, インストール: npx skills add geonwoo-jeong/japanese-humanizer or the Claude Code plugin marketplace; root skills/japanese-humanizer is a symlink, so the plugin path is used."
+      "about": "Japanese-specific Agent Skill for natural Japanese prose with taxonomy, quick rules, revision playbook and an optional Node profiling script; very small adoption, kept as an alternate",
+      "source": "README, Install: npx skills add geonwoo-jeong/japanese-humanizer or the Claude Code plugin marketplace; root skills/japanese-humanizer is a symlink, so the plugin path is used."
+    },
+    {
+      "name": "natural-japanese",
+      "repo": "coji/natural-japanese",
+      "commit": "840bd400cbcb64c8b64d492a144da54fc05776c5",
+      "version": "2.0.0 (release v2.0.0)",
+      "licence": "MIT",
+      "stars": 2159,
+      "languages": ["ja"],
+      "skills": { "natural-japanese": "skills/natural-japanese" },
+      "start": {},
+      "about": "Japanese work-document writing skill with reading-load lint, outline, terms, calques and new-fact scripts; says it never adds facts or certainty; optional Python scripts need uv and SudachiPy",
+      "source": "README, Install: npx skills add coji/natural-japanese; SKILL.md at skills/natural-japanese; scripts under skills/natural-japanese/scripts; shell is disabled in the comparison harness, so test without its scripts first."
+    },
+    {
+      "name": "stop-ai-slop-jp",
+      "repo": "iKora128/stop-ai-slop-jp",
+      "commit": "e09d32796f253a62693885757cea484c275d06f2",
+      "version": "main, updated 11 June 2026 (no releases)",
+      "licence": "MIT",
+      "stars": 496,
+      "languages": ["ja"],
+      "skills": { "stop-ai-slop-jp": "." },
+      "start": {},
+      "about": "Japanese review-and-rewrite skill adapted from stop-slop with priority stance, subject, structure, vocabulary and punctuation, plus a five-axis heuristic score",
+      "source": "README, Install: git clone https://github.com/iKora128/stop-ai-slop-jp ~/.claude/skills/stop-ai-slop-jp; SKILL.md at root with references phrases, structures and examples."
+    },
+    {
+      "name": "gonta-humanizer-ja",
+      "repo": "gonta223/humanizer-ja",
+      "commit": "35d59240a1fc919fae818f55c76dd3f8205c79f1",
+      "version": "main, updated 9 December 2026 (no releases)",
+      "licence": "MIT",
+      "stars": 172,
+      "languages": ["ja"],
+      "skills": { "humanizer-ja": "." },
+      "start": {},
+      "about": "Japanese humanizer skill with a 30-pattern checklist, false-positive guards, human-evidence keep list and a three-pass self-audit",
+      "source": "README, Install: cp -r humanizer-ja ~/.claude/skills/humanizer-ja; SKILL.md at root."
     },
     {
       "name": "im-not-ai",
@@ -128,7 +193,7 @@
       "commit": "2b38e63cbb48ac23d2909bce6d8206e214f90b20",
       "version": "2.5.4",
       "licence": "MIT",
-      "stars": 7240,
+      "stars": 7242,
       "languages": ["ko"],
       "skills": { "humanize-korean": "skills/humanize-korean" },
       "start": {},
@@ -145,8 +210,34 @@
       "languages": ["fr"],
       "skills": { "french-humanizer": "." },
       "start": {},
-      "about": "French adaptation of blader/humanizer with 42 register profiles, French-specific patterns, examples and optional Python scan/clean scripts; very small adoption",
+      "about": "French adaptation of blader/humanizer with 42 register profiles, French-specific patterns, examples and optional Python scan/clean scripts; very small adoption, kept as an alternate",
       "source": "README, Installation: git clone https://github.com/kofekod23/french-humanizer.git ~/.claude/skills/french-humanizer; Usage: /french-humanizer or ask in plain French; SKILL.md name french-humanizer. LICENSE text is MIT while the GitHub API licence field reports Other."
+    },
+    {
+      "name": "humanizer-fr",
+      "repo": "ferr079/humanizer-fr",
+      "commit": "c5d0e8b5f4f39554843af48b9bc00f65b06ea6b4",
+      "version": "3.0.0 (release v3.0.0)",
+      "licence": "MIT",
+      "stars": 45,
+      "languages": ["fr"],
+      "skills": { "humanizer-fr": "." },
+      "start": {},
+      "about": "French adaptation of blader/humanizer with 29 patterns in seven sections, French typography, anglicisms and register care; self-contained with no code",
+      "source": "README, Install: /plugin marketplace add ferr079/humanizer-fr then /plugin install humanizer-fr@humanizer-fr, or copy SKILL.md; README says the single SKILL.md is self-contained and not for detector evasion."
+    },
+    {
+      "name": "cc-skills-humaniseur-fr",
+      "repo": "samber/cc-skills",
+      "commit": "e5d716ee487337a59875121469094e8fa0e84fbe",
+      "version": "repo 2.3.0; skill 1.1.3",
+      "licence": "MIT",
+      "stars": 395,
+      "languages": ["fr"],
+      "skills": { "humaniseur-fr": "skills/humaniseur-fr" },
+      "start": {},
+      "about": "French humanising skill in a larger collection: 38 patterns, French anglicisms and typography, register priority, a three-signal density rule and regional voice guidance",
+      "source": "SKILL.md front matter name humaniseur-fr, version 1.1.3, allowed-tools Read Edit Write Glob Grep Agent AskUserQuestion; path skills/humaniseur-fr; README of the collection lists the skill."
     }
   ],
   "words": {

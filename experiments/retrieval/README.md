@@ -29,7 +29,7 @@ The main set is the 56 in-scope practice items (28 English, 28 Indonesian); beha
 ### Files
 
 - [`run.mjs`](run.mjs): evaluation, CLI, BM25, baseline, bilingual lexicon. Node 20 built-ins only; no packages and no network.
-- [`results.json`](results.json): full output, including per-query top-3 domains/subs and ranks. The current references used for the committed results have hash `be341adfbf97cdc2` (`meta.refsHash`).
+- [`results.json`](results.json): full output, including per-query top-3 domains/subs and ranks. The current references used for the committed results have hash `77e40f76f11600e9` (`meta.refsHash`).
 - No files outside `experiments/retrieval/` were modified by this experiment.
 
 Run it:
@@ -193,10 +193,10 @@ Measured in the final run on this machine (Windows, Node v26.15.1; the script us
 
 | Measurement | Result |
 |---|---|
-| In-memory index build, 25 rebuilds | **23.8 ms median** (min 19.1 ms, max 31.3 ms) |
-| File load from disk (57 files + manifest) | 63.1 ms (cold build including load: 92.9 ms) |
+| In-memory index build, 25 rebuilds | **21.7 ms median** (min 20.3 ms, max 30.0 ms) |
+| File load from disk (57 files + manifest) | 67.6 ms (cold build including load: 97.1 ms) |
 | BM25 query latency, 149 router calls × 40 reps | **0.33 ms average**, p95 0.76 ms |
-| Keyword baseline query latency, same calls | 0.45 ms average, p95 1.08 ms |
+| Keyword baseline query latency, same calls | 0.46 ms average, p95 1.11 ms |
 | BM25 query latency without expansion (ablation run) | 0.18 ms average, p95 0.40 ms |
 
 These are the values stored in `results.json` for the final run; earlier runs ranged roughly 20 to 57 ms for the build and 0.2 to 1.4 ms per BM25 query depending on machine load. The timings vary with machine load.

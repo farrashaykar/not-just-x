@@ -14,7 +14,7 @@ test("ClawHub audit fixes stay wired into the skill, references and scripts", ()
   assert.ok(skill.split(/\r?\n/).length <= 200, "SKILL.md grew past the scanner line bound");
   for (const name of ["cli.md", "revision.md"]) assert.ok(manifest.shared.includes(name), `${name} missing from shared manifest`);
   const aliases = Object.values(manifest.domains).flatMap((d) => Object.values(d.subs).flatMap((s) => s.aliases ?? []));
-  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini"]) assert.ok(!aliases.includes(bad), `generic alias returned: ${bad}`);
+  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini", "resume", "riwayat", "bullets"]) assert.ok(!aliases.includes(bad), `generic alias returned: ${bad}`);
   const revision = read("skills/not-just-x/references/revision.md");
   for (const part of ["keep a copy of the original", "replace that file only when the user asked", "never overwrite unrelated existing content"]) assert.ok(revision.includes(part), `revision overwrite guard missing: ${part}`);
   const comments = read("skills/not-just-x/references/mediums/code/comments.md"), codeCore = read("skills/not-just-x/references/mediums/code/core.md");
@@ -36,6 +36,10 @@ test("ClawHub audit fixes stay wired into the skill, references and scripts", ()
     assert.ok(!r.findings.some((f) => f.rule === "ja-formal-pile" || f.rule === "ja-hope-ending"), `ordinary Japanese politeness flagged: ${polite}`);
   }
   assert.ok(inspect("資料を確認させていただきますので、ご確認のほどよろしくお願いいたします。", { lang: "ja", mode: "general" }).findings.some((f) => f.rule === "ja-formal-pile"));
+  for (const closing of ["引き続きよろしくお願いいたします。", "今後ともよろしくお願い申し上げます。"]) {
+    assert.ok(!inspect(closing, { lang: "ja", mode: "general" }).findings.some((f) => f.rule === "ja-thanks-closer"), `ordinary Japanese closing flagged: ${closing}`);
+  }
+  assert.ok(inspect("記事は金曜日に公開します。最後までお読みいただきありがとうございました。", { lang: "ja", mode: "general" }).findings.some((f) => f.rule === "ja-thanks-closer"));
   for (const polite of ["Bonne journée.", "Nous vous remercions par avance."]) {
     assert.ok(!inspect(polite, { lang: "fr", mode: "general" }).findings.some((f) => f.rule === "fr-formal-pile" || f.rule === "fr-hope-ending"), `ordinary French politeness flagged: ${polite}`);
   }

@@ -23,6 +23,8 @@ The first call lists what sounds machine-made and keeps a copy of the original i
 - `paper.mjs` checks citations, p-values and DOI formats; see `references/mediums/academic/core.md`. Only `paper.mjs --lookup` uses the network.
 - `scripts/alt.mjs page.html` checks HTML, SVG or Markdown image alt text with `--json`, `--redact` and `--fail`; see `references/mediums/ux/alt-text.md`.
 - `scripts/register.mjs draft.md edited.md` checks casual terms, line breaks and officialese in English or Indonesian with `--json` and `--fail`; see `references/language/register.md`.
+- `scripts/rhythm.mjs draft.md` prints descriptive sentence-length variation, paragraph rhythm, punctuation, script ratios and formatting counts with `--lang` and `--json`; the numbers are not an authorship test and carry no pass/fail threshold.
+- `scripts/effort.mjs draft.md` suggests a light, standard or heavy editing path from the deterministic pre-score, with the minimum reference list and steps; `--force`, `--lang`, `--mode` and `--json` are supported; it is a budget hint and never replaces the fact guard.
 - `scripts/seo.mjs page.html` checks the SEO title, meta description and H1 with `--json`, `--redact` and `--fail`; see `references/mediums/product/seo.md`.
 - `scripts/slides.mjs deck.md` checks slides separated by `---` with `--json`, `--redact` and `--fail`; see `references/mediums/formal/slides.md`.
 - `scripts/repro.mjs` writes a JSON reproducer with `--json` or `--out file`. It refuses an `--out` path that resolves to an input file (including hard links and symlinks), so it cannot overwrite drafts.

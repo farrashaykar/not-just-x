@@ -69,7 +69,7 @@ test("presets pick a mode by job name and --list-rules shows the applicable pack
 
   const list = run(SLOP, ["--list-rules", "--preset", "paper", "--lang", "en"]);
   assert.equal(list.status, 0, list.stderr);
-  assert.match(list.stdout, /^\d+ of 185 rules apply to academic mode for en \(paper preset\)/);
+  assert.match(list.stdout, /^\d+ of 197 rules apply to academic mode for en \(paper preset\)/);
   assert.match(list.stdout, /en-academic-cliche/);
   assert.doesNotMatch(list.stdout, /en-comment-narration/);
   const j = JSON.parse(run(SLOP, ["--list-rules", "--preset", "paper", "--lang", "en", "--json"]).stdout);
@@ -82,7 +82,7 @@ test("presets pick a mode by job name and --list-rules shows the applicable pack
   assert.ok(!j.rules.some((r) => r.id === "en-comment-narration"));
   const general = JSON.parse(run(SLOP, ["--list-rules", "--json"]).stdout);
   assert.equal(general.mode, "general");
-  assert.equal(general.total, 185);
+  assert.equal(general.total, 197);
 });
 
 test(".notjustx.json accepts preset, only and skip, and CLI flags override", () => {

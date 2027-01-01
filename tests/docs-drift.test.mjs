@@ -26,7 +26,7 @@ test("public docs do not regress to stale 61-case, 22-run or weight claims", () 
   }
   assert.match(read("docs/MODELS.md"), /39 failed checks across 20 runs/);
   assert.doesNotMatch(read("docs/BENCHMARKS.md"), /All four beta packs have fitted weights/);
-  assert.match(read("docs/BENCHMARKS.md"), /84 of the 185 rule ids/);
+  assert.match(read("docs/BENCHMARKS.md"), /89 of the 197 rule ids/);
 });
 
 test("config keys, rule counts and backlog IDs stay aligned with the docs", () => {
@@ -36,10 +36,10 @@ test("config keys, rule counts and backlog IDs stay aligned with the docs", () =
     assert.ok(arch.split("\n").find((line) => line.includes("config.mjs")).includes(key), `docs/ARCHITECTURE.md is missing config key ${key}`);
   }
   const counts = { shared: RULES.filter((r) => !r.lang).length, en: RULES.filter((r) => r.lang === "en").length, id: RULES.filter((r) => r.lang === "id").length, zh: RULES.filter((r) => r.lang === "zh").length, ja: RULES.filter((r) => r.lang === "ja").length, ko: RULES.filter((r) => r.lang === "ko").length, fr: RULES.filter((r) => r.lang === "fr").length };
-  assert.equal(RULES.length, 185);
-  assert.deepEqual(counts, { shared: 19, en: 44, id: 35, zh: 36, ja: 17, ko: 17, fr: 17 });
-  assert.match(rulesDoc, /185 rules: 19 shared, 44 English, 35 Indonesian, 36 Mandarin and 17 each for beta Japanese, Korean and French/);
-  assert.match(audit, /185 rules \(19 shared, 44 English, 35 Indonesian, 36 Mandarin, 17 Japanese, 17 Korean, 17 French\)/);
+  assert.equal(RULES.length, 197);
+  assert.deepEqual(counts, { shared: 19, en: 44, id: 35, zh: 39, ja: 20, ko: 20, fr: 20 });
+  assert.match(rulesDoc, /197 rules: 19 shared, 44 English, 35 Indonesian, 39 Mandarin and 20 each for beta Japanese, Korean and French/);
+  assert.match(audit, /197 rules \(19 shared, 44 English, 35 Indonesian, 39 Mandarin, 20 Japanese, 20 Korean, 20 French\)/);
   for (const id of ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "D1", "D2", "D3", "D4", "D5", "E1", "E2"]) {
     assert.ok(roadmap.includes(`| ${id} |`), `docs/ROADMAP.md backlog register is missing ${id}`);
   }

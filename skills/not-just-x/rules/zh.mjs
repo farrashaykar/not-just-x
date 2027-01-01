@@ -245,6 +245,27 @@ const rules = [
     fine: ["他的原话是：“先别急——我们周五再看。”"],
   },
   {
+    id: "zh-long-attributive", strength: 2,
+    why: "A long stack of 的 modifiers before the noun buries what the sentence is about.", fix: "Split the modifiers into short clauses and name the actor and the action.",
+    find: /(?:[^。！？，\n]{1,24}的){3}/gu,
+    examples: [["这是一个面向中小企业的、覆盖采购与报销流程的、可以按需配置的云端财务管理系统。", "这是面向中小企业的云端财务系统，支持采购和报销，也能按需配置。"], ["这份由多个部门共同起草的、经过三轮讨论修改的、面向全体员工的报销流程说明已经发布。", "这份报销流程说明由多个部门起草，经过三轮讨论，面向全体员工发布。"]],
+    fine: ["这是面向中小企业的云端财务系统，支持采购和报销。", "他昨天买的红色苹果放在桌上。"],
+  },
+  {
+    id: "zh-bei-stack", strength: 2,
+    why: "Two or more 被 constructions in one sentence make the text read like a translated or officialese passive chain.", fix: "Use active subjects and verbs: say who does what.",
+    find: /被[^。！？\n]{1,35}被/gu,
+    examples: [["这项流程被认为过于复杂，而被要求在下周前重新提交。", "团队认为流程太复杂，要求下周前重新提交。"], ["申请材料被退回后，又被要求补充两份证明。", "审核人员退回申请，并要求补两份证明。"]],
+    fine: ["杯子被打破了。", "报告已经提交给主管。"],
+  },
+  {
+    id: "zh-four-char-pile", strength: 2, onlyIn: ["general", "content", "product"],
+    why: "Three or more four-character slogans in a row turn a concrete plan into a rhythm pattern.", fix: "Name one action, the owner and the date; keep one phrase only if it carries a real target.",
+    measure: (doc) => at(doc, /[\u4e00-\u9fff]{4}[、，,][\u4e00-\u9fff]{4}[、，,][\u4e00-\u9fff]{4}/gu),
+    examples: [["公司将以创新为驱动，实现降本增效、提质扩容、稳步增长。", "公司今年把差旅审批从5步减到2步，预计每月省下40小时。"], ["下一步要精准施策、稳步推进、全面覆盖。", "下一步先在三个仓库试点，4月底前完成盘点。"],],
+    fine: ["会议讨论了预算、人员和时间安排。", "我们要把申请时间从3天缩短到1天。"],
+  },
+  {
     id: "zh-hype-hook", strength: 2, onlyIn: ["general", "content", "product"],
     why: "A hype hook promises a complete guide or a shortcut before saying what the text covers.", fix: "Say what the reader gets, with the steps, numbers or limits.",
     find: /保姆级(?:教程|攻略|指南)?|全网最全|全网首发|干货满满|建议(?:先)?收藏|一文看懂|一分钟(?:带你)?(?:看懂|了解|读完)|看完这篇就够了|手把手教你|零基础也能学会/gu,

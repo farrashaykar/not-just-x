@@ -127,5 +127,36 @@ const rules = [
     examples: [["Cette mise à jour n'est rien d'autre qu'une révolution pour l'équipe.", "Cette mise à jour divise par deux le temps de préparation des commandes."], ["Sans l'ombre d'un doute, cette méthode est la meilleure. C'est une preuve irréfutable de son efficacité.", "Cette méthode a fait gagner deux heures par semaine à trois des cinq personnes testées."]],
     fine: ["Il n'y a aucun doute sur la date de livraison : le colis arrive mardi.", "Cette recette ne contient rien d'autre que de la farine, de l'eau et du sel."],
   },
+  {
+    id: "fr-anglicism", strength: 2,
+    why: "English calques and translated buzzwords make the sentence read like copy translated from English.", fix: "Use the French verb or phrase: avoir du sens, traiter un problème, mettre en œuvre, en gros.",
+    find: /(?:faire|fait|font|faisait|faisaient) du sens|adress(?:er|e|ent|ait|aient) (?:un|le|ce) (?:problème|sujet|enjeu)|basiquement|(?:approche|solution|stratégie) holistique|définitivement (?:pas|oui|meilleur)|implément(?:er|e|ent|ait|aient) (?:une|la|sa) (?:stratégie|solution|idée|approche)|supporter (?:une|la) (?:charge|équipe)/giu,
+    examples: [["Cette décision fait du sens et adresse un problème réel.", "Cette décision a du sens et règle un vrai problème."], ["Nous allons implémenter une stratégie holistique, basiquement pour tout simplifier.", "Nous allons mettre en place une stratégie simple pour réduire le nombre d'étapes."]],
+    fine: ["Le logiciel implémente l'API décrite dans la documentation.", "Cette solution a du sens pour l'équipe.", "Il faut implémenter l'API avant vendredi."],
+  },
+  {
+    id: "fr-participle-depth", strength: 2,
+    why: "Stacked -ant clauses add analysis that the sentence does not earn.", fix: "Use a full clause with who does what, or cut the extra clause.",
+    measure: (doc) => {
+      const out = [];
+      for (const s of doc.sentences) {
+        const hits = [...s.text.matchAll(/(?:,\s*|\s+)(?:soulignant|mettant en lumière|reflétant|symbolisant|contribuant à|favorisant|englobant|illustrant|assurant|permettant)(?=\s)[^.,;!?\n]{3,90}/giu)];
+        if (hits.length >= 2) for (const m of hits) out.push({ index: s.index + m.index + m[0].indexOf(m[0].trimStart()), quote: m[0].trim() });
+      }
+      return out;
+    },
+    examples: [["La palette mêle bleu et or, reflétant la région, symbolisant son histoire et contribuant à son rayonnement.", "L'architecte a choisi du bleu, du vert et de l'or pour rappeler les champs et la côte."], ["Le rapport détaille les coûts, soulignant la hausse du transport, mettant en lumière la part du carburant et permettant de comparer les offres.", "Le rapport détaille les coûts : le transport représente 40 % de la hausse, dont 18 points viennent du carburant."]],
+    fine: ["Le rapport détaille les coûts, soulignant la hausse du transport.", "Le logiciel calcule le stock une fois par jour."],
+  },
+  {
+    id: "fr-ai-lexicon", strength: 2,
+    why: "Abstract superlatives (crucial, essentiel, clé, incontournable) repeat until every claim sounds equally important.", fix: "Say what changes, for whom and by how much; keep one exact word instead of three grand ones.",
+    measure: (doc) => {
+      const hits = [...doc.body.matchAll(/(?:crucial(?:e)?s?|essentiel(?:le)?s?|clé(?:s)?|incontournable|dans le paysage|au cœur de|force est de constater)/giu)].map((m) => ({ index: m.index, quote: m[0] }));
+      return hits.length >= 3 ? hits : [];
+    },
+    examples: [["Cette étape cruciale est essentielle et clé pour réussir.", "Cette étape réduit le délai de 5 à 2 jours."], ["Dans le paysage actuel, cette solution incontournable est essentielle.", "Le logiciel calcule le stock une fois par jour."]],
+    fine: ["La clé USB contient les trois fichiers.", "Cette étape est essentielle ; elle réduit le délai de 5 à 2 jours."],
+  },
 ];
 export default rules.map((r) => ({ lang: "fr", ...r }));

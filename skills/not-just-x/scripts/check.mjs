@@ -153,13 +153,21 @@ if (texts.length === 1) {
   const sentences = (t) => t.split(/(?<=[.!?…]["”')*]*)\s+|\n+/).map((s) => s.replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase()).filter((s) => s.split(" ").length >= 4);
   const old = sentences(texts[0]), now = new Set(sentences(texts[1])), same = old.filter((s) => now.has(s)).length;
   const facts = compare(texts[0], texts[1]);
+  const sentenceChangeShare = old.length ? Number(((old.length - same) / old.length).toFixed(3)) : 0;
+  const wordChangeShare = results[0].words ? Number((Math.abs(last.words - results[0].words) / Math.max(1, results[0].words)).toFixed(3)) : 0;
+  const editGuard = {
+    sentencesBefore: old.length, sentencesChanged: old.length - same, sentenceChangeShare,
+    wordsBefore: results[0].words, wordsAfter: last.words, wordChangeShare,
+    warning: old.length >= 4 && sentenceChangeShare > 0.6 ? "More than 60% of sentences changed; check that this is a requested retell and not over-editing." : wordChangeShare > 0.5 ? "Word count changed by more than 50%; check that no fact or request was cut or padded." : null,
+  };
   const gateBlocked = gateOn ? facts.items.filter((x) => (x.level === "changed" || strictFacts) && !allowFact(x, allowFacts, texts[0], texts[1])) : [];
   const factsGate = { enabled: gateOn, allow: allowFacts, blocked: gateBlocked.length, strict: strictFacts };
-  if (json) say(JSON.stringify({ files, mode, before: brief(results[0]), after: brief(last), unchangedSentences: { same, of: old.length }, newPatterns: fresh, facts, ...(gateOn ? { factsGate } : {}), gaps }, null, 2));
+  if (json) say(JSON.stringify({ files, mode, before: brief(results[0]), after: brief(last), unchangedSentences: { same, of: old.length }, editGuard, newPatterns: fresh, facts, ...(gateOn ? { factsGate } : {}), gaps }, null, 2));
   else {
     say(`${last.score == null ? `findings ${results[0].findings.length} -> ${last.findings.length}` : `slop score ${results[0].score} -> ${last.score}`}, words ${results[0].words} -> ${last.words}`);
     if (last.selection) say(selectionNote(last.selection));
     if (old.length >= 4 && mode !== "code") say(`${same} of ${old.length} sentences are unchanged. A repair leaves most of them alone, a retelling leaves few`);
+    if (editGuard.warning) say(`Edit check: ${editGuard.warning}`);
     if (fresh.length) say(`New in your version, or more often than before: ${fresh.join(", ")}`);
     say(last.findings.length ? `\nStill there:\n${report(last, false)}` : "\nNo known pattern left.");
     say(facts.items.length ? "\nFacts, each one needs a reason:" : "\nFacts: nothing changed.");

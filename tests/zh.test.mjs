@@ -130,7 +130,7 @@ export const drafts = [
 test("Mandarin has at least 30 rules and the beta list keeps growing in its own file", () => {
   const zh = RULES.filter((r) => r.lang === "zh");
   assert.ok(zh.length >= 30, `expected at least 30 zh rules, got ${zh.length}`);
-  assert.equal(zh.length, 36);
+  assert.equal(zh.length, 39);
 });
 
 test("17 realistic Mandarin drafts flag the new habits, stay quiet on the edit and keep facts", () => {

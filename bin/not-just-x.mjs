@@ -13,6 +13,8 @@ const COMMANDS = {
   check: "check.mjs",
   facts: "facts.mjs",
   voice: "voice.mjs",
+  rhythm: "rhythm.mjs",
+  effort: "effort.mjs",
   paper: "paper.mjs",
   route: "route.mjs",
   repro: "repro.mjs",
@@ -40,6 +42,8 @@ Commands:
   seo       check HTML SEO title, meta description and H1 for length, stuffing, claims and stock phrases
   slides    check Markdown slide decks for dense slides, long or missing titles, buzzwords, emoji bullets and stock closers
   voice     voice profile from samples and differences in a draft
+  rhythm    descriptive sentence rhythm, punctuation, script and formatting metrics
+  effort    suggest a light, standard or heavy editing path from a deterministic pre-score
   paper     citation, statistics and percentage checks for research drafts
   route     suggest a domain core and sub-medium from a request
   repro     one-command JSON reproducer with score, facts and timing

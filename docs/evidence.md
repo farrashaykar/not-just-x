@@ -241,11 +241,14 @@ On the 301 texts kept apart: AUC 0.614.
 | zh-preachy-tone | 0.0% | 0.0% | too rare | default |
 | zh-hype-hook | 0.0% | 0.0% | too rare | default |
 | zh-pseudo-insight | 0.0% | 0.0% | too rare | default |
+| zh-four-char-pile | 21.9% | 23.5% | 1.1 (0.8-1.4) | 0.00 |
 | zh-connector-pile | 1.4% | 1.3% | 0.9 (0.3-3.1) | 0.00 |
+| zh-long-attributive | 11.0% | 8.0% | 0.7 (0.5-1.2) | 0.00 |
 | zh-staged-reveal | 0.2% | 0.0% | too rare | default |
 | zh-hedge-stack | 0.2% | 0.0% | too rare | default |
 | zh-dash-pile | 1.2% | 0.3% | too rare | default |
 | zh-overpromise | 0.5% | 0.0% | too rare | default |
+| zh-bei-stack | 1.7% | 0.3% | 0.3 (0.0-1.5) | 0.00 |
 | same-opening | 4.5% | 0.0% | 0.0 (0.0-0.6) | 0.00 |
 
 | Genre | Label | Texts | Median score | Above 60 |
@@ -294,6 +297,9 @@ On the 146 texts kept apart: AUC 0.538.
 | ja-empty-cta | 0.0% | 0.0% | too rare | default |
 | ja-hedge-stack | 0.0% | 0.0% | too rare | default |
 | ja-pseudo-insight | 0.0% | 0.0% | too rare | default |
+| ja-reader-prelude | 0.0% | 0.0% | too rare | default |
+| ja-evaluative-closer | 0.0% | 0.0% | too rare | default |
+| ja-discourse-repeat | 0.0% | 0.0% | too rare | default |
 | ja-meta-opening | 1.0% | 0.0% | too rare | default |
 | same-opening | 1.5% | 0.0% | too rare | default |
 | ja-dash-pile | 8.0% | 0.8% | 0.1 (0.0-0.7) | 0.00 |
@@ -307,12 +313,12 @@ On the 146 texts kept apart: AUC 0.538.
 
 ## Korean: 200 human and 122 machine texts
 
-On the 104 texts kept apart: AUC 0.574.
+On the 104 texts kept apart: AUC 0.569.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
 | 5.0% of the human training texts | 27 | 6.8% | 22.6% |
-| 10.0% of the human training texts | 0 | 8.2% | 22.6% |
+| 10.0% of the human training texts | 0 | 9.6% | 22.6% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
@@ -341,8 +347,11 @@ On the 104 texts kept apart: AUC 0.574.
 | ko-popularity-claim | 1.0% | 0.8% | too rare | default |
 | ko-dash-pile | 3.5% | 1.6% | 0.5 (0.1-2.2) | 0.00 |
 | ko-hedge-stack | 0.5% | 0.0% | too rare | default |
+| ko-double-passive | 0.5% | 0.0% | too rare | default |
+| ko-pronoun-overuse | 16.5% | 2.5% | 0.2 (0.1-0.5) | 0.00 |
 | ko-overpromise | 2.5% | 0.0% | too rare | default |
 | same-opening | 9.0% | 0.0% | 0.0 (0.0-0.7) | 0.00 |
+| ko-translationese | 15.0% | 0.0% | 0.0 (0.0-0.4) | 0.00 |
 
 | Genre | Label | Texts | Median score | Above 60 |
 |---|---|---|---|---|
@@ -367,6 +376,7 @@ On the 127 texts kept apart: AUC 0.568.
 | hashtag-pile | 0.0% | 2.4% | too rare | default |
 | emoji-line-ends | 0.0% | 2.4% | too rare | default |
 | fr-empty-cta | 0.0% | 2.4% | too rare | default |
+| fr-ai-lexicon | 0.0% | 1.6% | too rare | default |
 | even-rhythm | 2.0% | 4.8% | 2.3 (0.7-7.6) | 1.34 |
 | leftover-markup | 0.0% | 0.0% | too rare | default |
 | bold-label-bullets | 0.0% | 0.0% | too rare | default |
@@ -383,6 +393,8 @@ On the 127 texts kept apart: AUC 0.568.
 | fr-overpromise | 0.0% | 0.0% | too rare | default |
 | fr-hedge-stack | 0.0% | 0.0% | too rare | default |
 | fr-pseudo-insight | 0.0% | 0.0% | too rare | default |
+| fr-anglicism | 0.0% | 0.0% | too rare | default |
+| fr-participle-depth | 0.0% | 0.0% | too rare | default |
 | fr-contrast-frame | 1.0% | 0.8% | too rare | default |
 | fr-connector-pile | 0.5% | 0.0% | too rare | default |
 | fr-vague-source | 0.5% | 0.0% | too rare | default |

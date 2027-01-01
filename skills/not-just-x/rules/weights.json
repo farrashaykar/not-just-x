@@ -256,13 +256,28 @@
   "zh-hope-ending": {
    "zh": 0
   },
+  "zh-four-char-pile": {
+   "zh": 0
+  },
   "zh-connector-pile": {
+   "zh": 0
+  },
+  "zh-long-attributive": {
+   "zh": 0
+  },
+  "zh-bei-stack": {
    "zh": 0
   },
   "ja-dash-pile": {
    "ja": 0
   },
   "ko-dash-pile": {
+   "ko": 0
+  },
+  "ko-pronoun-overuse": {
+   "ko": 0
+  },
+  "ko-translationese": {
    "ko": 0
   },
   "fr-dash-pile": {

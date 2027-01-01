@@ -38,11 +38,11 @@ skills/not-just-x/
 │   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
-│   ├── zh.mjs                   36 Mandarin Chinese rules (beta, 9 with corpus weights)
+│   ├── zh.mjs                   39 Mandarin Chinese rules (beta, 12 with corpus weights)
 │   ├── ja.mjs                   17 beta Japanese rules
 │   ├── ko.mjs                   17 beta Korean rules
 │   ├── fr.mjs                   17 beta French rules
-│   └── weights.json             fitted weights + bias for 84 of 185 rules (100 language slots); the rest use defaults
+│   └── weights.json             fitted weights + bias for 89 of 197 rules (105 language slots); the rest use defaults
 ├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/
     ├── slop.mjs                 findings + score + rule selection (--preset, --only, --skip, --list-rules)

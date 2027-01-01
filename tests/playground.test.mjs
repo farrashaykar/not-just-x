@@ -24,7 +24,7 @@ test("playground exposes the rule engine and fact guard without network APIs", (
   const engine = loadEngine();
   assert.deepEqual(plain(engine.MODES), MODES);
   assert.equal(engine.RULES.length, RULES.length);
-  assert.equal(engine.RULES.length, 185);
+  assert.equal(engine.RULES.length, 197);
   assert.equal(typeof engine.inspect, "function");
   assert.equal(typeof engine.compare, "function");
   assert.equal(typeof engine.report, "function");

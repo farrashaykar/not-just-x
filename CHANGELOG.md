@@ -2,6 +2,19 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.38.0] - 1 January 2027
+
+### Added
+- Native language layers (5K): 12 new beta rules with self-tested examples, fine sentences and matching language-reference rows: French `fr-anglicism`, `fr-participle-depth` and `fr-ai-lexicon`; Korean `ko-double-passive`, `ko-pronoun-overuse` and `ko-translationese`; Japanese `ja-reader-prelude`, `ja-evaluative-closer` and `ja-discourse-repeat`; Mandarin `zh-long-attributive`, `zh-bei-stack` and `zh-four-char-pile`. Rule counts are now 197: 19 shared, 44 English, 35 Indonesian, 39 Mandarin and 20 each for beta Japanese, Korean and French. `docs/LANGUAGE-LAYERS.md` records the layer model, guards and limits; beta labels stay.
+- `scripts/rhythm.mjs` (npm bin `rhythm`): descriptive sentence-length variation, paragraph sentence CV, punctuation per 1,000 characters, script ratios, and bold/bullet/heading counts with `--lang` and `--json`; no authorship verdict and no pass/fail threshold. `tests/rhythm.test.mjs`.
+- `scripts/effort.mjs` (npm bin `effort`): deterministic light, standard or heavy editing route from the local pre-score, with minimum reference set and steps (`--lang`, `--mode`, `--force`, `--json`); a budget hint only. `tests/effort.test.mjs`.
+- `check.mjs` JSON and human reports now include an `editGuard` block (changed-sentence share, word-change share and a warning when more than 60% of sentences or 50% of words changed); it warns, it does not fail the check. Golden check fixture and `tests/check.test.mjs` updated.
+
+### Changed
+- Score evidence refreshed with `node tools/measure.mjs --write`: weights cover 89 of 197 rule ids and 105 of 1,110 rule-by-language slots (41 English, 41 Indonesian, 12 Mandarin, 2 Japanese, 5 Korean, 4 French). Held-out AUC is English 0.806, Indonesian 0.920, Mandarin 0.614, Japanese 0.538, Korean 0.569 (changed from 0.574) and French 0.568; `docs/evidence.md`, `docs/BENCHMARKS.md`, `docs/LANGUAGE-READINESS.md`, `docs/FAQ.md`, `docs/AUDIT.md`, `docs/ARCHITECTURE.md`, six READMEs and the playground engine are synced. The six READMEs gained `rhythm.mjs` and `effort.mjs` toolbox rows; `docs/CONTEXT-PROFILE.md` reflects the larger reference set.
+- Verification: 444 tests pass; coverage 94.14% lines / 82.61% branches / 93.56% functions; lint (98 scripts, 24 JSON files, 8,301 data rows, 123 public docs), links (130 Markdown files, 2 HTML pages), visuals, metadata, checksums and playground parity pass.
+- Still open and not claimed: full change list with safe/guessed rollback and glossary/voice protection from 5L; refreshed peer comparison, native tasks/peer arms, native review and new corpus rows from 5C/5M. Beta packs stay beta.
+
 ## [0.37.0] - 1 January 2027
 
 ### Added

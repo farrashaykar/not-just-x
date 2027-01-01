@@ -120,5 +120,32 @@ const rules = [
     examples: [["이번 개편은 일하는 방식을 바꾸는 혁신이라고 해도 과언이 아닙니다.", "이번 개편으로 주문 처리 시간이 20분에서 8분으로 줄었습니다."], ["이 방법의 효과에는 의심의 여지가 없습니다.", "지난달 응답 시간은 4분에서 2분으로 줄었습니다."]],
     fine: ["이 정도면 충분하다고 생각합니다.", "내일 비가 올 것 같습니다."],
   },
+  {
+    id: "ko-double-passive", strength: 2,
+    why: "A double passive (되어진다, 되어지는) makes the sentence heavier and hides who acts.", fix: "Use the active verb or a plain passive once: 된다, 한다, 만든다.",
+    find: /되어진(?:다|다는|다고|다가|다면|다|고|며)|되어지는|되어졌다|되어질|되어지고|되어지며/gu,
+    examples: [["이 정책은 시민들의 의견을 반영하여 결정되어진다.", "시민 의견을 반영해 시가 다음 주에 결정한다."], ["지원금은 온라인으로 신청되어지고 있다.", "지원금은 온라인으로 신청한다."]],
+    fine: ["지원금은 온라인으로 신청한다.", "문이 자동으로 닫힌다."],
+  },
+  {
+    id: "ko-pronoun-overuse", strength: 2,
+    why: "Repeating 그는, 그녀는 or 그의 where Korean normally drops the subject reads like translated English.", fix: "Drop the pronoun when the subject is clear, or use the person's name once and continue without it.",
+    measure: (doc) => {
+      const hits = [...doc.body.matchAll(/(?<![\p{L}])그(?:가|는|의)|그녀(?:가|는|의)/gu)].map((m) => ({ index: m.index, quote: m[0] }));
+      return hits.length >= 3 ? hits : [];
+    },
+    examples: [["그는 회의에 늦게 도착했다. 그는 자료를 펴고, 그는 바로 설명을 시작했다.", "회의에 늦게 도착한 담당자는 자료를 펴고 바로 설명을 시작했다."], ["그녀는 보고서를 읽었다. 그녀는 표를 확인했고, 그녀의 메모도 남겼다.", "담당자는 보고서를 읽고 표를 확인한 뒤 메모를 남겼다."]],
+    fine: ["그 사람은 다음 주에 온다고 했다.", "그의 동료가 자료를 보냈다."],
+  },
+  {
+    id: "ko-translationese", strength: 2,
+    why: "Stiff calques such as 의 경우, 에 있어서, ~를 통해 and 에 의해 stack up in translated or machine-written Korean.", fix: "Use plain Korean: 는/은, 에서, 로; keep at most one of these phrases when the sentence needs it.",
+    measure: (doc) => {
+      const hits = [...doc.body.matchAll(/(?:의 경우(?:에는|에)?|에 있어서|에 대해(?:서)?|를 통해|을 통해|에 의해|에서의|에로의)/gu)].map((m) => ({ index: m.index, quote: m[0] }));
+      return hits.length >= 3 ? hits : [];
+    },
+    examples: [["외국인등록증의 경우 신청 절차가 복잡합니다. 이 서류는 인터넷을 통해 제출할 수 있으며, 담당자에 의해 확인됩니다.", "외국인등록증은 신청 절차가 복잡합니다. 인터넷으로 내면 담당자가 확인합니다."], ["회의에 있어서 중요한 점은 일정이며, 자료를 통해 공유되고, 팀에 의해 검토됩니다.", "회의에서 중요한 건 일정입니다. 자료는 미리 보내고 팀이 검토합니다."]],
+    fine: ["그 사람의 경우는 다릅니다.", "온라인을 통해 신청할 수 있습니다."],
+  },
 ];
 export default rules.map((r) => ({ lang: "ko", ...r }));

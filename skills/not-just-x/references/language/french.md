@@ -23,6 +23,9 @@ Le français est en beta. Les règles et exemples viennent de l'usage français,
 | Hedges empilés | « Cela pourrait peut-être avoir un impact » | Un seul hedge, ou le chiffre et la limite |
 | Certitude excessive | « N'est rien d'autre qu'une révolution », « Il ne fait aucun doute que », « Sans l'ombre d'un doute » | Dire ce qui a changé et de combien |
 | Reste de chatbot | « En tant qu'IA », « Voici quelques conseils », « N'hésitez pas à demander » | Supprimer et commencer par la réponse |
+| Anglicismes | « Faire du sens », « adresser un problème », « basiquement », « stratégie holistique » | Avoir du sens, traiter un problème, en gros, stratégie simple |
+| Participes en chaîne | « ..., reflétant la région, symbolisant son histoire et contribuant à... » | Une proposition complète avec qui fait quoi, ou couper la clause en trop |
+| Superlatifs abstraits | « Crucial », « essentiel », « clé », « incontournable », « dans le paysage » répétés | Dire ce qui change, pour qui et de combien ; garder un seul mot exact |
 
 ## Ce qui n'est pas un problème
 

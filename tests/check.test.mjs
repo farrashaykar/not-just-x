@@ -71,6 +71,17 @@ test("unchanged sentences are counted", () => {
   const a = "We bake bread every day. The shop opens at seven. My sister runs the till. The oven came from Bandung.", b = "We bake bread every day. We open at seven. My sister runs the till! The oven is from Bandung.";
   assert.match(run(file("f.md", a), file("g.md", b)).stdout, /2 of 4 sentences are unchanged/);
 });
+test("check reports an over-edit warning when most sentences are replaced", () => {
+  const a = file("edit-guard-a.md", "We sold 40 loaves on Monday. The shop opened at seven. My sister runs the till. The oven came from Bandung.");
+  const b = file("edit-guard-b.md", "The bakery moved to a new street. Fresh bread arrives every morning. Customers queue before noon. The team bought a second oven.");
+  const j = JSON.parse(run(a, b, "--json").stdout);
+  assert.equal(j.editGuard.sentencesBefore, 4);
+  assert.ok(j.editGuard.sentenceChangeShare >= 0.7, JSON.stringify(j.editGuard));
+  assert.match(j.editGuard.warning, /sentences changed/i);
+  const light = JSON.parse(run(a, file("edit-guard-c.md", "We sold 40 loaves on Monday. The shop opens at seven. My sister runs the till. The oven came from Bandung."), "--json").stdout);
+  assert.equal(light.editGuard.warning, null);
+  assert.ok(light.editGuard.sentenceChangeShare <= 0.3);
+});
 test("--json gives the same comparison as structured data", () => {
   const a = file("h.md", "It's not just a shop, it's a movement. We sold 40 loaves on Monday."), b = file("i.md", "We sold 40 loaves on Monday.");
   const j = JSON.parse(run(a, b, "--json").stdout);

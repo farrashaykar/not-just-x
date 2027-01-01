@@ -56,7 +56,7 @@ Then read the files that fit, and only those:
 
 Ask a question only if the answer changes the result and nobody but the user can give it. Otherwise choose, and say what you chose.
 
-If the medium is unclear and Node is available, `node "${CLAUDE_SKILL_DIR}/scripts/route.mjs" "<the request or draft>"` ranks the likely domain core and sub file from `references/manifest.json`. Treat it as a suggestion, not a gate, and read the chosen files before editing.
+If the medium is unclear and Node is available, `node "${CLAUDE_SKILL_DIR}/scripts/route.mjs" "<the request or draft>"` ranks the likely domain core and sub file from `references/manifest.json`. Treat it as a suggestion, not a gate, and read the chosen files before editing. For a long or dense draft, `effort.mjs` suggests a light, standard or heavy read path from a local pre-score; use it as a budget hint, not a gate.
 
 ## 2. Protect before you polish
 

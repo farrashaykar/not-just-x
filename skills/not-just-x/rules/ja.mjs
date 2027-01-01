@@ -130,5 +130,29 @@ const rules = [
     examples: [["この方法こそが生産性を上げる鍵にほかならない。", "この方法で、1件あたりの入力時間が10分から6分に短くなりました。"], ["この変化は業界の常識を覆すと言っても過言ではありません。", "在宅勤務を選ぶ社員が、昨年の12人から28人に増えました。"]],
     fine: ["この計算は合っているはずです。", "間違いなく来週届きます。"],
   },
+  {
+    id: "ja-reader-prelude", strength: 2,
+    why: "A stock prelude about organizing or explaining things for the reader delays the point.", fix: "Start with the fact or step; cut the promise to organize or explain.",
+    find: /(?:主な|重要な)?(?:ポイント|内容|手順|方法|やり方|特徴|注意点|理由)(?:を|は)[^。\n]{0,12}(?:整理|確認|紹介|まとめ)(?:して)?おき(?:たい|ます)|(?:いくつか|3つ|三つ|四つ|五つ)(?:の)?(?:ポイント|コツ|方法)[^。\n]{0,10}(?:紹介|解説|説明)(?:して)?おき(?:ます|たい)/gu,
+    examples: [["主なポイントを整理しておきます。料金は月額980円です。", "料金は月額980円です。"], ["便利な方法を3つ紹介しておきます。まず設定画面を開きます。", "設定画面を開き、通知をオンにします。"]],
+    fine: ["先に在庫を確認しておきます。", "資料の内容は金曜までに確認します。"],
+  },
+  {
+    id: "ja-evaluative-closer", strength: 2,
+    why: "A sentence ends by rating the thing (といえます, 高い水準で実現) instead of stating what it does.", fix: "End on the number, the person or the next step; drop the evaluation.",
+    find: /と(?:も)?いえ(?:ます|るでしょう|る)|と評価できます|高い水準で実現(?:され|でき)|(?:意義|効果)が(?:ある|期待できる)といえます/gu,
+    examples: [["この設計は合理的だといえます。処理時間は15分から8分に短くなりました。", "処理時間は15分から8分に短くなりました。"], ["この仕組みは高い水準で実現されています。", "この仕組みは1日あたり120件を処理します。"]],
+    fine: ["この店は駅から徒歩3分です。", "担当者が確認してから連絡します。"],
+  },
+  {
+    id: "ja-discourse-repeat", strength: 2,
+    why: "一方 and つまり open sentence after sentence, spelling out links the content should carry.", fix: "Let the contrast or restatement show in the facts; keep one connector at most.",
+    measure: (doc) => {
+      const hits = doc.sentences.filter((s) => /^\s*(?:一方|つまり)[、]?/u.test(s.text)).map((s) => ({ index: s.index, quote: s.text.slice(0, 12) }));
+      return hits.length >= 3 ? hits : [];
+    },
+    examples: [["一方、料金は下がった。つまり、導入する会社が増えた。一方、研修の時間は減っていない。", "料金は下がり、導入する会社が増えた。研修の時間は減っていない。"], ["つまり、この案は速い。一方、費用はかかる。つまり、判断が必要だ。", "この案は速いが費用がかかる。導入するかは来週決める。"]],
+    fine: ["つまり、結論は同じです。", "一方で、来月の予定はまだ決まっていません。"],
+  },
 ];
 export default rules.map((r) => ({ lang: "ja", ...r }));

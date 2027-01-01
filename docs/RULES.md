@@ -1,6 +1,6 @@
 # Rule guide
 
-`not-just-x` ships 185 rules: 19 shared, 44 English, 35 Indonesian, 36 Mandarin and 17 each for beta Japanese, Korean and French. Rules are grouped by language and by mode; a preset is a friendly name for a mode. This page explains how to pick a smaller pack so you only see rules that matter to the text in front of you.
+`not-just-x` ships 197 rules: 19 shared, 44 English, 35 Indonesian, 39 Mandarin and 20 each for beta Japanese, Korean and French. Rules are grouped by language and by mode; a preset is a friendly name for a mode. This page explains how to pick a smaller pack so you only see rules that matter to the text in front of you.
 
 ## Start with a mode or preset
 
@@ -47,7 +47,7 @@ Counts below already apply the mode filters (`onlyIn` and `notIn`) and the langu
 | `education` | 41 | 36 | 42 | 23 | 23 | 23 | 143 |
 | `formal` | 41 | 36 | 42 | 23 | 23 | 23 | 143 |
 
-The counts are smaller than 185 because career rules do not run on a caption, code rules do not run in an academic paper, and a Mandarin rule does not run on English text. Mandarin is beta with 420 human and 311 machine texts (`hc3-zh`, `wiki-zh`, `news-zh` and `generated-zh`; held-out AUC 0.614). Japanese, Korean and French are beta packs with 17 language rules each; they have small measured corpora (200 human rows from Wikipedia plus Global Voices journalism or Aozora Bunko literature, and 122 to 129 generated texts each; held-out AUC 0.538, 0.574 and 0.568). None of the four has native review, so they are not counted as stable evidence yet. Use `--list-rules` to see the actual ids, strengths and reasons for your mode and language.
+The counts are smaller than 197 because career rules do not run on a caption, code rules do not run in an academic paper, and a Mandarin rule does not run on English text. Mandarin is beta with 420 human and 311 machine texts (`hc3-zh`, `wiki-zh`, `news-zh` and `generated-zh`; held-out AUC 0.614). Japanese, Korean and French are beta packs with 17 language rules each; they have small measured corpora (200 human rows from Wikipedia plus Global Voices journalism or Aozora Bunko literature, and 122 to 129 generated texts each; held-out AUC 0.538, 0.574 and 0.568). None of the four has native review, so they are not counted as stable evidence yet. Use `--list-rules` to see the actual ids, strengths and reasons for your mode and language.
 
 ## Narrow a pack with --only and --skip
 

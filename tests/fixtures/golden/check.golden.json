@@ -45,6 +45,15 @@
     "same": 1,
     "of": 4
   },
+  "editGuard": {
+    "sentencesBefore": 4,
+    "sentencesChanged": 3,
+    "sentenceChangeShare": 0.75,
+    "wordsBefore": 26,
+    "wordsAfter": 19,
+    "wordChangeShare": 0.269,
+    "warning": "More than 60% of sentences changed; check that this is a requested retell and not over-editing."
+  },
   "newPatterns": [],
   "facts": {
     "changed": 4,

@@ -102,7 +102,7 @@ test("language detection recognises Japanese, Korean and French without breaking
 });
 
 test("beta packs have their own rules and every rule id uses its language prefix", () => {
-  for (const [lang, prefix, least] of [["ja", "ja-", 17], ["ko", "ko-", 17], ["fr", "fr-", 17]]) {
+  for (const [lang, prefix, least] of [["ja", "ja-", 20], ["ko", "ko-", 20], ["fr", "fr-", 20]]) {
     const rules = RULES.filter((r) => r.lang === lang);
     assert.ok(rules.length >= least, `${lang}: ${rules.length}`);
     assert.ok(rules.every((r) => r.id.startsWith(prefix)), lang);

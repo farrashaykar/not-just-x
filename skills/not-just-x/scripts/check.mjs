@@ -12,7 +12,7 @@
 // Exit codes: 0 clean, 1 usage or file error, 2 score threshold reached, 3 changed fact outside the allow-facts whitelist.
 // Without a kept copy, one file gives its score and findings. Copies live in the system's temporary folder (owner-only POSIX modes where supported) and expire after a day; delete them earlier for confidential drafts.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { compare } from "./facts.mjs";
@@ -58,9 +58,42 @@ const modeFor = (f) => fixedMode ?? (CODE_FILES.has(extname(f).toLowerCase()) ? 
 const mode = modeFor(stdin ? "" : files[0] ?? ""), batch = !stdin && !start && files.length > 2;
 if ((stdin && (files.length || start)) || (!stdin && !files.length) || (start && files.length !== 1)) fail();
 
-const store = join(tmpdir(), "not-just-x"), kept = stdin || batch ? null : join(store, `${createHash("sha256").update(resolve(files[0])).digest("hex").slice(0, 24)}.txt`), read = (f) => { try { return readFileSync(f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } };
-if (existsSync(store)) for (const f of readdirSync(store)) if (Date.now() - statSync(join(store, f)).mtimeMs > 864e5) rmSync(join(store, f), { force: true });
-if (start) { mkdirSync(store, { recursive: true, mode: 0o700 }); writeFileSync(kept, read(files[0]), { mode: 0o600 }); }
+const userKey = process.env.USER ?? process.env.USERNAME ?? (typeof process.getuid === "function" ? `uid-${process.getuid()}` : "user");
+const store = join(tmpdir(), `not-just-x-${createHash("sha256").update(userKey).digest("hex").slice(0, 12)}`);
+const kept = stdin || batch ? null : join(store, `${createHash("sha256").update(resolve(files[0])).digest("hex").slice(0, 24)}.txt`);
+const read = (f) => { try { return readFileSync(f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } };
+const privateStore = (p) => {
+  try {
+    const st = lstatSync(p);
+    if (!st.isDirectory() || st.isSymbolicLink()) return false;
+    if (process.platform !== "win32") {
+      if (typeof process.getuid === "function" && st.uid !== process.getuid()) return false;
+      if ((st.mode & 0o077) !== 0) return false;
+    }
+    return true;
+  } catch (e) { return e.code === "ENOENT" ? null : false; }
+};
+if (kept) {
+  const state = privateStore(store);
+  if (state === false) { console.error(`not-just-x: refusing unsafe temporary store ${store}`); process.exit(1); }
+  if (state === true) for (const f of readdirSync(store)) {
+    const p = join(store, f);
+    let st; try { st = lstatSync(p); } catch { continue; }
+    if (st.isFile() && !st.isSymbolicLink() && Date.now() - st.mtimeMs > 864e5) rmSync(p, { force: true });
+  }
+  if (start) {
+    if (state === null) {
+      try { mkdirSync(store, { mode: 0o700 }); } catch (e) {
+        if (e.code !== "EEXIST" || privateStore(store) !== true) { console.error(`not-just-x: cannot create safe temporary store ${store}`); process.exit(1); }
+      }
+    }
+    if (existsSync(kept)) {
+      const st = lstatSync(kept);
+      if (!st.isFile() || st.isSymbolicLink()) { console.error(`not-just-x: refusing unsafe temporary file ${kept}`); process.exit(1); }
+    }
+    writeFileSync(kept, read(files[0]), { mode: 0o600 });
+  }
+}
 
 if (batch) {
   if (gateOn) fail("--fail-on-facts needs a before and after text, not batch mode");
@@ -76,7 +109,11 @@ if (batch) {
   }
   if (failOn !== null && rows.some(({ r }) => r.score != null && r.score >= failOn)) process.exitCode = 2;
 } else {
-const keptText = !stdin && !start && files.length === 1 && existsSync(kept) ? read(kept) : null;
+const keptText = !stdin && !start && files.length === 1 && existsSync(kept) ? (() => {
+  const st = lstatSync(kept);
+  if (!st.isFile() || st.isSymbolicLink()) { console.error(`not-just-x: refusing unsafe temporary file ${kept}`); process.exit(1); }
+  return read(kept);
+})() : null;
 const texts = stdin ? [readFileSync(0, "utf8")] : files.length === 2 ? files.map(read) : keptText !== null && keptText !== read(files[0]) ? [keptText, read(files[0])] : [read(files[0])];
 const inputFile = stdin ? "stdin" : files.at(-1);
 const results = texts.map((t) => inspect(t, { file: inputFile, mode, lang, only, skip })), last = results.at(-1), gaps = [...texts.at(-1).matchAll(/\[(?:fill in|isi):[^\]\n]+\]/gi)].map((m) => m[0]);

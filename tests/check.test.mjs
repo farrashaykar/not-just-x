@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -15,6 +15,25 @@ test("an edit in place is compared with the kept original", () => {
   assert.match(run("--start", f).stdout, /en-contrast-frame[\s\S]*original is kept/);
   file("a.md", "We sold 50 loaves on Monday."); assert.match(run(f).stdout, /No known pattern left[\s\S]*number is gone[^\n]*40[\s\S]*not in the original[^\n]*50/);
   file("a.md", "We sold 40 loaves on Monday."); assert.doesNotMatch(run(f).stdout, /number is gone/);
+});
+test("--start refuses a pre-created symlink or loose temp store", () => {
+  const fake = mkdtempSync(join(tmpdir(), "njx-check-tmp-")), outside = mkdtempSync(join(tmpdir(), "njx-check-outside-"));
+  const env = { ...process.env, TMPDIR: fake, TMP: fake, TEMP: fake }, f = file("store-safe.md", "We sold 40 loaves on Monday.");
+  try {
+    const first = spawnSync(process.execPath, [SCRIPT, "--start", f], { encoding: "utf8", env });
+    assert.equal(first.status, 0, first.stderr);
+    const name = readdirSync(fake).find((n) => n.startsWith("not-just-x-"));
+    assert.ok(name, "private store created");
+    const storePath = join(fake, name);
+    rmSync(storePath, { recursive: true, force: true });
+    symlinkSync(outside, storePath, process.platform === "win32" ? "junction" : "dir");
+    const bad = spawnSync(process.execPath, [SCRIPT, "--start", f], { encoding: "utf8", env });
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /refusing unsafe temporary store/);
+    assert.equal(readdirSync(outside).length, 0);
+  } finally {
+    rmSync(fake, { recursive: true, force: true }); rmSync(outside, { recursive: true, force: true });
+  }
 });
 test("one file without a kept original gives a report", () => assert.match(run(file("b.md", "Kami bukan sekadar toko, tapi rumah kedua.")).stdout, /^slop score \d+ of 100/));
 test("two files, and open gaps are listed", () => assert.match(run(file("c.md", "It opens soon."), file("d.md", "It opens on [fill in: date].")).stdout, /Gaps the user has to fill: \[fill in: date\]/));

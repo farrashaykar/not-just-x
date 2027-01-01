@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generatedAt": "2027-01-01T05:28:07.845Z",
+    "generatedAt": "2027-01-01T05:58:39.195Z",
     "node": "v26.15.1",
     "refsDir": "C:/Users/IP330.472/Documents/GitHub/not-just-x/skills/not-just-x/references",
     "refsDisplay": "skills/not-just-x/references",
     "refsLayout": "manifest",
-    "refsHash": "18bcf1836509304f",
+    "refsHash": "dfcf2b1bde257124",
     "manifestVersion": 1,
     "indexed": {
       "domains": 11,
@@ -164,24 +164,24 @@
     }
   },
   "timing": {
-    "loadMs": 106.0321,
+    "loadMs": 99.588,
     "buildMs": {
       "repeats": 25,
-      "median": 32.3559,
-      "min": 20.9215,
-      "max": 143.9354,
-      "coldIncludingLoad": 249.9675
+      "median": 44.7237,
+      "min": 27.0012,
+      "max": 183.5856,
+      "coldIncludingLoad": 149.7272
     },
     "queryLatencyMs": {
       "repeats": 40,
       "queries": 149,
       "bm25": {
-        "average": 0.43125,
-        "p95": 1.0812
+        "average": 0.99371,
+        "p95": 2.2265
       },
       "baseline": {
-        "average": 0.67115,
-        "p95": 1.4634
+        "average": 1.25496,
+        "p95": 2.976
       }
     }
   },

@@ -37,8 +37,9 @@ You should get an initial response within a few days.
 - `repro.mjs --out` refuses any output path that resolves to an input file (including relative aliases, symlinks and hard links),
   so a report cannot overwrite the draft it scored.
 - Pasted drafts: `references/cli.md` requires a private temporary folder outside the project and cloud sync, owner-only permissions
-  where supported, and immediate deletion after the check. `check.mjs --start` stores kept copies under the system temp folder
-  `not-just-x` with directory mode `0700` and file mode `0600` where supported, and removes copies older than one day on later runs;
+  where supported, and immediate deletion after the check. `check.mjs --start` stores kept copies in a per-user private system
+  temp folder `not-just-x-<user-hash>` with directory mode `0700` and file mode `0600` where supported; it refuses a pre-created
+  symlink, foreign-owned directory or loose permissions instead of trusting a shared cache, and removes copies older than one day on later runs;
   delete that folder earlier for confidential drafts. Never save drafts in the repository or a persistent `notes.md`.
 - Career guidance keeps sensitive notes in a private temporary file outside the project and deletes it after the check; pass
   `--redact` to `facts.mjs` when reports contain contact details. The Mandarin guidance keeps substantive limits, risk warnings

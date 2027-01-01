@@ -599,12 +599,16 @@
             "rag",
             "citations",
             "structured output",
-            "json",
-            "rubric",
-            "judge",
+            "json output prompt",
+            "json schema prompt",
+            "grading rubric",
+            "evaluation rubric",
+            "judge prompt",
+            "prompt judge",
             "kontrak output",
             "structured data",
-            "schema"
+            "prompt schema",
+            "output schema prompt"
           ]
         },
         "image-prompts": {

@@ -14,7 +14,8 @@ test("ClawHub audit fixes stay wired into the skill, references and scripts", ()
   assert.ok(skill.split(/\r?\n/).length <= 200, "SKILL.md grew past the scanner line bound");
   for (const name of ["cli.md", "revision.md"]) assert.ok(manifest.shared.includes(name), `${name} missing from shared manifest`);
   const aliases = Object.values(manifest.domains).flatMap((d) => Object.values(d.subs).flatMap((s) => s.aliases ?? []));
-  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini", "resume", "riwayat", "bullets", "title", "judul", "discussion", "diskusi", "metode"]) assert.ok(!aliases.includes(bad), `generic alias returned: ${bad}`);
+  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini", "resume", "riwayat", "bullets", "title", "judul", "discussion", "diskusi", "metode", "judge", "json", "schema"]) assert.ok(!aliases.includes(bad), `generic alias returned: ${bad}`);
+  for (const bad of ["judge", "json", "schema", "rubric"]) assert.ok(!manifest.domains.prompt.subs["rag-structured"].aliases.includes(bad), `generic prompt alias returned: ${bad}`);
   const revision = read("skills/not-just-x/references/revision.md");
   for (const part of ["keep a copy of the original", "replace that file only when the user asked", "never overwrite unrelated existing content"]) assert.ok(revision.includes(part), `revision overwrite guard missing: ${part}`);
   const comments = read("skills/not-just-x/references/mediums/code/comments.md"), codeCore = read("skills/not-just-x/references/mediums/code/core.md");
@@ -76,5 +77,5 @@ test("the security follow-up covers the ClawHub snapshots and is linked from SEC
   const security = read("SECURITY.md");
   assert.ok(security.includes("docs/SECURITY-AUDIT.md"));
   for (const part of ["allowed-tools", "redirects", "never runs `git`", "hard links", "Pasted drafts", "ordinary single"]) assert.ok(security.includes(part), `SECURITY.md missing ${part}`);
-  assert.ok(read("docs/AUDIT.md").includes("412 tests"));
+  assert.ok(read("docs/AUDIT.md").includes("413 tests"));
 });

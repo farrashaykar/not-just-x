@@ -23,6 +23,7 @@
 <p align="center">
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
+  <a href="https://skills.sh/farrashaykar/not-just-x"><img src="https://skills.sh/b/farrashaykar/not-just-x" alt="skills.sh installs" height="20"></a>
   <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday: kedudukan terbaik #3 di Rising, 28 Dis 2026"></a>
   <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: imbasan A"></a>
 </p>

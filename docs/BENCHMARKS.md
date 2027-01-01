@@ -34,6 +34,12 @@ The intervals are wide and the judge was the same model as the editor. Full inte
 These are the 0.23.0 files at the time of the run. Later tuning happens on a separate practice set; practice numbers are never
 published as final results.
 
+### Mandarin pilot (1 January 2027, not a full comparison)
+
+- Source: [evals/compare/RESULTS-ZH.md](../evals/compare/RESULTS-ZH.md); exact selectors and summary in [compare-zh-pilot-2027-01-01.json](../evals/results/compare-zh-pilot-2027-01-01.json)
+- Scope: 12 native Mandarin tasks with hand-authored draft fixtures, plain baseline plus `not-just-x` only (no Mandarin peer), same model as editor and judge, one run per arm, three blind readings and one fact check; no native review
+- Result: both arms mean rank 1.5 (95% interval 1.3 to 1.7; not-just-x higher in 14, same in 9, lower in 13 of 36 readings); both kept 100% of listed facts; statements added per text 0.0 for not-just-x vs 0.4 for plain; changed statements 0.5 each; words changed in the human clean text 6% vs 13%; slop score 0 both; not-just-x called in 12 of 12. Treat as a noisy pilot, not a stable-language result.
+
 ## Detector benchmark
 
 - Source: [evals/detectors/README.md](../evals/detectors/README.md)
@@ -68,7 +74,7 @@ Detector scores show how text looks to these tools at this date; they do not pro
 
 Trigger and behaviour results for the models tested so far in Claude Code (`claude-sonnet-5-6`) and OpenCode (`deepseek-v4.1-flash-1214`,
 `kimi-k3`, `deepseek-v4-pro`, `flint-v1.1`, `particle-1`, `intellect-4`) are in [docs/MODELS.md](MODELS.md). They are single-run checks on
-28 to 30 December 2026 and do not replace the official comparison above. A 1 January 2027 targeted probe added partial evidence for two free routes: the trigger suite on the free auto route passed 15/20 (English 11/12, Indonesian 4/8), and a 12-case behaviour subset had 6 clean runs and 102/117 checks passing; those are partial probes and no 105-case pass rate is claimed. Exact selectors and failures are in [model-probes-2027-01-01.json](../evals/results/model-probes-2027-01-01.json) and [docs/MODELS.md](MODELS.md).
+28 to 30 December 2026 and do not replace the official comparison above. A 1 January 2027 targeted probe added partial evidence for two free routes: the trigger suite on the free auto route passed 15/20 (English 11/12, Indonesian 4/8), and a 12-case behaviour subset had 6 clean runs and 102/117 checks passing; those are partial probes and no 105-case pass rate is claimed. A separate 12-task Mandarin comparison pilot against the plain baseline is recorded in [evals/compare/RESULTS-ZH.md](../evals/compare/RESULTS-ZH.md). Exact selectors and failures are in [model-probes-2027-01-01.json](../evals/results/model-probes-2027-01-01.json) and [docs/MODELS.md](MODELS.md).
 
 ## How to refresh the visuals
 

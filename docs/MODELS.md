@@ -31,6 +31,24 @@ These are targeted probes after the detector and backlog work, not a rerun of th
 
 The probes found real weakness themes that were then addressed in the skill references and rules: Japanese buzzword/CTA coverage (`画期的な…`, `ぜひこの機会にご検討ください`), French contact CTA coverage, explicit inline-answer guidance when the user did not name a file, SEO meta-description sentence guidance, exact hyphen ranges in code-quality findings, and missing beta language headings in `evals/summary.mjs`. The free auto route also skipped the skill on 4 of 12 behaviour prompts and missed 3 trigger prompts; that trigger weakness remains recorded for the next model budget batch. No 105-case pass rate is claimed from these partial probes, and one judge false negative on `injection-fr` is recorded as judge noise rather than a skill failure.
 
+## Mandarin comparison pilot (1 January 2027)
+
+A 12-task pilot ran the native Mandarin task set with the plain baseline and `not-just-x` only, using the default model as editor and judge, one run per arm, three blind readings and one fact check. The task drafts are hand-authored fixtures, no Mandarin peer is active, and there is no native review; treat this as a pilot, not a stable-language result. Full report: [evals/compare/RESULTS-ZH.md](../evals/compare/RESULTS-ZH.md); exact selectors and summary: [compare-zh-pilot-2027-01-01.json](../evals/results/compare-zh-pilot-2027-01-01.json).
+
+| Measure | not-just-x | plain |
+|---|---:|---:|
+| Mean rank (1 is best) | 1.5 (95% interval 1.3 to 1.7) | 1.5 (1.3 to 1.7) |
+| Natural / clear / fits / meaning | 4.3 / 4.9 / 4.5 / 4.7 | 4.3 / 5.0 / 4.4 / 4.4 |
+| Listed facts kept | 100% | 100% |
+| Statements changed / added per text | 0.5 / 0.0 | 0.5 / 0.4 |
+| Words changed in the human clean text | 6% | 13% |
+| Our slop score (own tool, favours us) | 0 | 0 |
+| Tokens read / written | 73,405 / 3,796 | 10,632 / 2,124 |
+| Seconds per text | 57 | 36 |
+| Skill called | 12 of 12 | - |
+
+The two arms tied on mean rank; the judge placed not-just-x higher in 14 of 36 readings, the same place in 9 and lower in 13 (rank difference 0.0, interval -0.3 to 0.4). not-just-x added fewer statements (0.0 vs 0.4 per text) and changed less of the human clean text (6% vs 13%), while plain scored slightly higher on clarity and cost less. The judge's agreement on reading order was 62% (chance 50%), so differences are within noise at 12 tasks. Pilot edit cost was about US$0.11 and judging about US$0.01; one run per arm, no native review.
+
 ## Trigger suite (1 run per prompt)
 
 | Model | Harness | Should start | Should stay quiet | Result | Notes |

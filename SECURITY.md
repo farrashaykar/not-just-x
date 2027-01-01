@@ -33,7 +33,7 @@ You should get an initial response within a few days.
   registry hosts, disables redirects, and uses timeouts and a 250 ms gap between requests; review its output before relying on it.
 - `update.mjs --apply` is optional maintenance, never part of text editing. It downloads the exact release version it checked,
   verifies the release `VERSION`, refuses symlinks and unsafe paths, and replaces files only inside the installed skill folder.
-  It never runs `git` or modifies a parent repository. Without `--apply` it only prints the version check.
+  The update CLI never runs `git` or modifies a parent repository; the exported read-only `gitRoot` diagnostics helper can query local git metadata only when imported by other code, and the CLI does not call it. Without `--apply` it only prints the version check.
 - `repro.mjs --out` refuses any output path that resolves to an input file (including relative aliases, symlinks and hard links),
   so a report cannot overwrite the draft it scored.
 - Pasted drafts: `references/cli.md` requires a private temporary folder outside the project and cloud sync, owner-only permissions

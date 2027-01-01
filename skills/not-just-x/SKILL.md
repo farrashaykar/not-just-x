@@ -193,5 +193,5 @@ of trusting the number.
 
 The text stays local. No script runs automatically when this skill loads, and no editing script uploads text. Only two optional commands use the
 network: `paper.mjs --lookup` sends validated DOI strings to public registries, and `update.mjs` contacts GitHub to check or download a release.
-`update.mjs --apply` syncs only this skill folder from the release it checked and never runs git or edits parent folders. Tool scope is declared
+`update.mjs --apply` syncs only this skill folder from the release it checked; its CLI never runs git or edits parent folders (the exported read-only `gitRoot` diagnostics helper can call `git rev-parse` only when imported). Tool scope is declared
 in this file's `allowed-tools`; see `references/cli.md` for every flag and limit.

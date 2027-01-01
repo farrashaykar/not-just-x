@@ -278,8 +278,10 @@
           "aliases": [
             "abstract",
             "abstrak",
-            "title",
-            "judul",
+            "academic title",
+            "paper title",
+            "judul skripsi",
+            "judul makalah",
             "keywords",
             "kata kunci",
             "lay summary",
@@ -301,10 +303,11 @@
             "pendahuluan",
             "kesimpulan",
             "bab kesimpulan",
-            "diskusi",
-            "discussion",
+            "discussion section",
+            "bagian diskusi",
             "literature review",
-            "metode",
+            "research method",
+            "metode penelitian",
             "bab 4"
           ]
         },

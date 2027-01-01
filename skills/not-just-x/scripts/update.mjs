@@ -4,8 +4,9 @@
 //   node scripts/update.mjs --apply    download the exact checked release and sync only this skill folder
 //   node scripts/update.mjs --json     print the check as JSON
 //   node scripts/update.mjs --version  print the installed version
-// Only this script uses the network. It never sends your texts or any other local data and never runs git. It writes a temporary
-// download/extract folder under the OS temp directory, removes it in a finally block, and syncs files only inside the skill folder.
+// Only this script uses the network. It never sends your texts or any other local data. The update CLI never runs git; the exported
+// read-only gitRoot() diagnostic helper calls git rev-parse only when a caller imports it, and the CLI never calls it. It writes a
+// temporary download/extract folder under the OS temp directory, removes it in a finally block, and syncs files only inside the skill folder.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -71,7 +72,7 @@ function git(cwd, args) {
 }
 /**
  * Diagnostic helper: return the git top-level folder when it is a clone of this repository, otherwise null.
- * The updater itself never runs git or changes a parent repository.
+ * The update CLI never runs git or changes a parent repository; only this exported read-only diagnostic helper calls git rev-parse.
  * @param {string} [root]
  * @returns {string | null}
  */

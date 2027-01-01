@@ -14,7 +14,7 @@ test("ClawHub audit fixes stay wired into the skill, references and scripts", ()
   assert.ok(skill.split(/\r?\n/).length <= 200, "SKILL.md grew past the scanner line bound");
   for (const name of ["cli.md", "revision.md"]) assert.ok(manifest.shared.includes(name), `${name} missing from shared manifest`);
   const aliases = Object.values(manifest.domains).flatMap((d) => Object.values(d.subs).flatMap((s) => s.aliases ?? []));
-  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini", "resume", "riwayat", "bullets"]) assert.ok(!aliases.includes(bad), `generic alias returned: ${bad}`);
+  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini", "resume", "riwayat", "bullets", "title", "judul", "discussion", "diskusi", "metode"]) assert.ok(!aliases.includes(bad), `generic alias returned: ${bad}`);
   const revision = read("skills/not-just-x/references/revision.md");
   for (const part of ["keep a copy of the original", "replace that file only when the user asked", "never overwrite unrelated existing content"]) assert.ok(revision.includes(part), `revision overwrite guard missing: ${part}`);
   const comments = read("skills/not-just-x/references/mediums/code/comments.md"), codeCore = read("skills/not-just-x/references/mediums/code/core.md");
@@ -58,6 +58,7 @@ test("ClawHub audit fixes stay wired into the skill, references and scripts", ()
   assert.ok(!reviews.includes("trained two new cashiers") && reviews.includes("[fill in: one example"));
   const update = read("skills/not-just-x/scripts/update.mjs"), updateMain = update.slice(update.indexOf("export async function main"));
   assert.ok(!updateMain.includes("git pull") && !updateMain.includes("pull("), "update main must not run git pull");
+  assert.ok(update.includes("The update CLI never runs git") && update.includes("read-only"), "update git disclaimer must distinguish the read-only gitRoot helper");
   assert.ok(update.includes("refusing symlink in update"));
   assert.ok(read("skills/not-just-x/scripts/repro.mjs").includes("--out cannot overwrite an input file"));
   const paper = read("skills/not-just-x/scripts/paper.mjs");

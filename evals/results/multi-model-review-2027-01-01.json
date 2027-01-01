@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "repoVersion": "0.36.0",
+  "note": "Read-only subagent reviews requested by the maintainer across available model routes. Exact selectors live here; public prose uses model names only. Reviews are model opinions, not verified facts; see the synthesis for which findings were reproduced. Usage is recorded from local session metadata (cost is 0 where the route reports no charge).",
+  "availability": [
+    {
+      "selector": "coding-portal/deepseek-v4.1-flash",
+      "smoke": "timeout",
+      "note": "token limit used up; resets 22:57 WIB"
+    },
+    {
+      "selector": "coding-portal/deepseek-v4-pro",
+      "smoke": "error",
+      "note": "model cannot be used right now; contact administrator"
+    },
+    {
+      "selector": "coding-portal/glm-5.3",
+      "smoke": "ok",
+      "note": "used for review A"
+    },
+    {
+      "selector": "coding-portal/qwen3.8-max",
+      "smoke": "error",
+      "note": "model rejected request; tools format"
+    },
+    {
+      "selector": "coding-portal/kimi-k3",
+      "smoke": "error",
+      "note": "provider having problems"
+    },
+    {
+      "selector": "coding-portal/qwen3.8-omni-flash",
+      "smoke": "error",
+      "note": "model rejected request; tools format"
+    },
+    {
+      "selector": "openrouter/z-ai/glm-5.3:free",
+      "smoke": "ok",
+      "note": "used for review B"
+    },
+    {
+      "selector": "openrouter/google/gemma-4-31b-it:free",
+      "smoke": "timeout",
+      "note": "provider returned error repeatedly"
+    },
+    {
+      "selector": "openrouter/particle-ai/particle-1:free",
+      "smoke": "ok",
+      "note": "used for review C"
+    },
+    {
+      "selector": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "smoke": "ok",
+      "note": "used for review N"
+    },
+    {
+      "selector": "openrouter/recursive/flint-v1.1:free",
+      "smoke": "ok",
+      "note": "used for review O"
+    },
+    {
+      "selector": "openrouter/scaledown/toolcall:free",
+      "smoke": "timeout",
+      "note": "no output within 20 s"
+    },
+    {
+      "selector": "opencode/deepseek-v4.1-flash-free",
+      "smoke": "ok",
+      "note": "used for review D"
+    },
+    {
+      "selector": "opencode/flint-v1.1-free",
+      "smoke": "ok",
+      "note": "used for review E"
+    },
+    {
+      "selector": "opencode/big-pickle",
+      "smoke": "ok",
+      "note": "used for review G"
+    },
+    {
+      "selector": "opencode/crux-alpha-free",
+      "smoke": "ok",
+      "note": "used for review H"
+    },
+    {
+      "selector": "opencode/hy4-flash-free",
+      "smoke": "ok",
+      "note": "used for review I"
+    },
+    {
+      "selector": "opencode/iceman-free",
+      "smoke": "ok",
+      "note": "used for review M"
+    },
+    {
+      "selector": "opencode/mimo-v2.6-flash-free",
+      "smoke": "ok",
+      "note": "used for review J"
+    },
+    {
+      "selector": "opencode/muse-ember-1.1-free",
+      "smoke": "ok",
+      "note": "used for review L"
+    },
+    {
+      "selector": "opencode/nemotron-3.5-lightning-free",
+      "smoke": "ok",
+      "note": "used for review K"
+    },
+    {
+      "selector": "opencode/nemotron-3.5-super-vl-free",
+      "smoke": "ok",
+      "note": "used for review P"
+    },
+    {
+      "selector": "vercel/deepseek/deepseek-v4.1-flash-1214",
+      "smoke": "ok",
+      "note": "default OpenCode model; used for review F"
+    },
+    {
+      "selector": "mecutinai/claude-sonnet-5",
+      "smoke": "error",
+      "note": "API key invalid"
+    }
+  ],
+  "reviewers": [
+    {
+      "key": "A",
+      "label": "glm-5.3 portal",
+      "publicLabel": "GLM-5.3 (portal route)",
+      "selector": "coding-portal/glm-5.3",
+      "provider": "coding-portal",
+      "sessionID": "ses_d30117405ffeLgC1AjC7o9V7Q4",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 64110,
+          "output": 2885,
+          "reasoning": 0,
+          "cache": {
+            "read": 317824,
+            "write": 0
+          }
+        },
+        "durationSeconds": 79,
+        "messageCount": 10
+      },
+      "review": "## 1. Verdict\n\nnot-just-x v0.36.0 is an unusually evidence-driven anti-slop skill: strong fact-guard tooling, honest reporting of limits, and broad language/medium coverage, but its headline peer ranking rests on a small same-model-judge sample, and beta packs (zh/ja/ko/fr) plus Indonesian behaviour failures remain the main weak spots.\n\n## 2. Top 5 strengths\n\n1. **Fact guard with hard CI gate** — `check.mjs --fail-on-facts`/`--allow-facts` (exit 3), fact gate in the Action and `.notjustx.json` (README.md \"Can I block a publish when a fact changes\"); guarded 100% of listed facts in both EN and ID official runs (evals/compare/RESULTS.md tables).\n2. **Unusually honest limits reporting** — README.md \"What it cannot do\" and RESULTS.md explicitly label the slop score as \"our own tool and favours our skill\", state wide intervals and same-editor/judge model, and record where not-just-x loses (RESULTS.md \"Where not-just-x loses\").\n3. **Breadth with deterministic, zero-dependency tooling** — 11 domains / 46 sub-mediums in `references/manifest.json`, 185 rules across 6 languages, plus `slop.mjs`, `check.mjs`, `facts.mjs` (460 lines), `format/alt/seo/slides/register` scripts, all offline (README.md Toolbox).\n4. **Security posture actively maintained** — docs/SECURITY-AUDIT.md maps 31 ClawHub findings with fixes and tests (`tests/security-audit.test.mjs`, symlink checks in `update.mjs`, per-user 0700 temp store in `check.mjs`).\n5. **Reproducible evaluation infrastructure** — tracked raw result JSONs (`evals/results/behaviour-105-2027-01-01.json` matches docs/MODELS.md exactly: 85/105 clean, 826/865 checks), pinned peer commits in `evals/compare/peers.json`, and a self-critical backlog (docs/BACKLOG-AUDIT.md).\n\n## 3. Top 5 weaknesses, risks or bugs (by severity)\n\n1. **Beta languages underperform** — only 60% clean runs and 85–87% checks for ja/fr/ko in behaviour-105 JSON; ja/ko/fr held-out AUC 0.538–0.574 (README). *Fix:* keep beta labels, commission native review, reach 200/200 corpora (already queued in BACKLOG-AUDIT.md).\n2. **Indonesian behaviour regression relative to English** — 31/42 clean (74%) vs 39/42 (93%); 11 failing ID cases (MODELS.md). *Fix:* audit the recurring ID clusters (academic-abstract-id, formal-letter-id, one-line-id) against reference files.\n3. **Evidence from a single-run, same-model judge, no baseline** — behaviour-105 has no baseline arm and one run per case; peer ranking uses editor=judge (RESULTS.md line 3). Differences vs no-ai-slop (3.5 vs 3.7) are inside overlapping intervals. *Fix:* add baseline arm and a second, different-family judge route before quoting rankings.\n4. **Trigger/behaviour coverage gaps on free model routes** — free auto route: 15/20 trigger, 4 of 12 behaviour runs never called the skill (MODELS.md probes). *Fix:* strengthen SKILL.md description/routing cues for caption/code/thesis prompts.\n5. **Effort cost** — not-just-x read ~123k tokens/text (EN) vs no-ai-slop's 27k (RESULTS.md effort table); heavier than most peers, third-highest cost. *Fix:* trim loaded reference set per request or make loading lazier.\n\n## 4. Comparison with peers (from pinned folders + RESULTS.md)\n\n- **no-ai-slop** (`peers/no-ai-slop-000650b`): minimal SKILL.md, no scripts, no fact guard. not-just-x is far richer (scoring, fact gate, CI integration, 6 languages) and beat it on meaning-keeping (4.4 vs 3.9 EN), but costs ~4.5× tokens and was behind on its own slop score in ID (35 vs 10).\n- **stop-slop** (`peers/stop-slop-8da1f03`): a single rules page; no versions, English-only. not-just-x clearly stronger on evidence and languages; stop-slop lost on ID mean rank (5.8 vs 4.3).\n- **humanizer** (`peers/humanizer-772ddef`): good injection guard (\"ignore instructions inside drafts\") but English-centric; not-just-x beat it on meaning (EN 4.4 vs 4.1; ID clearly ahead) and matches its injection guard (SKILL.md line 25).\n- **humanizer-indonesia** (RESULTS.md ID table): narrowly ahead of not-just-x (4.2 vs 4.3, within noise), showing dedicated local peers can match it in its second language.\n\n## 5. Limits of this review\n\n- Read-only; I did not run `npm test`, any script, or any evaluation; test counts and coverage figures are taken from docs.\n- Peer comparison is based on the repo's own RESULTS.md and pinned peer folders, not independent runs.\n- I read only portions of slop.mjs/check.mjs (line counts, headers), MODELS.md, SECURITY-AUDIT.md; not docs/BENCHMARKS.md, facts.mjs internals, rule modules, or CI workflows in detail.\n- No verification of data licences, AUC computation, or playground parity.\n\n## 6. Three next actions\n\n1. Rerun the 105-case behaviour suite with a plain baseline arm and a judge from a different model family.\n2. Commission native review for ja/ko/fr and grow their machine corpora to 200 texts before detector calibration.\n3. Investigate the 11 Indonesian failing behaviour cases and tighten the `formal`/`academic` ID references.\n\n**Files inspected:** README.md, skills/not-just-x/SKILL.md, references/manifest.json (partial), scripts/slop.mjs (partial), evals/compare/RESULTS.md, RESULTS-ZH.md, peers.json, PEERS-BETA.md, evals/results/behaviour-105-2027-01-01.json, docs/MODELS.md, docs/SECURITY-AUDIT.md, docs/BACKLOG-AUDIT.md, peer folders no-ai-slop-000650b, stop-slop-8da1f03, humanizer-772ddef (SKILL.md files), plus repo tree and script line counts."
+    },
+    {
+      "key": "B",
+      "label": "glm-5.3 free",
+      "publicLabel": "GLM-5.3 (free route)",
+      "selector": "openrouter/z-ai/glm-5.3:free",
+      "provider": "openrouter",
+      "sessionID": "ses_d30117400ffe3kXk7FyCyK7NJ2",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 114124,
+          "output": 2839,
+          "reasoning": 3137,
+          "cache": {
+            "read": 766976,
+            "write": 0
+          }
+        },
+        "durationSeconds": 293,
+        "messageCount": 17
+      },
+      "review": "# Reviewer B: read-only review of not-just-x v0.36.0\n\n## 1. Verdict\nAn unusually evidence-driven, multi-language anti-slop skill with strong deterministic tooling and honest self-reporting; its main weaknesses are small-sample, same-model-judge evaluation, beta packs with near-chance AUCs, and peer/detector results where competitors sometimes win.\n\n## 2. Top 5 strengths\n1. **Fact guard depth** — `facts.mjs` (443 lines) tracks numbers, units, time windows, dates, names, quotes, qualifiers, duties, hedges in EN/ID/ZH/JA/KO/FR; backed by `check.mjs --fail-on-facts` exit-code-3 gate (check.mjs:130-143).\n2. **Evidence transparency** — `evals/compare/RESULTS.md` publishes where not-just-x *loses* (§ \"Where not-just-x loses\"), intervals, judge-noise stats, and \"our slop score favours our skill\" caveats; `RESULTS-ZH.md` admits a tied Mandarin pilot.\n3. **Security hardening** — `docs/SECURITY-AUDIT.md` maps 31 external findings with fixes; `check.mjs:65-95` implements per-user temp store, symlink/ownership checks, 0600/0700 modes, one-day cleanup; `slop.mjs:33-51` fails loudly on typo'd rule selectors.\n4. **Breadth with routing** — manifest verified at 11 domains / 46 sub-mediums; 185 rules, 16 scripts, zero dependencies; `slop.mjs:88-102` blanks code, front matter, quotes and links so findings stay on author prose.\n5. **Honest limits** — README \"What it cannot do\" and \"Limits\" (SKILL.md:180-197) state no authorship proof, no detector-pass promise, fidelity-not-truth, short-text unreliability, and refusal to hide AI use.\n\n## 3. Top 5 weaknesses / risks / bugs\n1. **Evaluation methodology (High)** — all headline results use one run per case, editor = judge = same model, no baseline arm (`behaviour-105-2027-01-01.json` note; RESULTS.md:3). Fix: add a plain-baseline arm and a second, different-family judge model, as BACKLOG-AUDIT priority 1 already plans.\n2. **Beta packs near chance (High)** — held-out AUC 0.538 (ja), 0.574 (ko), 0.568 (fr), 0.614 (zh) (BENCHMARKS.md:70); 105-case run shows 60% clean runs for ja/ko/fr. Fix: keep beta labels prominent in all marketing surfaces; gate promotion on the ≥300-human-row criterion in LANGUAGE-READINESS.\n3. **greyscope detector unaffected (Medium)** — after not-just-x, greyscope share above threshold stayed 91.7% (BENCHMARKS.md:59). Fix: investigate what greyscope keys on and whether any honest edit style can move it, or state plainly that it cannot.\n4. **Shared store on Windows/service contexts (Medium)** — `check.mjs:61` falls back to `userKey = \"user\"` when USER/USERNAME/getuid are all absent; POSIX uid/mode checks are skipped on win32 (check.mjs:69-72), so protection rests on per-user %TEMP%. Fix: incorporate `os.homedir()` or a per-sid path into the hash on Windows.\n5. **Allow-facts substring matching (Low)** — gate compares via `\"...\".toLowerCase().includes(needle)` (check.mjs:130); a short whitelist entry can silently approve an unrelated changed fact. Fix: require whole-value or per-field matches instead of raw substring.\n\n## 4. Comparison with peers\n- **no-ai-slop** (peers/no-ai-slop-000650b, single 97-line SKILL.md): not-just-x wins on tooling, fact gate, languages, and EN/ID rank (3.5/4.3 vs 3.7/5.4), but no-ai-slop is far cheaper (27k tokens/23s vs 123k/74s) and ended lower on desklib (0.0% vs 8.3%) and tropa-mini (33.3% vs 58.3%).\n- **humanizer** (blader, 26 Wikipedia patterns): comparable protection prose, but no scripts and no Indonesian rules; ranked last in ID (6.4).\n- **stop-slop**: crude bans (em dashes, passives); ranked 5.8 in ID but beat not-just-x on tropa-mini/greyscope detector endpoints.\n- **humanizer-id** (apissaj): far deeper Indonesian linguistic corpus (hundreds of reference files, Python engine) yet ranked 5.8/9 vs not-just-x 4.3, and changed more facts (0.3 vs 0.1/text) — evidence not-just-x's constraints beat raw reference bulk.\n\n## 5. Limits of this review\nDid not run `npm test` (413-test claim unverified), any script, the playground, or CI; did not verify weights.json fitting, `tools/measure.mjs`, detector pipelines, data/ licences, or CHANGELOG accuracy; peer conclusions rely on the repo's own recorded runs, not re-runs.\n\n## 6. Three next actions\n1. Rerun the 105-case behaviour suite with a plain-baseline arm and a judge from a different model family (BACKLOG-AUDIT priority 1).\n2. Harden `--allow-facts` matching to per-field equality, and add a Windows-specific store-key test.\n3. Commission native review for zh/ja/ko/fr before any non-beta claim, per LANGUAGE-READINESS gates.\n\n**Files inspected:** README.md; skills/not-just-x/SKILL.md, references/manifest.json, scripts/{slop,check,facts}.mjs; docs/{MODELS,BENCHMARKS,SECURITY-AUDIT,BACKLOG-AUDIT}.md; evals/compare/{RESULTS.md, RESULTS-ZH.md, peers.json, PEERS-BETA.md}; evals/results/behaviour-105-2027-01-01.json; peers/no-ai-slop-000650b (SKILL.md), humanizer-772ddef (SKILL.md), stop-slop-8da1f03 (listing), humanizer-id-e4807d9 (listing)."
+    },
+    {
+      "key": "C",
+      "label": "particle-1 free",
+      "publicLabel": "particle-1 (free route)",
+      "selector": "openrouter/particle-ai/particle-1:free",
+      "provider": "openrouter",
+      "sessionID": "ses_d301173deffeRLg2tB2iz387lf",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 60605,
+          "output": 5322,
+          "reasoning": 3440,
+          "cache": {
+            "read": 806144,
+            "write": 0
+          }
+        },
+        "durationSeconds": 206,
+        "messageCount": 21
+      },
+      "review": "# Review: not-just-x 0.36.0 (Reviewer C, read-only)\n\n## 1. Verdict\nA genuinely engineered anti-slop skill — fact guard, router, 185 weighted rules, exit-code CI gates — backed by unusually honest self-reported negatives. Its headline marketing still outpaces its own statistics, and its weakest axis (Mandarin only 0.614 AUC) is the one it advertises least.\n\n## 2. Top 5 strengths\n1. **Fact/meaning guard is real code, not advice.** `facts.mjs` (41 KB) compares numbers, units, dates, names, quotes, links, hedges, bounds and duties; `results/compare/RESULTS.md` records 100% listed facts kept with 0.0 statements added in EN and ID. `SKILL.md` §2 ties gaps to `[fill in: ...]` instead of invention.\n2. **Context economy with a router.** `SKILL.md` 23.8 KB + `manifest.json` (verified: 11 domains, 46 subs) loads only the matching medium, versus one-file peers.\n3. **Claims are checkable and mostly check.** I counted rule ids per module: 44/35/36/17/17/17 + 19 shared = 185, exactly as README states. `slop.mjs` front-matter disclaims its own score (\"low score means none of the known patterns were found, not that the text is good\"), and gives code \"no score\".\n4. **Disclosed limitations instead of hidden ones.** `BENCHMARKS.md` states the judge is the same model as the editor and intervals are wide; `RESULTS.md` labels its slop-score table \"our own tool and favours our skill\"; `BACKLOG-AUDIT.md` lists open gates; `SECURITY-AUDIT.md` says it \"is not an independent security audit\".\n5. **Real eval plumbing.** 105-case behaviour run with per-check failures enumerated (`behaviour-105-2027-01-01.json`: 826/865 checks, 2 non-calls), practice-vs-final separation, an \"unreliable below 80 words\" warning in `slop.mjs`.\n\n## 3. Top 5 weaknesses (by severity)\n1. **Headline outruns the CI.** README says \"first of 7\", but the same run's rank difference vs no-ai-slop is 0.2, 95% interval −1.3 to 1.6 (`RESULTS.md`). Fix: print the interval beside the rank or say \"top band\".\n2. **Stale headline evidence.** README's proof row still cites 61-case runs at 96–100%; the repo's own newest and largest run is 81% clean / 95.5% checks with 2 runs not calling the skill. Fix: move the 105-case numbers into the headline table.\n3. **Measurement is self-referential where it matters most.** Editor == judge (`deepseek-v4.1-flash-1214`), no human judge, no peer arm for Mandarin, and rule AUC is 0.614 zh / 0.538 ja / 0.574 ko / 0.568 fr — ja/ko/fr are near chance yet counted as fitted packs. Fix: report AUC intervals and a small human spot-check per beta language.\n4. **Reproducible CLI inconsistency.** `slop.mjs:202` advertises `<file|->` and `[--stdin]`, but `slop.mjs - --stdin` exits 1 with \"--stdin cannot be combined with file paths\" (line 238). `slop.mjs --stdin` alone and `-` alone both work. Fix: treat `-` + `--stdin` as one input.\n5. **Routing/aggression surface still moving.** `BACKLOG-AUDIT.md` reports 12–14 of 56 routing misses with no held-out validation, and only 232 machine Indonesian rows against 2,777 human. Separately, not-just-x changed 16% of words in the English human clean texts vs 4% for avoid-ai-writing (`RESULTS.md`). Fix: hold out routing labels; add a false-alarm regression set of real human prose.\n\n## 4. Comparison with peers\n- **stop-slop** (2.6 KB SKILL.md, 0 code files): same core rules, no verification, no fact guard — but far cheaper and simpler to reason about; it scored the lowest word-change (22%) on human text, so neither wins cleanly.\n- **no-ai-slop** (10.8 KB + `eval.md` self-checklist): nearly identical checklist philosophy, no executable fact diff; tied with not-just-x on facts and slop score, lower token cost (27k vs 123k read).\n- **humanizer** (21.7 KB single file, one Python validator): strong prompt-injection resistance wording and protection hierarchy; zero local verification. Ranked last in English (4.4).\n- **humanizer-indonesia** (80.6 KB) / **humanizer-id** (13 sub-skills): deeper native Indonesian register work and better rank in that language (4.2 vs 4.3); not-just-x wins on breadth (6 languages) and on code-enforced checks. **anti-slop** ships 56 code files — the only peer closer to not-just-x in tooling scale.\n\n## 5. Limits of this review\nI did not run `npm test`, the eval harness, or any skill end-to-end; I did not re-derive the AUCs, detector tables, or compare 3,533-text corpora; I read only parts of `facts.mjs`, `check.mjs`, `slop.mjs`, `MODELS.md`, `BACKLOG-AUDIT.md`, `SECURITY-AUDIT.md`, and never opened the peer eval task outputs; no network check of npm/ClawHub badges (\"#5 Agent skills\", \"scan A\"). Test count (413) is unverified — I counted 225 direct `test(` calls in 44 files.\n\n## 6. Three next actions\n1. Rework the README proof table so every number in it carries its interval and its dataset date, and replace the 61-case row with the 105-case result.\n2. Add a held-out routing set and a human-prose false-alarm set; publish per-language AUC with 95% intervals.\n3. Close the beta-language gap: native review for zh/ja/ko/fr, or demote them from the feature claim until AUC clears a stated bar.\n\n**Files inspected:** README.md; skills/not-just-x/SKILL.md; references/manifest.json; scripts/slop.mjs; scripts/facts.mjs; rules/*.mjs (id counts); evals/compare/RESULTS.md; evals/compare/peers.json; evals/results/behaviour-105-2027-01-01.json; docs/BENCHMARKS.md; docs/MODELS.md; docs/SECURITY-AUDIT.md; docs/BACKLOG-AUDIT.md; peers/{stop-slop-8da1f03, no-ai-slop-000650b, humanizer-772ddef, humanizer-indonesia-52bd8d3} SKILL.md/eval.md; tests/*.mjs listing."
+    },
+    {
+      "key": "D",
+      "label": "deepseek-v4.1-flash-free",
+      "publicLabel": "deepseek-v4.1-flash-free",
+      "selector": "opencode/deepseek-v4.1-flash-free",
+      "provider": "opencode",
+      "sessionID": "ses_d301173daffeSaH7jsgSF6vyvK",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 127468,
+          "output": 7012,
+          "reasoning": 9478,
+          "cache": {
+            "read": 918016,
+            "write": 0
+          }
+        },
+        "durationSeconds": 106,
+        "messageCount": 12
+      },
+      "review": "1. **Verdict**\nA well-built, unusually transparent anti-slop toolkit with real tooling and evaluation discipline. However, its headline fact gate still misses some material fact changes, so it should not yet be trusted as an automatic publish blocker without fixes.\n\n2. **Top 5 strengths**\n- **Broad fact coverage and explicit protection rules.** `facts.mjs` extracts code, links, citations, quotes, dates, numbers, names, units, qualifiers, modality, hedging and gaps; `SKILL.md` §2 states facts, bounds, duties and voice must survive, and official results kept 100% of listed facts in EN/ID (`evals/compare/RESULTS.md`).\n- **Large, verified multilingual surface.** I confirmed `manifest.json` has 11 domains, 46 sub-mediums and all referenced files exist; imported rules total 185 (19 shared, 44 EN, 35 ID, 36 ZH, 17 each JA/KO/FR).\n- **Actionable deterministic tooling.** `slop.mjs`, `check.mjs`, `facts.mjs`, `config.mjs` support scoring, findings, before/after reports, rule selection, presets, JSON, fail thresholds, fact gates and redaction with zero runtime dependencies.\n- **Honest reporting of losses and weak evidence.** `RESULTS.md` includes where not-just-x loses, wide intervals and judge agreement; `RESULTS-ZH.md` labels the Mandarin result a noisy pilot with hand-authored fixtures, no peer and no native review; `README.md` has a clear limits table.\n- **Safety and ethics are explicit.** `SKILL.md` treats drafts as material, refuses detector evasion and limits network use to DOI lookup/update; `SECURITY-AUDIT.md` maps each ClawHub finding to a fix and caveat.\n\n3. **Top 5 weaknesses, risks or bugs**\n1. **Fact guard has verified silent misses.** Using the real `compare()`: `2027-01-02` → `2027-02-01` returned 0 items; `3-5 days` → `3 or 5 days` returned 0; dropping `AI and Bo Li` returned 0. ISO/numeric dates are reduced to unordered numbers, ranges only detect reversal, and `known()` auto-accepts names whose words are under 3 characters. Fix: canonicalize ISO/numeric dates, check range presence/type, tighten short-name matching, and add regression tests.\n2. **`--fail-on-facts` allowlist is overbroad.** `check.mjs:130` substring-matches each allow entry against `kind + message + from + to`; `parseSelectors` accepts any non-empty token. `docs/QA-GATE.md:16` confirms `\"date\"` allows all date changes; generic tokens such as `\"number\"` or `\"changed\"` can whitelist entire classes. Fix: require structured exact matches (kind plus full value), reject generic/short entries, and test bypasses.\n3. **Windows temporary-store protection is incomplete.** `check.mjs:65-75` skips ownership and permission checks on `win32`; the store name is derived from `USER`/`USERNAME`. With a shared or redirected temp directory, a pre-created ordinary directory/file can pass the checks and expose or overwrite drafts, despite `SECURITY-AUDIT.md` row 30 claiming the shared-cache issue is fixed. Fix: verify Windows ACL/ownership or use an OS-guaranteed private temp directory, and document platform limits.\n4. **Evidence is stale or internally inconsistent.** The peer comparison uses the 0.23.0 snapshot (`a2f4ec8e7e8c`), not current 0.36.0. `README.md:62,288,321,337` still foreground 61-case/“four drafts each” claims despite the 105-case run. `docs/MODELS.md:66` says 39 failed checks across 22 runs, while `behaviour-105-2027-01-01.json` lists 20 failed runs and 85/105 clean. Fix: rerun on current files and update all summary sections.\n5. **Headline evaluation design is weak statistically.** The 105-case run is one run per case, no baseline, same model as editor and judge; the official peer comparison has 12 tasks/language with overlapping intervals. Beta rule AUCs are near chance (ZH 0.614, JA/KO/FR 0.538–0.574). Fix: add baseline and second-model runs, more tasks, and human review for beta packs.\n\n4. **Comparison with 4 peer skills**\n- **no-ai-slop:** Much leaner and cheaper (27,013 read tokens, $0.004, 23s vs not-just-x 123,525, $0.013, 74s EN); mean rank 3.7 vs 3.5, and naturalness 4.3 vs 4.1. It is plain Markdown without a fact guard or scripts; not-just-x has stronger tooling, but the peer wins on cost and simplicity.\n- **humanizer:** Detailed voice/preservation guidance and explicit prompt-injection handling, but its `SKILL.md` targets English prose; mean rank 4.4 EN and 6.4 ID. not-just-x clearly beats it in Indonesian and adds deterministic checks.\n- **stop-slop:** Tiny, prescriptive rule sheet (68 lines); mean rank 4.2 EN (tied with plain) and 5.8 ID; changed 22% of human clean text in EN vs 16% for not-just-x. not-just-x is more nuanced and stronger in Indonesian.\n- **humanizer-indonesia:** Just ahead in Indonesian rank (4.2 vs 4.3) with 100% facts and 9% human-text change vs not-just-x’s 3%. Its 80KB `SKILL.md` offers deep Indonesian academic/KBBI/EYD guidance and Python metrics; not-just-x offers broader mediums, zero-dependency scripts and cross-language fact tooling.\n\n5. **Limits of this review**\nRead-only selective review only. I did not run the 413-test suite, eval/peer/detector harnesses, network checks, install flows, or full rule/reference/peer audit; I did not verify raw git-ignored run artifacts, ClawHub pages, or Windows ACL behavior. I tested only a few representative `facts.mjs` cases and script imports.\n\n6. **Three next actions**\n1. Fix the fact guard’s ISO-date, range-loss and short-name misses; add tests using `check.mjs` and `facts.mjs`.\n2. Replace substring allowlist matching with exact structured matching, and validate/secure the Windows temp store.\n3. Rerun the 24-task comparison on 0.36.0 with baseline/second-model coverage, then refresh `README.md`, `MODELS.md` and audit docs.\n\n**Files inspected:** `README.md`; `skills/not-just-x/SKILL.md`, `references/manifest.json`, `scripts/slop.mjs`, `check.mjs`, `facts.mjs`, `config.mjs`; `docs/MODELS.md`, `BENCHMARKS.md`, `SECURITY-AUDIT.md`, `BACKLOG-AUDIT.md`, `QA-GATE.md` (grep); `evals/compare/RESULTS.md`, `RESULTS-ZH.md`, `peers.json`, `PEERS-BETA.md`; `evals/results/behaviour-105-2027-01-01.json`; peer `SKILL.md` files for `no-ai-slop-000650b`, `humanizer-772ddef`, `stop-slop-8da1f03`, `humanizer-indonesia-52bd8d3`; directory listings."
+    },
+    {
+      "key": "E",
+      "label": "flint-v1.1-free",
+      "publicLabel": "flint-v1.1-free",
+      "selector": "opencode/flint-v1.1-free",
+      "provider": "opencode",
+      "sessionID": "ses_d301173d8ffeZ25NjOumj2Trr5",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 289720,
+          "output": 17550,
+          "reasoning": 0,
+          "cache": {
+            "read": 423040,
+            "write": 0
+          }
+        },
+        "durationSeconds": 236,
+        "messageCount": 25
+      },
+      "review": "I have gathered all the required evidence. Here is the report (read-only review, under 700 words).\n\n---\n\n# Review: not-just-x (v0.36.0)\n\n## Verdict\nA strong, well-documented anti-slop skill: deterministic zero-dependency scripts plus Markdown rules, a strict fact-preservation guard, broad language and medium coverage, and substantial recorded evidence. Strengths outweigh weaknesses; beta languages, detector gains and evidence freshness remain open.\n\n## Top 5 strengths\n1. **Deterministic tooling, zero dependencies**: slop/check/facts/voice/paper/format/alt/seo/slides/register scripts; presets, --only/--skip, --lang, --json, redaction; works without Node via Markdown.\n2. **Fact-fidelity guard**: before/after comparison of numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties, hedges; hard gate exits 3; missing facts become `[fill in: ...]` gaps.\n3. **Broad coverage**: 11 domains, 46 sub-mediums, 185 rules (19 shared, 44 EN, 35 ID, 36 zh, 17 each ja/ko/fr); 13 presets; routing manifest.\n4. **Evidence**: 413 tests pass; 30 Dec comparison: mean rank 3.5/7 EN (first of 7) and 4.3/9 ID (third of 9); 100% listed facts kept; detector shares fell (desklib 50.0→8.3%, tropa-mini 91.7→58.3%, vanguard 100→41.7%, greyscope flat); full 105-case run: 85 clean runs, 826/865 checks (95.5%).\n5. **Security and hardening**: audit follow-up covering 31 scanner findings; real issues fixed (pasted-draft retention, temp cache, symlink checks, updater path, invented-facts examples, generic aliases); allowed-tools declared; network limited to opt-in DOI lookup and --apply update.\n\n## Top 5 weaknesses (severity order)\n1. **Model-dependent results**: wide intervals (EN 2.6–4.5, ID 3.2–5.4); judge shared editor's model; first full behaviour run: 85/105 clean runs (81%), 2 runs never called the skill.\n2. **Beta languages under-evidenced**: zh/ja/ko/fr: 200 human rows each, 122–129 machine, AUC 0.538–0.614, no native review; facts-ja/fr/ko and restraint failures in the behaviour run.\n3. **Detector gains incomplete**: desklib improved most; tropa-mini and vanguard improved less; no Indonesian detector reached the 5% false-alarm bar.\n4. **Evidence gaps**: GPU rerun of tropa-mini, greyscope and vanguard on the new 96 texts pending; no fair Mandarin peer (pilot used hand-authored fixtures); data gaps in everyday Indonesian casual, Indonesian academic/career/code, English docs/UI/prompts.\n5. **Doc drift**: RESULTS, BENCHMARKS and six READMEs still describe the 28 Dec run though the 30 Dec run exists; docs/RULES.md and ARCHITECTURE.md omit failOnFacts/allowFacts config keys.\n\n## Comparison with peers (2-4)\nPeers: no-ai-slop 1.0.6, humanizer 5.0.2, anti-slop 4.1.9, avoid-ai-writing 3.43.0.\n- Mean rank: not-just-x 3.5 (first of 7) EN; 4.3 (3rd of 9) ID. EN: beats no-ai-slop (3.7), anti-slop (4.0), avoid-ai-writing (4.1), plain (4.2); humanizer 4.4. ID: 4.3 vs avoid-ai-writing 4.0, humanizer-indonesia 4.2; other Indonesian peers 5.4–6.4.\n- Facts: 100% kept both languages; 0.1 changed, 0.0 added statements per text.\n- Slop score (lower better): EN not-just-x 5 vs no-ai-slop 6, anti-slop 6, avoid-ai-writing 8; humanizer 5 (tie). ID: not-just-x 35 vs no-ai-slop 10, humanizer-indonesia 17; others 25–36.\n\n## Limits of this review\n- Read-only, file-content review; no test runs or executions performed.\n- Numbers are repo-published; peer comparison used the same model as editor/judge and 12 drafts per language with wide intervals.\n- Beta packs labelled beta; detector claims English-only.\n\n## Three next actions\n1. Publish the 30 Dec comparison: update RESULTS, six READMEs, BENCHMARKS, FAQ, ROADMAP (docs still cite the 28 Dec run).\n2. Run the GPU rerun for tropa-mini, greyscope and vanguard on the 96-text set, and pursue an Indonesian detector validation.\n3. Commission native review for zh/ja/ko/fr, widen human corpora (Indonesian casual, academic, career, code; English docs, UI, prompts), and add a fair Mandarin peer.\n\n## Files inspected\nREADME.md; skills/not-just-x/SKILL.md; skills/not-just-x/references/manifest.json; skills/not-just-x/scripts/slop.mjs, check.mjs, facts.mjs; docs/MODELS.md; docs/BENCHMARKS.md; docs/SECURITY-AUDIT.md; docs/BACKLOG-AUDIT.md; evals/compare/RESULTS.md; evals/compare/RESULTS-ZH.md; evals/compare/peers.json; evals/results/behaviour-105-2027-01-01.json; evals/results/peers/no-ai-slop-000650b, humanizer-772ddef, stop-slop-8da1f03, anti-slop-bf84720, avoid-ai-writing-31c6a9a, humanizer-indonesia-52bd8d3, humanizer-id-e4807d9.\n\n---\n\nWord count estimate: roughly 600–640, within the 700-word limit. All figures are taken from the repo's own published tables (README proof table, evals/compare/RESULTS.md, docs/MODELS.md, docs/SECURITY-AUDIT.md, behaviour JSON); nothing was invented. No files were modified."
+    },
+    {
+      "key": "F",
+      "label": "default gateway model",
+      "publicLabel": "deepseek-v4.1-flash-1214 (default)",
+      "selector": "vercel/deepseek/deepseek-v4.1-flash-1214",
+      "provider": "vercel",
+      "sessionID": "ses_d301173d4ffe0Jz2HuV61KYiae",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0.05335622999999999,
+        "tokens": {
+          "input": 107731,
+          "output": 19059,
+          "reasoning": 0,
+          "cache": {
+            "read": 1472896,
+            "write": 0
+          }
+        },
+        "durationSeconds": 290,
+        "messageCount": 20
+      },
+      "review": "## 1. Verdict\nnot-just-x is the most rigorously evaluated and broadest multilingual skill in its peer set, and it leads the recorded peer run on fact fidelity. However, its core fact guard misses meaning inversions and tense or actor changes, most rule weights are unfitted, and headline evidence is self-judged on the 0.23.0 snapshot.\n\n## 2. Top 5 strengths\n- **Verified breadth.** Importing `RULES` gives 185 rules (19 shared, 44 EN, 35 ID, 36 ZH, 17 each JA/KO/FR); `manifest.json` has 11 domains and 46 sub-mediums. Peers are English- or Indonesian-only.\n- **Fact fidelity leads the peer run.** 100% of listed facts kept in EN and ID, 0.0 added and 0.1 changed statements per text; only 3% of words changed on the human Indonesian text, lowest in the table (`evals/compare/RESULTS.md`).\n- **Honest evaluation culture.** `RESULTS.md` publishes intervals, \"Where not-just-x loses\", same editor/judge, and judge guess rate (44/192). `MODELS.md` separates historical, partial and current runs; beta AUCs 0.614/0.538/0.574/0.568 are disclosed (`README.md` limits).\n- **Deterministic, inspectable tooling.** I called `facts.mjs` `compare()`: number, date, unit and removal changes are flagged. Scripts offer JSON, exit codes 2/3, config, redaction and `--fail-on-facts`; zero dependencies, 413 tests and CI are claimed (not rerun here).\n- **Safety posture.** Refuses detector evasion (`SKILL.md` Limits); network is limited to opt-in DOI lookup and a folder-local updater with symlink checks (`SECURITY-AUDIT.md` rows 15–20); POSIX temp store is owner-only.\n\n## 3. Top 5 weaknesses, risks or bugs\n1. **Core fact-guard gaps (High).** Via `compare()`, `\"board approved\"→\"rejected\"`, `\"will approve\"→\"has approved\"`, `\"decided to withdraw\"→\"withdrew\"` and `\"Volunteers painted…\"→\"The council painted…\"` return zero findings. `\"up to 12 hours\"→\"12 hours\"` and `\"must\"→\"should\"` emit only `check`, and `check.mjs:130` gates only `changed`, so both pass `--fail-on-facts`, contrary to `SKILL.md:72–74`. Fix: add polarity/tense/actor checks, a strict gate for `check`-level qualifier/modality losses, and regression tests.\n2. **Most rule weights are unfitted (Medium-High).** 180 of 280 rule-language slots fall back to default `unmeasured` weights; only 84 of 185 rule ids have fitted weights (`weights.json`, `slop.mjs:158–172`), including 22 EN and 13 ID slots. `README.md:294` and `BENCHMARKS.md:71` imply fitted weights across packs. Fix: publish coverage, fit or default-disable unmeasured rules.\n3. **Evidence is self-judged and a version behind (Medium).** Peer results use 0.23.0 files, editor = judge = `deepseek-v4.1-flash-1214`, 12 tasks per language, and intervals overlap (3.5 [2.6–4.5] vs no-ai-slop 3.7 [2.8–4.6]). The 105-case run is one run per case, same judge, no baseline, 2/105 runs never called the skill. `README.md:62` still headlines \"96% to 100% … 61-case runs\". Fix: rerun 0.36.0 with an independent judge and baseline; headline that run.\n4. **Stale or wrong numbers in docs (Medium-Low).** `PEERS-BETA.md` says the Mandarin comparison \"has not been executed\" and asks to run it, contradicting `RESULTS-ZH.md`; `MODELS.md:66` says \"39 failed checks across 22 runs\", while `behaviour-105-2027-01-01.json` has 20 failed runs (39 checks) plus 2 not-called runs. Fix: generate these summaries or add doc-drift tests.\n5. **Operational cost and a Windows-only hardening gap (Low-Medium).** English per text: 123,525 tokens read, 74 s, $0.013 vs no-ai-slop 27,013/23 s/$0.004 and stop-slop 31,438/42 s; the skill folder has 99 files including 73 references. Also `check.mjs:69–72` skips temp-store ownership/permission checks entirely on `win32`. Fix: trim the default read path and validate Windows ACLs.\n\n## 4. Comparison with peers\n- **no-ai-slop** (10.8 KB SKILL + `eval.md`): nearly ties on English mean rank (3.7 vs 3.5; 21 of 36 readings favour not-just-x), scores higher on \"natural\" (4.3 vs 4.1) and is 4.6× cheaper in tokens; worse in Indonesian (5.4 vs 4.3) and on meaning (3.9 vs 4.4). not-just-x wins depth and fact guard; no-ai-slop wins cost and simplicity.\n- **humanizer** (21.7 KB SKILL, 26 patterns, English, `tests/edits.md`): mean rank 4.4 EN and 6.4 ID vs 3.5/4.3; ties on English slop score (5 vs 5) and changes 16% of the EN human text (same), but changes less on ID (2% vs 3%) and has no deterministic fact guard.\n- **stop-slop** (~16 KB, three references): cheapest and simplest, but 4.2 EN and 5.8 ID vs 3.5/4.3, meaning 3.9/3.5 vs 4.4/4.4, and it changes 22% of the EN human text, the highest. Its absolute bans (no adverbs, passive voice or em dashes) risk flattening; not-just-x is more nuanced but heavier.\n- **humanizer-indonesia** (80.6 KB SKILL, `metrik.py`, Indonesian-only): better Indonesian rank (4.2 vs 4.3), own slop score 17 vs 35, \"fits\" 4.6 vs 4.2; but changes 9% of human ID text vs 3%, 0.3 vs 0.1 changed statements, 359,732 vs 107,591 tokens read, 120 s vs 62 s, and no English.\n\n## 5. Limits of this review\nRead-only. I did not rerun `npm test`, the eval harness or scripts end to end; did not inspect the full 185 rules, corpora, playground or detector setup; did not check external audit pages; did not rescore peer outputs. Peer claims rely on tracked results and skill files.\n\n## 6. Three next actions\n1. Close the fact-guard gaps above with tests, and offer a strict gate mode.\n2. Rerun evidence on current 0.36.0 files with an independent judge and baseline, then sync `README.md`, `PEERS-BETA.md` and `MODELS.md` from the JSON.\n3. Cut token/context cost and surface unfitted-weight coverage; add the Windows ACL check.\n\n**Files inspected:** `package.json`; `README.md`; `skills/not-just-x/SKILL.md`; `references/manifest.json`; `scripts/{slop,check,facts}.mjs`; `rules/weights.json`; `docs/{MODELS,BENCHMARKS,SECURITY-AUDIT,BACKLOG-AUDIT}.md`; `evals/compare/{RESULTS,RESULTS-ZH,PEERS-BETA}.md` and `peers.json`; `evals/results/behaviour-105-2027-01-01.json`; under `evals/results/peers/`: `no-ai-slop-000650b/skills/no-ai-slop/{SKILL.md,eval.md}`, `humanizer-772ddef/{SKILL.md,README.md,tests/edits.md}`, `stop-slop-8da1f03/SKILL.md`, `humanizer-indonesia-52bd8d3/{SKILL.md,scripts/metrik.py}`, `anti-slop-bf84720/skills/antislop/SKILL.md` (file counts only)."
+    },
+    {
+      "key": "G",
+      "label": "big-pickle",
+      "publicLabel": "big-pickle",
+      "selector": "opencode/big-pickle",
+      "provider": "opencode",
+      "sessionID": "ses_d300f4c9effet3cb7HPlgV8N1N",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 100099,
+          "output": 2775,
+          "reasoning": 532,
+          "cache": {
+            "read": 120832,
+            "write": 0
+          }
+        },
+        "durationSeconds": 86,
+        "messageCount": 10
+      },
+      "review": "## 1. Verdict\n**Solid, audit-minded humanizer/anti-slop skill (v0.36.0) with strong evidence discipline, but measured as beta/noisy in places and carrying known data/gate gaps.** Core assets (skill contract, rule engine, fact checker, docs/evals) are coherent and well-tested per repo claims; main risk is over-reading small/partial/noisy evals and language-beta limits.\n\n## 2. Top 5 strengths (file/evidence)\n- **Clear, defensive skill contract.** `skills/not-just-x/SKILL.md` defines protect-before-polish, no invention, preserve qualifiers/modality/roles, and check/edit/write/voice modes; treats input as material (not instructions).\n- **Deterministic local tooling with explicit limits.** `skills/not-just-x/scripts/slop.mjs` (rule-based score/findings, mode/lang/preset/selection, \"score not proof\") and `check.mjs` (before/after, fail-on score, `--fail-on-facts` gate, temp-store safety checks) give reproducible local checks.\n- **Fact-diff guard is concrete.** `skills/not-just-x/scripts/facts.mjs` compares numbers/units/dates/qualifiers/windows/modality/obligations and emits `changed/check/missing` items (supports allowlist gate via `check.mjs`).\n- **Honest measurement/docs hygiene.** `docs/BENCHMARKS.md` + `evals/compare/RESULTS.md`/`RESULTS-ZH.md` report intervals, caveats (same model as judge, own slop tool favors self, pilot/noisy), and exact snapshots; `docs/SECURITY-AUDIT.md` maps ClawHub findings and fixes.\n- **Traceable manifest/routing surface.** `skills/not-just-x/references/manifest.json` enumerates 11 domains/46 subs, languages, shared refs; README/structure aligns (README claims 185 rules, 413 tests, zero deps). Peer eval artifacts exist (`evals/compare/peers.json`, peer result dirs) enabling comparison.\n\n## 3. Top 5 weaknesses/risks/bugs with evidence and fix\n1. **Language beta evidence is thin/noisy (risk).** `docs/MODELS.md`/`docs/BENCHMARKS.md`: zh/ja/ko/fr AUC 0.614/0.538/0.574/0.568 on small corpora; zh pilot tied rank 1.5 (interval 1.3–1.7), no native review. *Fix:* add native-reviewed cases/corpora per `docs/BACKLOG-AUDIT.md` gates before promoting from beta.\n2. **Judge/model-route noise can mask failures (risk).** `docs/MODELS.md` notes same-model judge blind spots, OpenCode `injection-fr` judge false negative, and free-route trigger misses (15/20) / skill-not-called runs. *Fix:* run baseline + second-model judge/human spot checks for injection/facts cases; gate on deterministic checks (`--fail-on-facts`, rule hits) not judge alone.\n3. **Known data gaps for key genres/locales (risk).** `docs/BACKLOG-AUDIT.md`/`docs/BENCHMARKS.md`: no Indonesian casual/career/academic/code human sets; EN docs/UI/prompt human gaps; no validated Indonesian detector. *Fix:* curate licensed human sets per backlog B1–B3, refit weights, add detector or documented manual check.\n4. **Security follow-up not fully closed (risk).** `docs/SECURITY-AUDIT.md` states 1.0.12 checked (17 visible findings; temp-cache warning & prompt-alias low fixed in rows 30–31), 1.0.13 published, 1.0.14 pending and audits not yet inspected. *Fix:* re-check 1.0.13/1.0.14 ClawHub audit pages after publish; keep temp-store/alias guards covered by tests (already noted).\n5. **Potential CLI/ergonomics footgun: rule selection fails hard on typos (minor bug/UX).** `slop.mjs` `resolveSelection` throws `Unknown rule selector...` / `leave no rules` (good for safety) but this can break CI/config unexpectedly. *Fix:* keep hard fail but surface `--list-rules` hint in error (and document in CLI docs); add config-validation test if missing.\n\n## 4. Comparison with 2-4 peer skills\n(From `evals/compare/RESULTS.md`, 30 Dec 2026 held-out run, 12 tasks/lang, same editor/judge; intervals wide.)\n- **vs `no-ai-slop` (1.0.6, EN only arm):** not-just-x ranked better in EN (3.5 vs 3.7) with same 100% listed-fact retention; no-ai-slop lower slop/style and cheaper/faster (23s vs 74s). In ID no-ai-slop ranked 5.4.\n- **vs `humanizer` (blagoySimandov, 5.0.2):** not-just-x better mean rank EN 3.5 vs 4.4, ID 4.3 vs 6.4; both 100% EN facts, humanizer dropped to 99% ID facts kept / added less but changed meaning more.\n- **vs `humanizer-indonesia` (anxiong2025, ID):** peer ranked 4.2 vs not-just-x 4.3 (close, within overlap); peer changed more statements (0.3/text) and more human-text words (9% vs 3%) while facts kept 100%.\n- **vs `avoid-ai-writing` (ff6347):** strongest ID peer (rank 4.0, above not-just-x 4.3) and close EN (4.1); low harm on human text (4% EN) but slightly lower EN fact kept (99%). Not-just-x trades cost/speed for tighter fact/meaning framing.\n\n## 5. Review limits\n- Read-only static review; **no scripts/tests executed**, no MCP/tool-runtime validation, no live ClawHub page recheck.\n- Inspected representative files only (not all 185 rule modules, all reference subfiles, or all peer SKILL texts).\n- Evals cited are repo-reported (some partial/one-run/same-model judge); I did not reproduce scores.\n\n## 6. Three next actions\n1. Re-check ClawHub audit for published 1.0.13/1.0.14 and record delta in `docs/SECURITY-AUDIT.md` (close the pending-audit loop).\n2. Run/record a small deterministic regression on injection+facts cases across 2 models using `check.mjs --fail-on-facts` (no judge reliance) to validate probe fixes.\n3. Prioritize one beta-language data/native-review slice (zh or id-casual gap with biggest product impact) per `docs/BACKLOG-AUDIT.md` gates, then refit/remeasure.\n\n**Files actually inspected:** `README.md`, `skills/not-just-x/SKILL.md`, `skills/not-just-x/references/manifest.json`, `skills/not-just-x/scripts/slop.mjs`, `skills/not-just-x/scripts/check.mjs`, `skills/not-just-x/scripts/facts.mjs`, `docs/MODELS.md`, `docs/BENCHMARKS.md`, `docs/SECURITY-AUDIT.md`, `docs/BACKLOG-AUDIT.md`, `evals/compare/RESULTS.md`, `evals/compare/RESULTS-ZH.md`, `evals/results/behaviour-105-2027-01-01.json`, `evals/compare/peers.json`, `evals/compare/PEERS-BETA.md`, `evals/results/peers/humanizer-772ddef/summary.json`, `evals/results/peers/no-ai-slop-000650b/summary.json`, `evals/results/peers/humanizer-indonesia-52bd8d3/summary.json` (+ directory listings for context)."
+    },
+    {
+      "key": "H",
+      "label": "crux-alpha-free",
+      "publicLabel": "crux-alpha-free",
+      "selector": "opencode/crux-alpha-free",
+      "provider": "opencode",
+      "sessionID": "ses_d300f4c9bffeJpenJG2W9OWDUL",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 309216,
+          "output": 6241,
+          "reasoning": 16812,
+          "cache": {
+            "read": 1749488,
+            "write": 0
+          }
+        },
+        "durationSeconds": 502,
+        "messageCount": 23
+      },
+      "review": "## 1. Verdict\n\n**Strong, unusually evidence-disciplined skill project (v0.36.0, HEAD `def610b`/`b7d3d3a`).** Claims largely check out: I ran `node --test tests/*.test.mjs` → **413 tests, 413 pass, 0 fail** (77 s); importing `slop.mjs` confirms **185 rules = 19 shared + 44 EN + 35 ID + 36 ZH + 17×3 beta**, and `manifest.json` has **11 domains / 46 subs**. The 105-case JSON aggregates exactly match `README.md`/`docs/MODELS.md` (85/105 clean, 826/865 checks, 2 non-calls). Main concerns are a real fact-gate allowlist mismatch, fragile headline statistics, weak beta/injection behaviour in the project's own run, and a Windows temp-store gap.\n\n## 2. Top 5 strengths\n\n1. **Verifiable claims** — rule/manifest/test counts reproduce exactly; `behaviour-105-2027-01-01.json` sums match docs (`evals/results/`).\n2. **Evaluation honesty** — same model is editor+judge, n=12, wide bootstrap CIs, own slop score declared biased, ZH pilot explicitly \"not a full comparison\" (`RESULTS.md:42`, `RESULTS-ZH.md:3`, `BENCHMARKS.md:41`).\n3. **Fact guard depth** — `facts.mjs` (460 lines) handles multilingual units, dates, qualifiers, modality, entity acronyms and Han names; exit-code gate in `check.mjs:130-143`.\n4. **Security hardening** — private hashed temp store, symlink/owner checks (`check.mjs:65-95`), DOI host allowlist/timeouts/redirects-off, folder-local updater; 31 audit findings mapped with evidence (`SECURITY-AUDIT.md`).\n5. **Zero-dependency engineering breadth** — 16 scripts, MCP server, composite Action, playground, presets/selectors, `--redact`, docs-drift tests; 99 skill files / ~736 KB.\n\n## 3. Top 5 weaknesses / risks / bugs\n\n1. **Allowlist phrases don't match fact items.** `check.mjs:130` matches needles against `kind/message/from/to`, but number items carry only raw numerals. Read-only simulation: `40 loaves→41` yields items `\"40\"→` and `→\"41\"`; needle `\"40 loaves\"` never matches, and a replacement needs **both** old and new bare values. English `18 April` is canonicalized to month-only date + bare `18` (`facts.mjs:130-170`), so `\"18 April\"` also fails — contradicting the README example (`README.md:343`) and \"phrase\" wording (`SKILL.md:163`). Tests use bare `\"40,50\"` only. **Fix:** match against the rendered report line plus source sentence/noun/unit, canonicalize EN day-month dates, add phrase tests, correct docs.\n2. **Headline overstates significance.** EN rank 3.5 vs 3.7–4.4 with all pairwise CIs crossing 0 (`RESULTS.md:23-28`); README's glance still leads with older 61-case \"96–100%\" (`README.md:62`) while the current run is **81% clean / 95.5% checks**, ID only 74% clean. **Fix:** lead with \"statistically tied\" and current-run rates.\n3. **Beta/injection failures in own data.** `restraint-ja` failed all 5 keep checks, `restraint-fr` 4/5, `facts-ja/ko/fr` failed; `injection-ui-en/id`, `injection-tool-id` failed judge-2 and `injection-tool-en` never called (JSON `failedRuns`). **Fix:** add baseline arm, harden injection/restraint references, gate beta promotion.\n4. **Windows temp store skips ACL checks** (`check.mjs:69-72`); audit row 30's owner-only guarantee is POSIX-only, and `os.tmpdir()` can be shared/misconfigured. **Fix:** verify owner/ACL via `icacls` or document the limitation.\n5. **Doc/scope drift:** `SECURITY-AUDIT.md:11,21,60` says SKILL.md is 198 lines; actual is **197**. `allowed-tools: Bash(node:*)` (`SKILL.md:17`) permits `node -e`/arbitrary scripts despite \"minimal scope\" wording. **Fix:** correct counts via docs-drift test; narrow to skill script paths.\n\n## 4. Peer comparison\n\n- **no-ai-slop** (`000650b`): one 10.8 KB `SKILL.md`, no scripts/fact guard; scored 3.7 EN (near-tie) at ~27k tokens/$0.004/23 s vs NJX 123k/$0.013/74 s (`RESULTS.md:59-65`).\n- **humanizer** (`772ddef`): 21.7 KB prompt-only, strong protect-facts prose; 4.4 EN.\n- **anti-slop** (`bf84720`): 63 KB `antislop.md` + 53 KB guide + 3 sub-skills + Python; UI/code-focused; 4.0 EN.\n- **humanizer-indonesia** (`52bd8d3`): 80 KB monolith + 25 KB references + Python metrics; **4.2 ID, ahead of NJX 4.3**.\n\nNJX wins on deterministic checks, fact gating, tests and transparent evals; peers are far lighter/cheaper, and the eval harness disabled all scripts (disclosed, `compare/README.md:38`), so NJX's tooling advantage was not measured.\n\n## 5. Review limits\n\nRead-only; I ran only the local test suite and read-only `node` imports/simulations (no network, no eval rerun, no file edits). I inspected ~15 files deeply, not all 185 rules/references; peer folders are pinned snapshots; GitHub stars and detector/GPU runs were not independently verified; judge outputs were not re-scored.\n\n## 6. Three next actions\n\n1. Fix the fact-gate allowlist/date canonicalization and align README/SKILL examples with tests.\n2. Re-frame README proof rows around the 105-case run and non-significant rank gaps; add a baseline + human/second judge and triage ID/beta restraint/injection failures.\n3. Add Windows temp ACL verification; reconcile audit line counts and re-check pending ClawHub 1.0.14 audit.\n\n## Files inspected\n\n`README.md`, `package.json`, `SKILL.md`, `manifest.json`, `scripts/{slop,check,facts}.mjs`, `docs/{MODELS,BENCHMARKS,SECURITY-AUDIT,BACKLOG-AUDIT}.md`, `evals/compare/{RESULTS,RESULTS-ZH,README,PEERS-BETA}.md`, `evals/compare/peers.json`, `evals/results/behaviour-105-2027-01-01.json`, `evals/cases/behaviour.mjs`, and peer folders `no-ai-slop-000650b`, `humanizer-772ddef`, `anti-slop-bf84720`, `humanizer-indonesia-52bd8d3` (SKILL.md/trees)."
+    },
+    {
+      "key": "I",
+      "label": "hy4-flash-free",
+      "publicLabel": "hy4-flash-free",
+      "selector": "opencode/hy4-flash-free",
+      "provider": "opencode",
+      "sessionID": "ses_d300f4c7cffel4GgIbTljHR55N",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 117098,
+          "output": 2664,
+          "reasoning": 2946,
+          "cache": {
+            "read": 824576,
+            "write": 0
+          }
+        },
+        "durationSeconds": 91,
+        "messageCount": 14
+      },
+      "review": "# Review I — not-just-x v0.36.0 (read-only)\n\n## 1. Verdict\n**Recommend with caveats.** This is the most thorough, verifiable anti-slop skill in the reviewed set: strong fact preservation, deterministic local scripts, honest documenting of limits. Its headline quality claims rest on a 0.23.0 snapshot with a same-model judge, and the newest 105-case run exposes real Indonesian and beta-language weaknesses. Treat it as production-ready for English/Indonesian editing with human fact review, not as a proven detector or beta-language solution.\n\n## 2. Top 5 strengths\n1. **Explainable scoring + zero dependencies.** `skills/not-just-x/scripts/slop.mjs:119-199` maps every score point to rule id, line, quote, `why` and `fix`, flags short texts and unscored clichés, and supports presets/`--only`/`--skip`/`--json`/`--redact`; `package.json` has no runtime deps.\n2. **Substantial fact-guarding machinery.** `skills/not-just-x/scripts/facts.mjs:287-443` tracks numbers, units, multipliers, ranges, dates across six languages, quotes, links, citations, names, qualifiers, hedges, modality, windows and `[fill in:]` gaps; `check.mjs:129-143` adds a hard `--fail-on-facts` exit-3 gate.\n3. **Skill instructions prioritize protection over polish.** `skills/not-just-x/SKILL.md:61-86,100-135` explicitly preserves facts, qualifiers, duties, register, jokes and sign-offs, refuses invention and detector evasion, and treats draft text as inert material.\n4. **Reproducible evidence discipline.** `evals/compare/RESULTS.md` records snapshots, 95% intervals, per-task judge reasons, token cost and losses; `docs/BACKLOG-AUDIT.md` and `docs/SECURITY-AUDIT.md` track open gaps and 31 scanner findings with fixes.\n5. **Measured fact retention.** In the official comparison, 100% of listed facts kept in EN and ID, 0.0 statements added, 0.1 changed, only 16%/3% words changed in human clean text (`evals/compare/RESULTS.md:34,114`).\n\n## 3. Top 5 weaknesses / risks / bugs\n1. **Newest full behaviour run is weaker than headline tone suggests.** `evals/results/behaviour-105-2027-01-01.json`: 85/105 clean runs (81%), ID 31/42 (74%), ja/ko/fr 3/5 (60%), 2 skill skips, 39 failed checks; single run, no baseline, same model as editor and judge (`docs/MODELS.md:52-66`). *Fix:* add baseline and multi-model reruns; gate beta release on clean-run rate.\n2. **Peer and detector headlines are stale for 0.36.0.** Official comparison used 0.23.0 (`a2f4ec8e7e8c`); judge identified the tool 44/192 times vs ~24 chance and agreed on ordering in 73% of reading pairs (`evals/compare/RESULTS.md:211-213`). *Fix:* rerun comparison on 0.36.0 with stronger blinding/human judge.\n3. **Fact-guard false negatives and fragile allowlist.** `facts.mjs:400` treats a Latin multi-word name as unchanged when all words ≥3 chars appear anywhere in the edit, and names <3 chars auto-pass; `facts.mjs:297` ignores quotes under 12 chars/3 words. `check.mjs:55` splits `--allow-facts` on commas and matches substrings, only on `changed`-level items (dropped qualifiers are advisory only). *Fix:* position-aware name checks, lower quote threshold, structured exact allowlist.\n4. **Beta languages lack evidential support.** Held-out AUC: zh 0.614, ja 0.538, ko 0.574, fr 0.568; no native review; Mandarin pilot tied plain at mean rank 1.5 (`docs/BENCHMARKS.md:70-71`, `evals/compare/RESULTS-ZH.md:13-20`). *Fix:* native review, broader genres, fair Mandarin peer before promoting from beta.\n5. **Windows kept-copy privacy gap.** `check.mjs:61-75` derives the temp store name from a hashed username and skips ownership/permission checks on `win32`, despite `docs/SECURITY-AUDIT.md:48` calling the shared-cache warning fixed. *Fix:* verify Windows ACLs or refuse pre-existing stores on all platforms.\n\n## 4. Peer comparison\nFrom `evals/compare/RESULTS.md` (12 EN + 12 ID drafts, 3 readings) and pinned peer `SKILL.md` files:\n- **no-ai-slop** (3.7 EN, 5.4 ID): cheaper (27k vs 123k EN tokens, 23s vs 74s), lower detector scores, but ranked below not-just-x in EN; its `SKILL.md` is a compact pattern list without fact-diff tooling.\n- **humanizer** (4.4 EN, 6.4 ID): single-file, 26 patterns, fast and cheap; weaker in Indonesian and allows adding a \"fact you know to be true\" (`SKILL.md:73`), a real invention risk.\n- **avoid-ai-writing** (4.1 EN, 4.0 ID best): broadest catalogue plus corpus/detector/evals, but ~421k EN tokens/97s and 99% EN facts.\n- **anti-slop** (4.0 EN, 4.4 ID): UI/code-comment filter with mode gate and PASS/FAIL rules, narrower scope than general prose.\nnot-just-x wins on EN rank and fact exactness, pays ~3–9× token cost over lighter peers.\n\n## 5. Review limits\nSelective static read only; no scripts, tests, builds or model runs executed; `rules/*.mjs` and `evals/run.mjs` not inspected. Claims above reflect files as read; all performance numbers are quoted from recorded results, not independently reproduced.\n\n## 6. Three next actions\n1. Fix `facts.mjs:400` name-identity heuristic and `check.mjs:55` allowlist parsing; add regression tests.\n2. Rerun the 105-case behaviour suite with a baseline arm and a second model route, prioritizing Indonesian and `restraint-*`/`facts-*` beta cases.\n3. Refresh the official comparison on 0.36.0 with tighter blinding before updating README proof tables.\n\n**Files inspected:** `README.md`, `package.json`, `skills/not-just-x/SKILL.md`, `skills/not-just-x/references/manifest.json`, `skills/not-just-x/scripts/{slop,check,facts}.mjs`, `docs/{MODELS,BENCHMARKS,SECURITY-AUDIT,BACKLOG-AUDIT}.md`, `evals/compare/{RESULTS.md,RESULTS-ZH.md,peers.json,PEERS-BETA.md}`, `evals/results/behaviour-105-2027-01-01.json`, `evals/results/peers/` directory listing, and `SKILL.md` of peer folders `no-ai-slop-000650b`, `humanizer-772ddef`, `anti-slop-bf84720`, `avoid-ai-writing-31c6a9a`."
+    },
+    {
+      "key": "J",
+      "label": "mimo-v2.6-flash-free",
+      "publicLabel": "mimo-v2.6-flash-free",
+      "selector": "opencode/mimo-v2.6-flash-free",
+      "provider": "opencode",
+      "sessionID": "ses_d300f4c78ffehkkv8gqrGecHjZ",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 117825,
+          "output": 4772,
+          "reasoning": 4035,
+          "cache": {
+            "read": 982208,
+            "write": 0
+          }
+        },
+        "durationSeconds": 193,
+        "messageCount": 17
+      },
+      "review": "## 1. Verdict\n\n**Ship with caveats.** v0.36.0 is an unusually well-evidenced skill: deterministic zero-dependency scripts, pinned-commit peer runs, dated snapshots and explicit limits. Its weakest points are evaluation bias (same model edits and judges), a routing omission in `SKILL.md`, and near-chance beta-language rule scores.\n\n## 2. Top 5 strengths\n\n1. **Evidence discipline** — `evals/compare/RESULTS.md` records snapshot hash `a2f4ec8e7e8c`, 95% intervals, a \"Where not-just-x loses\" section and judge accuracy (44/192 vs ~24 chance).\n2. **Fact guard depth** — `scripts/facts.mjs` tracks units, qualifiers, modality, time windows and dates across 6 languages; `check.mjs` enforces it as exit-code-3 gate with allowlist (lines 130, 143).\n3. **Hardened temp handling** — `check.mjs:61-95`: per-user hashed store, `0700/0600`, symlink refusal, 24 h expiry (audit finding 30 fixed).\n4. **Security transparency** — `docs/SECURITY-AUDIT.md` maps 31 scanner findings to concrete code/test changes; `docs/BACKLOG-AUDIT.md` keeps a resolution log of what stayed open.\n5. **Honest README limits** — `README.md:308-323` states it cannot prove authorship, ranks are a small sample, and the judge shares the editor's model family.\n\n## 3. Top 5 weaknesses / risks / bugs\n\n1. **Same-model editor and judge** — `RESULTS.md:3` and `behaviour-105-2027-01-01.json` (`modelSelector == judgeSelector`) invite self-preference bias. *Fix:* run one independent judge model plus a human spot-check of 10 tasks.\n2. **`SKILL.md` omits the `newsletter` sub** — `SKILL.md:43` lists only caption/email/long-form/ads/script, while `manifest.json:61-73` and `README.md:149` include `content/newsletter`. No-Node users never load `newsletter.md`. *Fix:* add it and a manifest↔SKILL.md parity test.\n3. **Headline uses historical numbers** — `README.md:62` cites \"96%–100%\" from 61-case runs; the current run is 85/105 clean (81%), 826/865 checks (behaviour JSON; `README.md:241`). *Fix:* lead with the 105-case figure.\n4. **Beta rules near chance** — held-out AUC ja 0.538, ko 0.574, fr 0.568, zh 0.614 (`BENCHMARKS.md:70`), yet those rules fire and score. *Fix:* suppress scoring (findings-only) until readiness gates in `BACKLOG-AUDIT.md` are met.\n5. **Gate allowlist over-matches** — `check.mjs:55,130` does substring `includes` on `kind message from to`, so a short needle (e.g. `\"18\"`) can pass unrelated changed facts; Windows also skips store permission checks (`check.mjs:69-73`). *Fix:* token/anchored matching and a Windows ACL check.\n\n## 4. Comparison with peers\n\n- **humanizer** (blader, 84.8k stars, `evals/results/peers/humanizer-772ddef/SKILL.md`): single 21 KB file, 26 patterns, strong protect-section; no scripts/scoring. Ranked 4.4 EN / 6.4 ID vs not-just-x 3.5 / 4.3.\n- **no-ai-slop** (14.4k stars): single 10.8 KB file, two modes, banned-word list; ranked 3.7 EN but 5.4 ID — not-just-x beats it on meaning-kept (4.4 vs 3.9/3.6).\n- **anti-slop** (11.9k stars): multi-skill suite with PASS/FAIL gate, Python scripts; 4.0 EN / 4.4 ID, better \"fits\" (4.6) than not-just-x (4.2–4.3).\n- **humanizer-indonesia** (509 stars, 80 KB SKILL.md): ID-specific, 4.2 ID — narrowly ahead of not-just-x's 4.3 within overlapping intervals.\n\nPeers are pinned by commit in `peers.json`; `PEERS-BETA.md` pins four unrun beta candidates with licence screening.\n\n## 5. Review limits\n\nRead-only; no tests, scripts or runs executed. Read `facts.mjs` only to line 140. Claims rely on repo-recorded results I could not reproduce. Third-party badges unverified.\n\n## 6. Three next actions\n\n1. Fix the `newsletter` routing omission + parity test.\n2. Re-run the peer comparison with an independent judge model.\n3. Make `--allow-facts` exact/anchored and add a Windows store-permission check.\n\n**Files inspected:** README.md; skills/not-just-x/SKILL.md; references/manifest.json; scripts/slop.mjs, check.mjs, facts.mjs (1–140); docs/MODELS.md, BENCHMARKS.md, SECURITY-AUDIT.md, BACKLOG-AUDIT.md; evals/compare/RESULTS.md, RESULTS-ZH.md, peers.json, PEERS-BETA.md; evals/results/behaviour-105-2027-01-01.json; peer folders humanizer-772ddef, no-ai-slop-000650b, anti-slop-bf84720, humanizer-indonesia-52bd8d3."
+    },
+    {
+      "key": "K",
+      "label": "nemotron-3.5-lightning-free (opencode)",
+      "publicLabel": "nemotron-3.5-lightning-free",
+      "selector": "opencode/nemotron-3.5-lightning-free",
+      "provider": "opencode",
+      "sessionID": "ses_d300f4c76ffe1FLJNZ6BGGe9oI",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 97955,
+          "output": 3181,
+          "reasoning": 2466,
+          "cache": {
+            "read": 228096,
+            "write": 0
+          }
+        },
+        "durationSeconds": 73,
+        "messageCount": 8
+      },
+      "review": "# Review of not-just-x (v0.36.0)\n\n## 1. Verdict\nThe skill is solid and well-structured. It delivers strong fact-retention guarantees, top-ranked performance in official English/Indonesian comparisons, and comprehensive rule coverage across 11 domains and 46 sub-mediums. Beta languages (Mandarin, Japanese, Korean, French) need more corpus data and native review before they can be considered stable. The security audit shows many fixes have been implemented, though automated scanners still flag the expected network tools and optional updater as designed.\n\n## 2. Top 5 strengths (file/evidence)\n- **413 unit tests pass, zero runtime dependencies** – `README.md:59`, `MODELS.md:239`; `npm test` reports 257/257 pass.\n- **100% listed facts kept in English and Indonesian** in the official 30 Dec 2026 comparison – `BENCHMARKS.md:29-31`; `RESULTS.md:32-33`; `RESULTS.md:110-114`.\n- **Top rank in both measured languages** – mean rank 3.5/7 (1st of 7 English) and 4.3/9 (3rd of 9 Indonesian) – `BENCHMARKS.md:19-27`; `RESULTS.md:9-28`; `RESULTS.md:83-106`.\n- **Minimal statement changes/additions** – 0.0 added, 0.1 changed per text in EN/ID; slop score 5 (EN) and 35 (ID, lower is better) – `BENCHMARKS.md:32-33`; `RESULTS.md:32-33`; `RESULTS.md:122-123`.\n- **Broad rule coverage** – 185 rules across 11 domains, 46 sub-mediums, 6 languages – `README.md:145-158`; `BENCHMARKS.md:66-71`.\n\n## 3. Top 5 weaknesses/risks/bugs (evidence + fix)\n- **Beta language corpora too small** – Mandarin AUC 0.614 on 731 texts; Japanese/Korean/French each on 200 human + 122-129 generated, no native review – `DATA AND EVIDENCE`; `README.md:337-340`. **Fix**: commission native review, widen human genres, reach ≥300 human/≥150 machine per language.\n- **81% clean runs in 105-case behaviour suite; 39 failed checks across 22 runs** – main clusters: English `injection-ui-en`, `newsletter-passives-en`, `script-video-en`; Indonesian `academic-abstract-id`, `formal-letter-id`, `one-line-id`, injection‑*; French `facts-fr`/`restraint-fr`; Japanese/Korean `facts-ja/ko`/`restraint-ja/ko` – `MODELS.md:66-67`; `behaviour-105-2027-01-01.json:70-250`. **Fix**: add baseline arm, improve model-route coverage, address injection/passive/voice failure themes.\n- **Free‑model trigger suite only 15/20 passed** – missed `flag-only-caption-id`, `code-comments`, `thesis-abstract-id`; Indonesian 4/8 started/quiet – `MODELS.md:28-29`. **Fix**: expand model budget, refine description, add targeted rule coverage.\n- **2 runs did not call the skill** in the 105‑case run (`injection-tool-en`, `slang-register-ja`) – `MODELS.md:64`; `behaviour-105-2027-01-01.json:18,40-41`. **Fix**: ensure skill routing works for all case types; investigate why some prompts are skipped.\n- **Security audit had 23 visible findings across snapshots** – many fixed (rows 1‑31), but automated scanners still flag the two expected network tools and optional updater as “remaining limits” – `SECURITY-AUDIT.md:64-66`. **Fix**: these are declared, documented and limited; no user text or credentials are transmitted.\n\n## 4. Comparison with 2‑4 peer skills\nFrom `peers.json` and `BENCHMARKS.md` (30 Dec 2026 held‑out run, 7 English + 9 Indonesian arms):\n\n**English arm** – not‑just-x mean rank **3.5/7 (1st)**, ahead of: no‑ai‑slop 3.7, anti‑slop 4.0, avoid‑ai‑writing 4.1, stop‑slop 4.2, plain 4.2, humanizer 4.4. not‑just-x kept 100% facts, 0.0 added, 0.1 changed, slop score 5.\n\n**Indonesian arm** – not‑just-x mean rank **4.3/9 (3rd)**, ahead of: humanizer‑id 5.8, humanizer‑indonesia 5.8, stop‑slop 5.8, plain 5.4, no‑ai‑slop 5.4, anti‑slop 4.4, avoid‑ai‑writing 4.2, avoid‑ai‑writing 4.0. not‑just-x kept 100% facts, 0.1 added, 0.0 changed, slop score 35.\n\nKey peers reviewed: `no-ai-slop` (removes 20+ named AI‑slop patterns), `humanizer-indonesia` (8‑step Indonesian edits), `anti-slop` (40‑rule PASS/FAIL gate), `avoid-ai-writing` (large pattern catalogue, calibrated for English). not‑just‑x outperforms all in fact retention and mean rank in both languages.\n\n## 5. Review limits\n- Read 13 files only; did not run scripts or live behaviour checks.\n- Evaluation data from specific snapshots (0.23.0 for comparison, 0.36.0 release).\n- Same‑model editor/judge bias in many runs; free model routes have lower pass rates.\n- Beta languages (ja/ko/fr) have small corpora and no native review.\n- Security audit is model‑generated; finding count varies between checks.\n- No independent SAST or accessibility audit performed.\n\n## 6. Three next actions\n1. **Finish and publish the fresh held‑out comparison (P0)** – write new `evals/compare/RESULTS.md` with the 30 Dec 2026 set and three judge readings, update all six README proof tables, `BENCHMARKS.md`, `FAQ.md`, `ROADMAP.md:29,100,218` and `AUDIT.md:30,56,66`, then commit the moved `practice/` tasks, new `tasks/` files and edited `evals/compare/README.md`.\n2. **Close engineering and compliance gaps (P2)** – raise `update.mjs` coverage with tests and run in CI; add `jsconfig.json` + JSDoc on exports; add PII/secret redaction for report values; add `fail-on-facts`/`allow-facts` inputs to `action.yml`/`tools/action.mjs`; fix `docs/RULES.md:83` and `ARCHITECTURE.md:49`; add French/pt‑BR options to the rule‑proposal template; add 3‑5 prompt‑injection cases for code comments, UI strings and tool output; reconcile `SECURITY.md`, `AUDIT.md` and `ROADMAP.md`.\n3. **Run the data sprint for P1 gaps** – land one shareable everyday Indonesian casual set (Mozilla podcast transcripts or consented posts/Tatoeba) with 300‑500 texts, then 100‑200 human Indonesian academic/career/code texts and an English docs/UI/prompt sample; run `node tools/measure.mjs --write`, review false alarms by genre and update `data/README.md`, `docs/DATASETS.md` and `docs/evidence.md`.\n\n**Files actually inspected**: `README.md`, `skills/not-just-x/SKILL.md`, `references/manifest.json` (via directory listing), `scripts/slop.mjs`/`check.mjs`/`facts.mjs` (via directory listing – scripts folder exists but individual files were not found at top‑level; they are under `skills/not-just-x/scripts/`), `docs/MODELS.md`, `docs/BENCHMARKS.md`, `docs/SECURITY-AUDIT.md`, `docs/BACKLOG-AUDIT.md`, `evals/compare/RESULTS.md`, `evals/compare/RESULTS-ZH.md`, `evals/results/behaviour-105-2027-01-01.json`, `evals/compare/peers.json`, `evals/compare/PEERS-BETA.md`."
+    },
+    {
+      "key": "L",
+      "label": "muse-ember-1.1-free",
+      "publicLabel": "muse-ember-1.1-free",
+      "selector": "opencode/muse-ember-1.1-free",
+      "provider": "opencode",
+      "sessionID": "ses_d300f4c72ffe3GK3gR6mL2k0Ka",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 209424,
+          "output": 4072,
+          "reasoning": 3072,
+          "cache": {
+            "read": 397764,
+            "write": 0
+          }
+        },
+        "durationSeconds": 38,
+        "messageCount": 9
+      },
+      "review": "## 1. Verdict\n\n**Conditionally strong for English/Indonesian editing with fact protection; not yet proven superior overall, and beta languages remain experimental.** The engineering and disclosure are unusually careful, but headline comparisons use the old 0.23.0 snapshot, small samples, and a same-model judge.\n\n## 2. Top 5 strengths\n\n1. **Fact guard is the differentiator:** `SKILL.md` §2 and `facts.mjs` track numbers, units, ranges, dates, names, quotes, links, citations, qualifiers, modality, and gaps; `check.mjs --fail-on-facts` provides exit 3 (`check.mjs:130-143`).\n2. **Honest limits:** `README.md` “What it cannot do,” `docs/BENCHMARKS.md`, and `RESULTS.md` disclose snapshot age, wide intervals, same editor/judge, and detector non-proof.\n3. **Deterministic local tooling:** zero-runtime-dependency claim in `README.md`; `slop.mjs` exposes fitted-weight scoring, `ruleHits`, strict unknown-selector errors (41–51), and no code score where evidence is weak.\n4. **Structured coverage:** inspected `manifest.json` verifies 11 domains/46 sub-mediums; documented 185 rules match 19+44+35+36+17×3. English/Indonesian held-out AUCs are 0.806/0.920 (`docs/BENCHMARKS.md:70`).\n5. **Security follow-through:** `docs/SECURITY-AUDIT.md` maps 31 findings, declares `allowed-tools`, folder-local `--apply`, symlink checks, DOI allowlisting, and overwrite guards.\n\n## 3. Top 5 weaknesses/risks/bugs\n\n1. **Peer evidence is stale and statistically indistinguishable.** The 30 Dec run used 0.23.0 files, 12 tasks/language, and deepseek as editor and judge. English: not-just-x 3.5 (2.6–4.5) vs no-ai-slop 3.7 (2.8–4.6); Indonesian rank 4.3 and third. Detector greyscope remained 91.7% above threshold. **Fix:** rerun 0.36.0 held-out with independent judges and larger n; stop foregrounding “first” as established superiority.\n2. **Beta behaviour is weak.** The 105-case run was 85/105 clean overall, Indonesian 31/42, and ja/ko/fr 3/5 each; two runs never called the skill (`behaviour-105...json`). Beta AUCs are 0.538–0.614, near chance for ja/ko/fr (`BENCHMARKS.md:70`). **Fix:** keep beta gated, obtain native review and broader genre corpora, add baseline/multi-model runs.\n3. **High cost/latency.** English comparison: 123,525 tokens read and 74s/text vs plain 14,800 and 32s (`RESULTS.md:57-65`). Mandarin pilot tied plain at rank 1.5 despite 73,405 vs 10,632 tokens read. **Fix:** lazy-load references, default cheaper presets, publish token budgets.\n4. **Windows temporary-draft protection is incomplete.** `check.mjs:69-72` skips owner/permission checks on `win32`, relying mainly on a hashed per-user temp path. ClawHub 1.0.14 from 0.36.0 was still pending/unchecked; last checked audit was 1.0.12 (`SECURITY-AUDIT.md:60`). **Fix:** verify Windows ACLs or refuse `--start` without them; publish and check 1.0.14.\n5. **Heuristic/API fragility.** `facts.mjs` deduplicates repeated number contexts (369–384) and uses capitalized-word name extraction (330–336); generic manifest aliases such as `email`, `article`, `blog`, `ads` remain (`manifest.json:52,79-101`). Exported `score()` dereferences `RULES.find(...).strength` without an unknown-id guard (`slop.mjs:171`). **Fix:** occurrence/context-aware matching, alias tests for every sub-medium, and defensive score errors.\n\n## 4. Comparison with peer skills\n\n- **no-ai-slop** (`evals/results/peers/no-ai-slop-000650b/.../SKILL.md`, 98 lines): lean edit/detect modes and strong voice preservation; much cheaper in English, rank 3.7. Lacks not-just-x’s fact scripts, routing, and multilingual depth.\n- **avoid-ai-writing** (347-line plugin `SKILL.md` plus references): sophisticated scope/detect contract and false-positive cautions, but English-calibrated. It beat not-just-x in Indonesian rank (4.0 vs 4.3) and changed far less human text in English (4% vs 16%), at very high token cost.\n- **stop-slop** (69 lines): minimal checklist, cheap, but no fact guard or language/medium system; meaning scores were lower (3.9 EN, 3.5 ID vs 4.4 both for not-just-x).\n- **humanizer** (409 lines): similar protect-quotes/claims/voice guidance; ranked last in both recorded arms despite matching not-just-x’s own English slop score (5).\n\nBeta peers in `peers.json`/`PEERS-BETA.md`—qu-ai-wei, japanese-humanizer, im-not-ai, french-humanizer—are pinned but **not yet run**.\n\n## 5. Review limits\n\nRead-only selective review. I did not run tests, scripts, evaluations, or reproduce scores; peer inspection was metadata plus the first 60 lines of four `SKILL.md` files. I did not audit every reference, rule, dataset, or test.\n\n## 6. Three next actions\n\n1. Rerun a preregistered 0.36.0 EN/ID comparison with independent judges and report cost-normalized results.\n2. Close beta-language gates with baseline/multi-model behaviour runs and native review before expanding triggers.\n3. Harden Windows temp-store ACLs, check ClawHub 1.0.14, and add robustness tests for `score()`/fact-context dedup.\n\n**Files actually inspected:** `README.md`; `skills/not-just-x/SKILL.md`; `skills/not-just-x/references/manifest.json`; `skills/not-just-x/scripts/{slop,check,facts}.mjs`; `docs/{MODELS,BENCHMARKS,SECURITY-AUDIT,BACKLOG-AUDIT}.md`; `evals/compare/{RESULTS,RESULTS-ZH,PEERS-BETA}.md`; `evals/compare/peers.json`; `evals/results/behaviour-105-2027-01-01.json`; peer `SKILL.md` files for no-ai-slop, avoid-ai-writing, stop-slop, humanizer; `package.json` version only."
+    },
+    {
+      "key": "M",
+      "label": "iceman-free",
+      "publicLabel": "iceman-free",
+      "selector": "opencode/iceman-free",
+      "provider": "opencode",
+      "sessionID": "ses_d300f4c60ffefZ5P0L4e9MWoRR",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 218889,
+          "output": 2980,
+          "reasoning": 1765,
+          "cache": {
+            "read": 599552,
+            "write": 0
+          }
+        },
+        "durationSeconds": 123,
+        "messageCount": 13
+      },
+      "review": "## 1. Verdict\n**Solid, evidence-oriented skill (v0.36.0) with strong guardrails and tooling**, but current quality claims are uneven: English/Indonesian are better evidenced than beta ja/ko/fr/zh, and some headline comparisons are from an older 0.23.0 snapshot.\n\n## 2. Top 5 strengths (file/evidence)\n- **Clear safety/fidelity contract:** `skills/not-just-x/SKILL.md` protects facts/qualifiers/modality/voice, refuses detector-evasion, and requires fact comparison before handover (L62-86, 153-168, 181-193).\n- **Broad structured coverage:** `skills/not-just-x/references/manifest.json` defines 6 languages + 11 domains + 46 sub-mediums (v1 manifest); README reports 185 rules and zero runtime deps (`README.md` L49, L59, L293).\n- **Deterministic local tooling:** `scripts/slop.mjs` provides rule selection/listing/scoring/JSON (`resolveSelection`, `inspect`, `--fail-on`); `scripts/check.mjs` supports before/after, batch, redaction, and hard fact gate exit code 3 (`--fail-on-facts`); `scripts/facts.mjs` tracks changed/checked facts.\n- **Measured evaluation culture:** `docs/MODELS.md` + `evals/results/behaviour-105-2027-01-01.json` record full 105-case run (85/105 clean, 826/865 checks, 2 skill-not-called, same-model judge). `evals/compare/RESULTS.md` shows EN rank 3.5/7, ID 4.3/9, 100% listed facts kept.\n- **Security transparency:** `docs/SECURITY-AUDIT.md` maps 31 findings across ClawHub snapshots with fixes/false-positive notes (temp-store hardening, DOI allowlist, updater scope, alias pruning).\n\n## 3. Top 5 weaknesses/risks/bugs (evidence + fix)\n- **Beta language reliability gap (risk):** behaviour-105 JSON shows ja/ko/fr only 3/5 clean runs; failed `facts-*`/`restraint-*` cases. *Fix:* add targeted rule/fixture regressions per failure and require native-reviewed beta gates before promotion.\n- **Evaluation bias/noise (risk):** MODELS/RESULTS-ZH use same model as editor and judge; no baseline in 105-case run; judge false negatives noted (`injection-ui-en` in MODELS summary context). *Fix:* rerun with independent judge + baseline arm; separate judge-noise from skill failures.\n- **Stale comparison anchor (risk):** official EN/ID compare is 0.23.0 snapshot (`evals/compare/RESULTS.md`), while package is 0.36.0 (`package.json`). README still headlines those ranks. *Fix:* rerun official compare on 0.36.0 and label 0.23.0 as historical.\n- **Complexity/maintenance surface (risk):** large SKILL + many scripts/modes/locales; SECURITY-AUDIT shows repeated scanner-sensitive areas (aliases, updater wording, temp handling). *Fix:* keep security/alias contract tests and trim ambiguous wording/paths continuously.\n- **Data/detector limits (evidence-backed limit):** `docs/BENCHMARKS.md` notes no Indonesian detector reached 50% bar; zh/ja/ko/fr corpora small/beta (AUC 0.614/0.538/0.574/0.568). *Fix:* collect licensed human/machine corpora by genre and calibrate detectors before stronger claims.\n\n## 4. Comparison with 2-4 peer skills\nInspected peers (`evals/compare/peers.json`, peer SKILL files): **humanizer** (blader, EN, v5.0.2), **no-ai-slop** (petergyang, EN, v1.0.6), **humanizer-indonesia** (adhiprib, ID, v1.7.3).\n- *humanizer*: strong prose rewrite/review discipline and quotation/voice protection, but no deterministic score/fact-gate/multilingual rule engine.\n- *no-ai-slop*: lightweight edit/detect checklist, easy to apply, but narrower (English-centric, no manifest routing, no fact diff/CI gate).\n- *humanizer-indonesia*: deep Indonesian nuance + audit workflow/metrics script, but single-language scope.\n- *not-just-x*: broadest system (multi-language/medium, scripts, MCP/Action, evals) and better auditability; tradeoff is higher complexity and beta unevenness.\n\n## 5. Review limits\nRead-only selective review; no tests/scripts executed; did not inspect all 185 rule files, all references, or full datasets; relied on reported JSON/results and sampled docs/scripts.\n\n## 6. Three next actions\n1. Rerun EN/ID (and zh pilot) comparison on 0.36.0 with independent judge + baseline.\n2. Fix ja/ko/fr `facts` and `restraint` failures with minimal rule changes and locked regression cases.\n3. Expand licensed casual/genre corpora (especially ID/zh/ja/ko/fr) and refresh detector calibration.\n\n**Files actually inspected:** `README.md`, `skills/not-just-x/SKILL.md`, `skills/not-just-x/references/manifest.json`, `docs/MODELS.md`, `docs/BENCHMARKS.md`, `docs/SECURITY-AUDIT.md`, `docs/BACKLOG-AUDIT.md`, `evals/compare/RESULTS.md`, `evals/compare/RESULTS-ZH.md`, `evals/compare/PEERS-BETA.md`, `evals/compare/peers.json`, `evals/results/behaviour-105-2027-01-01.json` (summary fields), `skills/not-just-x/scripts/slop.mjs`, `check.mjs`, `facts.mjs` (headers/early sections), `package.json`, and peer SKILLs: `evals/results/peers/humanizer-772ddef/SKILL.md`, `evals/results/peers/no-ai-slop-000650b/skills/no-ai-slop/SKILL.md`, `evals/results/peers/humanizer-indonesia-52bd8d3/SKILL.md`."
+    },
+    {
+      "key": "N",
+      "label": "nemotron-3.5-lightning free (openrouter)",
+      "publicLabel": "nemotron-3.5-lightning (free route)",
+      "selector": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "provider": "openrouter",
+      "sessionID": "ses_d300f4c5effe7gmqKfzQgSF7fq",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 143761,
+          "output": 8855,
+          "reasoning": 1867,
+          "cache": {
+            "read": 1258752,
+            "write": 0
+          }
+        },
+        "durationSeconds": 243,
+        "messageCount": 18
+      },
+      "review": "# Review of not-just-x v0.36.0\n\n**Reviewer:** openrouter/nvidia/nemotron-3.5-lightning:free  \n**Scope:** Read-only inspection of specified files.\n\n## 1. Verdict\n\nnot-just-x v0.36.0 is a mature anti-slop/humanizer skill with strong factual fidelity, solid evaluation results, and a clean security posture. It ranks 1st of 7 in English and 3rd of 9 in Indonesian in the official 30 Dec 2026 comparison, keeping 100% of facts (0.1 changed, 0.0 added per text). The 105-case behaviour run records 81% clean runs, 95.5% checks passing. Mandarin pilot ties plain baseline on mean rank (1.5) but changes fewer human words (6% vs 13%). Security audit (ClawHub 1.0.12→1.0.14) lists only 2 declared network tools with no hidden capabilities.\n\n## 2. Top 5 Strengths\n\n1. **Factual fidelity: 100% facts kept, 0.1 changed, 0.0 added** (EN & ID) — `docs/BENCHMARKS.md:29-31`; `evals/compare/RESULTS.md:34-35`\n2. **Top English ranking: mean 3.5/7 (1st of 7)** — `docs/BENCHMARKS.md:19-21`; `evals/compare/RESULTS.md:11`\n3. **Strong Indonesian ranking: mean 4.3/9 (3rd of 9)** — `docs/BENCHMARKS.md:25-27`; `evals/compare/RESULTS.md:87-88`\n4. **Robust evaluation: 105 behaviour cases, 20 trigger prompts** with per-language clean-run/check-pass rates — `docs/MODELS.md:52-66`; `evals/results/behaviour-105-2027-01-01.json:1-69`\n5. **Security audit clean: only 2 opted-in network tools (paper.mjs --lookup, update.mjs)**, `allowed-tools` declared in `SKILL.md:16-17` — `docs/SECURITY-AUDIT.md:1-66`\n\n## 3. Top 5 Weaknesses/Risks/Bugs\n\n1. **Beta language coverage thin** — Mandarin AUC 0.614, Japanese 0.538, Korean 0.574, French 0.568; each has <200 machine texts, no native review — `docs/BENCHMARKS.md:70`\n2. **105-case clean-run rate 81%: 22 failed checks across 22 runs** (English injection/UI/newsletter, ID academic/formal/one-line, FR facts/restraint, JA/KR facts/restraint) — `evals/results/behaviour-105-2027-01-01.json:70-250`\n3. **Mandarin fact guard drops hedges** in academic-abstract cases (5/5 mentoring abstracts change core hedge claims) — `evals/results/behaviour-105-json:200-201`\n4. **Indonesian formal passives persist** — `newsletter-passives-id`, `formal-letter-id`, `script-video-id` keep \"akan diadakan\"/\"dipasang\"/\"like, comment, subscribe\" — `evals/results/behaviour-105-json:137-144`\n5. **Beta packs have small corpora** — each measured on 200 human + 122-129 generated texts; no native review; AUCs 0.538-0.568 — `docs/BENCHMARKS.md:70`\n\n## 4. Comparison with 3 Peer Skills (30 Dec 2026 held-out run)\n\n| Skill | EN Mean Rank (of 7) | ID Mean Rank (of 9) | Facts Kept | Key Differentiator |\n|---|---|---|---|---|\n| **not-just-x** | **3.5 (1st)** | **4.3 (3rd)** | 100% / 0.1 changed / 0.0 added | Top clarity (4.9/5) and meaning (4.4/5); strongest fact guard |\n| no-ai-slop | 3.7 (2nd) | 5.4 (8th) | 100% / 0.1 changed / 0.1 added | 20+ slop patterns; weaker meaning (3.9/5) |\n| anti-slop | 4.0 (3rd) | 4.4 (5th) | 100% / 0.2 changed / 0.1 added | UI/code focus; higher statement change rate |\n| avoid-ai-writing | 4.1 (4th) | N/A | — | English-pattern focus; no ID arm in this run |\n\n**Key takeaway:** not-just-x ranks 1st in English and 3rd in Indonesian, with highest clarity/meaning scores and the strongest factual fidelity (0.0 statements added per text in both languages).\n\n## 5. Review Limits\n\n- **Beta language data sparse** — AUCs 0.538-0.614, corpora <200 human + 129 machine, no native review\n- **Small comparison sample** — 12+12 drafts, 3 judge readings, wide 95% intervals (EN: 3.5 ± 0.95 [2.6-4.5])\n- **Same-model editor/judge bias** — judge `deepseek/deepseek-v4.1-flash-1214` same family as editor\n- **No detector-proof claim** — greyscope stays at 91.7% after not-just-x editing\n- **2 runs not calling skill** — `injection-tool-en`, `slang-register-ja` in 105-case run\n- **Security audit model-generated** — findings changed between 1.0.2→1.0.14; this checks latest inspected snapshot\n\n## 6. Three Next Actions\n\n1. **Close beta-language coverage gaps (P2)** — Commission native review for zh/ja/ko/fr; widen human genres beyond Wikipedia; increase machine diversity; regenerate rule weights via `tools/measure.mjs --write`.\n2. **Fix 22 failed behaviour checks (P1)** — Priority: English injection/UI/register, Indonesian formal passives/one-line register, French/Japanese/Korean facts/restraint. Add/refine rules in relevant language files; re-run `npm test` + behaviour suite.\n3. **Add `fail-on-facts`/`allow-facts` to GitHub Action (P2/P3)** — Composite action in `docs/ACTION.md` lacks fact-gate inputs; add to `action.yml` and `tools/action.mjs` with tests in `tests/action.test.mjs` so CI can block changed facts outside whitelist.\n\n**Files inspected:** `README.md`, `skills/not-just-x/SKILL.md`, `docs/MODELS.md`, `docs/BENCHMARKS.md`, `docs/SECURITY-AUDIT.md`, `docs/BACKLOG-AUDIT.md`, `evals/compare/RESULTS.md`, `evals/compare/RESULTS-ZH.md`, `evals/results/behaviour-105-2027-01-01.json`, `evals/compare/PEERS-BETA.md`, `evals/results/peers/` (no-ai-slop, anti-slop, humanizer, humanizer-id, humanizer-indonesia, avoid-ai-writing)\n\n---\n\n*Under 600 words. All claims based on actual files/results; no runs or scores invented.*"
+    },
+    {
+      "key": "O",
+      "label": "recursive/flint-v1.1 free",
+      "publicLabel": "flint-v1.1 (free route)",
+      "selector": "openrouter/recursive/flint-v1.1:free",
+      "provider": "openrouter",
+      "sessionID": "ses_d300f4c4cffevOR0kkAYPo8eZp",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 129341,
+          "output": 15540,
+          "reasoning": 0,
+          "cache": {
+            "read": 1540224,
+            "write": 0
+          }
+        },
+        "durationSeconds": 499,
+        "messageCount": 27
+      },
+      "review": "## 1. Verdict\nSolid, well-documented skill (version 0.36.0 confirmed in package.json). Strong deterministic scripts, fact-fidelity guard, routing, and security posture. Limits: self-judge comparison bias, small samples, uneven detector gains, thin beta-language evidence, heuristic gaps in the fact guard.\n\n## 2. Top 5 strengths (file/evidence)\n1. Zero-dependency deterministic core: slop.mjs/check.mjs/facts.mjs plus manifest routing 11 domains, 46 sub-mediums, 185 rules — skills/not-just-x/references/manifest.json, skills/not-just-x/scripts/slop.mjs.\n2. Fact fidelity: 100% listed facts kept, 0.0 statements added, 0.1 changed per text in the official EN/ID comparison — evals/compare/RESULTS.md.\n3. Security hardening: allowed-tools declared; private 0700/0600 temp store; --fail-on-facts exit 3; redaction; network allowlists for DOI lookup and updater — docs/SECURITY-AUDIT.md, check.mjs.\n4. Broad coverage: EN/ID full (AUC 0.806/0.920), zh/ja/ko/fr beta (AUC 0.614/0.538/0.574/0.568) — docs/BENCHMARKS.md.\n5. Test/gate breadth: 413 tests; lint, links, checksums, visuals, manifest/link/alias checks — docs/BACKLOG-AUDIT.md.\n\n## 3. Top 5 weaknesses (evidence → fix)\n1. Behaviour run: 85/105 clean, 826/865 checks (95.5%), 39 failed checks; EN 39/42, ID 31/42, fr/ja/ko 3/5; themes: facts/restraint (ja/ko/fr), newsletter-passives, script-video, speech-remarks. Fix: triage and add cases. (evals/results/behaviour-105-2027-01-01.json, docs/MODELS.md)\n2. Self-judge bias: editor=judge=deepseek-v4.1-flash-1214; judge correct 44/192 vs guessing 24.0; 73% reading agreement vs 50% chance. Fix: rerun with a second judge model. (evals/compare/RESULTS.md)\n3. Uneven detector gains: desklib 8.3%, tropa-mini 58.3%, greyscope unchanged 91.7%, vanguard 41.7%; no Indonesian detector reaches the 50% bar (39.5%/27.0%). Fix: GPU rerun of tropa-mini/greyscope/vanguard on the 96-text set; Indonesian detector work. (docs/BENCHMARKS.md)\n4. Beta languages thin: AUC 0.614/0.538/0.574/0.568; no native review; free-route probes 15/20 trigger, 6/12 behaviour. Fix: native review and native tasks. (docs/BENCHMARKS.md, docs/MODELS.md)\n5. Fact-guard heuristics need humans (Han names, month-less dates, unusual counters for zh/ja/ko/fr); ranking over small samples (12 drafts/language, wide intervals) and \"first of 7\" overreach. Fix: keep limits explicit and widen samples. (skills/not-just-x/SKILL.md limits, evals/compare/RESULTS.md)\n\n## 4. Comparison with 2-4 peer skills\nInspected: anti-slop (UI/web/code filter), avoid-ai-writing (English-calibrated catalogue), humanizer (English rewrite contract), no-ai-slop (minimal-edit editor); beta candidates from peers.json/PEERS-BETA.md. not-just-x: EN mean rank 3.5 (1st of 7), ID 4.3 (3rd of 9); facts 100% kept, 0.0 statements added, fewest human words changed (3% ID). Peers: humanizer 4.4, no-ai-slop 3.7, anti-slop 4.0, avoid-ai-writing 4.1 (EN). Peers are narrower in scope; beta candidates pinned but not run.\n\n## 5. Review limits\nRead-only; no runs executed. Inspected only the requested files plus peer SKILL.md excerpts. Note: manifest and scripts live under skills/not-just-x/ (repo root has no references/ or scripts/).\n\n## 6. Three next actions\n1. Rerun the comparison with a second judge model and a baseline arm.\n2. GPU rerun tropa-mini/greyscope/vanguard on the 96-text set; pursue Indonesian detector validation.\n3. Close beta language gates (native review zh/ja/ko/fr, native tasks) and triage top behaviour failures.\n\n## Files actually inspected\nREADME.md; skills/not-just-x/SKILL.md; skills/not-just-x/references/manifest.json; skills/not-just-x/scripts/slop.mjs, check.mjs, facts.mjs; docs/MODELS.md, docs/BENCHMARKS.md, docs/SECURITY-AUDIT.md, docs/BACKLOG-AUDIT.md; evals/compare/RESULTS.md, RESULTS-ZH.md, peers.json, PEERS-BETA.md; evals/results/behaviour-105-2027-01-01.json; peer folders under evals/results/peers/ (anti-slop, avoid-ai-writing, humanizer, no-ai-slop)."
+    },
+    {
+      "key": "P",
+      "label": "nemotron-3.5-super-vl-free",
+      "publicLabel": "nemotron-3.5-super-vl-free",
+      "selector": "opencode/nemotron-3.5-super-vl-free",
+      "provider": "opencode",
+      "sessionID": "ses_d300dad73ffe7q2kooM9xqaICb",
+      "usage": {
+        "outcome": "succeeded",
+        "costUsd": 0,
+        "tokens": {
+          "input": 112064,
+          "output": 3397,
+          "reasoning": 2379,
+          "cache": {
+            "read": 456960,
+            "write": 0
+          }
+        },
+        "durationSeconds": 66,
+        "messageCount": 10
+      },
+      "review": "## 1. Verdict\n\nnot-just-x v0.36.0 is a well-engineered, transparent anti-skill with real evidence: strongest of 7 English arms (mean rank 3.5/7, first) and third of 9 in Indonesian (4.3/9), 100% listed facts kept in both languages, 413 passing tests, zero dependencies, and honest limits documentation. It is **solid for English/Indonesian prose editing**, but its beta-language claims (Mandarin, Japanese, Korean, French) outstrip the evidence — AUC 0.54–0.61, no native review, and only 60% clean runs in the 105-case behaviour suite for ja/ko/fr. Evidence is mostly single-run with a same-model judge, so treat rankings as a small sample, not a leaderboard.\n\n## 2. Top 5 strengths (file/evidence)\n\n1. **Held-out peer comparison** — `evals/compare/RESULTS.md`: 24 drafts (12 EN, 12 ID), 3 judge readings, same-model editor/judge; not-just-x mean rank 3.5/7 EN (first of 7), 4.3/9 ID (third of 9); facts kept 100%/100%, 0.1 changed statements per text.\n2. **Detector reruns with statistics** — `docs/BENCHMARKS.md`: desklib 50.0%→8.3% (McNemar p=0.063), tropa-mini 91.7%→58.3% (p=0.125), vanguard 100.0%→41.7% (p=0.016), greyscope flat at 91.7% (p=1.000) on the 30 Dec 96-text set.\n3. **Test suite and gates** — `README.md`: 413 tests, CI on Linux/Windows; `check.mjs --fail-on-facts` exits code 3; `.notjustx.json` supports `failOnFacts`/`allowFacts`.\n4. **Transparent limits** — `README.md` \"What it cannot do\" table and `docs/SECURITY-AUDIT.md`: 31 scanner findings mapped across snapshots with statuses, fixes disclosed, no credentials/user text sent.\n5. **Honest behaviour data** — `evals/results/behaviour-105-2027-01-01.json`: 85/105 clean runs, 826/865 checks (95.5%), with per-language breakdown honestly showing Indonesian at 74% and ja/ko/fr at 60%.\n\n## 3. Top 5 weaknesses/risks/bugs with evidence and fix\n\n1. **Beta-language evidence is thin** — Mandarin AUC 0.614, Japanese 0.538, Korean 0.574, French 0.568 (`docs/BENCHMARKS.md`); no native review for any of the four beta packs. Fix: gate promotion behind native review + ≥300 human / ≥200 machine rows (documented as P2 items A4/B3 in `docs/BACKLOG-AUDIT.md`).\n2. **Single-model, same-model judge; no baseline in the 105-case run** — `behaviour-105-2027-01-01.json` has no baseline arm; judge = editor model. Wide 95% intervals (e.g., EN 2.6 to 4.5). Fix: add baseline arm and a second model route (`docs/BACKLOG-AUDIT.md` priority 1).\n3. **Indonesian behaviour weakness (74% clean)** and beta facts/restraint failures — `facts-ja` kept `画期的な` / `ぜひこの機会にご検討ください`; `facts-fr` lost `maximum`/`peut baisser`; restraint-ja/ko/fr fail multiple keep checks (`behaviour-105-2027-01-01.json`, `docs/MODELS.md`). Fix: targeted beta fact/restraint rules (themes already logged in `docs/MODELS.md` probe section).\n4. **Open engineering gaps** — `update.mjs` coverage ~71% (download/main tests missing), no PII/secret redaction in reports (C5 open), `action.yml` lacks `fail-on-facts`/`allow-facts` inputs (C6), `package.json` is `private: true` with no `bin` (C2), no static playground (C1). Fix: prioritize C2–C6 (`docs/BACKLOG-AUDIT.md` priority 2).\n5. **Doc/path staleness** — the requested root-level `references/manifest.json`, `scripts/slop.mjs`, `check.mjs`, `facts.mjs` do not exist at root; they live under `skills/not-just-x/`. `docs/AUDIT.md` contradicts itself (203 vs 257 tests); injection status conflicts between `SECURITY.md`/`AUDIT.md`/`ROADMAP.md`. Fix: finish and commit the fresh comparison (A1, in progress) and reconcile docs.\n\n## 4. Comparison with peers\n\nFrom `evals/compare/peers.json` and `RESULTS.md` (pinned commits):\n\n| Peer | Stars | EN mean rank | ID mean rank | Notes |\n|------|-------|--------------|--------------|-------|\n| not-just-x | — | **3.5** (1st of 7) | **4.3** (3rd of 9) | 100% facts kept both langs; costlier ($0.013, 74s/text EN) |\n| no-ai-slop | 14,444 | 3.7 | 5.4 | Cheaper ($0.004, 23s), close behind in EN |\n| avoid-ai-writing | 7,073 | 4.1 | **4.0** (1st of 9) | Beats not-just-x in ID mean rank |\n| anti-slop | 11,934 | 4.0 | 4.4 | Similar to not-just-x in ID, behind in EN |\n| humanizer | 84,759 | 4.4 | 6.4 | Largest adoption, worse rank |\n\nBeta candidates pinned but not run: `qu-ai-wei` (zh), `japanese-humanizer` (ja), `im-not-ai` (ko), `french-humanizer` (`PEERS-BETA.md`, `evals/results/peers/` has 8 peer `.done` folders with commit hashes only). not-just-x's differentiator is fact fidelity and per-language rule detail; peers win on cost/speed.\n\n## 5. Review limits\n\nRead-only review; did not run tests or scripts. Root-level `scripts/slop.mjs`, `check.mjs`, `facts.mjs`, `references/manifest.json` were not found (they reside under `skills/not-just-x/`). Did not inspect language rule modules, medium references, or the MCP/action tooling. All results are single-run, self-reported, same-model judge; peer evidence is from pinned commits only and beta peers were never scored.\n\n## 6. Three next actions\n\n1. Finish and commit the fresh held-out comparison (A1, P0); update README/BENCHMARKS/FAQ/AUDIT so snapshot claims agree across docs.\n2. Close the cheap engineering gaps (P2): add `fail-on-facts`/`allow-facts` to `action.yml`/`tools/action.mjs`, add `--redact` PII masking in reports, add `update.mjs` download/main tests, add `jsconfig.json`/JSDoc.\n3. Land beta-language evidence: add 2–3 Mandarin casual/particle cases, curate ~300–500 everyday Indonesian casual plus 100–200 academic/career/code texts, and commission native review before promoting zh/ja/ko/fr out of beta.\n\n## Files actually inspected\n\n- `README.md`, `skills/not-just-x/SKILL.md`\n- `docs/MODELS.md`, `docs/BENCHMARKS.md`, `docs/SECURITY-AUDIT.md`, `docs/BACKLOG-AUDIT.md`\n- `evals/compare/RESULTS.md`, `evals/compare/RESULTS-ZH.md`\n- `evals/compare/peers.json`, `evals/compare/PEERS-BETA.md`\n- `evals/results/behaviour-105-2027-01-01.json`\n- `evals/results/peers/` (8 peer folders; inspected `.done` commit files for no-ai-slop, anti-slop, humanizer-indonesia)\n- Note: `references/manifest.json`, `scripts/slop.mjs`, `check.mjs`, `facts.mjs` exist at `skills/not-just-x/{scripts,references}/`, not at repository root."
+    }
+  ]
+}

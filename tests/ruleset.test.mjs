@@ -124,7 +124,7 @@ test("the script-only demo stays reproducible without a model", () => {
   const before = join(ROOT, "examples/script-only/before.md"), after = join(ROOT, "examples/script-only/after.md");
   const r = run(CHECK, [before, after, "--preset", "listing", "--fail-on-facts"]);
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /slop score 87 -> 0/);
+  assert.match(r.stdout, /slop score 85 -> 0/);
   assert.match(r.stdout, /No known pattern left\./);
   assert.match(r.stdout, /Fact gate: passed/);
   const json = JSON.parse(run(CHECK, [before, after, "--preset", "listing", "--json"]).stdout);

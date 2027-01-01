@@ -105,6 +105,37 @@ test("Chinese Wikinews rows are clean, licensed, unique and human news", () => {
   }
 });
 
+test("non-Wikipedia human sources are clean, licensed and unique", () => {
+  const cases = [
+    ["globalvoices-en.jsonl", "en", "journalism", /^https:\/\/globalvoices\.org\//],
+    ["globalvoices-id-older.jsonl", "id", "journalism", /^https:\/\/id\.globalvoices\.org\//],
+    ["globalvoices-fr.jsonl", "fr", "journalism", /^https:\/\/fr\.globalvoices\.org\//],
+    ["globalvoices-ko.jsonl", "ko", "journalism", /^https:\/\/ko\.globalvoices\.org\//],
+    ["aozora-ja.jsonl", "ja", "literature", /^https:\/\/www\.aozora\.gr\.jp\/cards\/\d+\/card\d+\.html$/],
+  ];
+  for (const [file, lang, genre, ref] of cases) {
+    assert.ok(files.includes(file), file);
+    const rows = readRows(file);
+    assert.equal(rows.length, 100, file);
+    assert.equal(new Set(rows.map((r) => r.id)).size, 100, file);
+    assert.equal(new Set(rows.map((r) => r.text.toLowerCase())).size, 100, file);
+    for (const r of rows) {
+      assert.equal(r.lang, lang); assert.equal(r.label, "human"); assert.equal(r.genre, genre);
+      assert.equal(r.licence, lang === "ja" ? "CC-BY-4.0" : "CC-BY-3.0");
+      assert.equal(r.credit, lang === "ja" ? "Aozora Bunko contributors" : "Global Voices contributors");
+      assert.match(r.ref, ref, r.id);
+      assert.ok(r.title && r.text.length >= 80, `short row ${r.id}`);
+      assert.ok(!/https?:\/\/|www\.|@[\w.]+|\{\{|\[\[|\]\]|<[a-z/]|&[a-z#0-9]+;/i.test(r.text), `markup or contact in ${r.id}`);
+    }
+    if (file === "aozora-ja.jsonl") {
+      for (const r of rows) { assert.ok(r.author, r.id); assert.ok(!/｜|《|》|※|自殺|心中|殺人|強姦|レイプ/u.test(r.text), `unsafe Aozora ${r.id}`); }
+    } else {
+      for (const r of rows) assert.ok(!/^\s*(?:Photo|Image|Crédit|사진|이미지)\b/i.test(r.text), `caption in ${r.id}`);
+      assert.ok(rows.some((r) => r.id.startsWith(`gv-${lang}-`)), `${file} id prefix`);
+    }
+  }
+});
+
 test("curated IndoNLU reviews keep 800 clean unique human Indonesian rows", () => {
   assert.ok(files.includes("indonlu-id.jsonl"));
   const rows = readRows("indonlu-id.jsonl");

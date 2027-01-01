@@ -153,6 +153,64 @@ const zhNews = async () => {
   return out;
 };
 
+// Global Voices Lingua sites (CC-BY-3.0) for English, French, Korean and older Indonesian posts.
+// Only human journalism before November 2022; markup, photo captions, URLs, handles and very short texts are skipped, then 100 spread rows are kept.
+const gvText = (raw) => {
+  const cleaned = html(String(raw)
+    .replace(/<div[^>]*class="[^"]*wp-caption[^"]*"[\s\S]*?<\/div>/gi, "")
+    .replace(/<figure[\s\S]*?<\/figure>/gi, "")
+    .replace(/<p[^>]*class="[^"]*wp-caption-text[^"]*"[\s\S]*?<\/p>/gi, ""));
+  const lines = cleaned.split(/\n+/).map((l) => l.trim()).filter((l) => l
+    && !(l.length < 240 && /^(?:photo|image|crédit|credit|source|사진|이미지|출처|그림)\b/i.test(l))
+    && !(l.length < 240 && /\b(?:photo by|photo:|photo :|photo par|image by|image:|used under|used with permission|creative commons|사용 허가|위키미디어 공용)\b/i.test(l)));
+  return cut(lines.join("\n\n"));
+};
+const globalVoices = (lang, base, start = 1) => async () => {
+  const out = [], seen = new Set();
+  for (let page = start; page <= start + 4 && out.length < 100; page++) {
+    let posts;
+    try { posts = await get(`${base}/wp-json/wp/v2/posts?before=2022-11-01T00:00:00&per_page=50&page=${page}&_fields=id,date,link,title,content`); } catch { break; }
+    if (!posts.length) break;
+    for (const p of posts) {
+      const text = gvText(p.content.rendered);
+      if (words(text) < 60 || /https?:\/\/|www\.|@[\w.]+|\{\{|\[\[|\]\]|<[a-z/]|&[a-z#0-9]+;/i.test(text)) continue;
+      const key = text.slice(0, 100).toLowerCase(); if (seen.has(key)) continue; seen.add(key);
+      out.push({ id: `gv-${lang}-${p.id}`, lang, label: "human", genre: "journalism", model: null, licence: "CC-BY-3.0", credit: "Global Voices contributors", ref: p.link, title: html(p.title.rendered), text });
+    }
+    if (posts.length < 50) break;
+    await wait(400);
+  }
+  if (out.length <= 100) return out;
+  return Array.from({ length: 100 }, (_, i) => out[Math.floor(i * out.length / 100)]);
+};
+
+// Aozora Bunko Japanese literature via the CC-BY-4.0 clean dataset. Only public-domain works in modern kana, at most two works per author.
+const AOZORA_BAD = /自殺|心中|殺人|強姦|レイプ|性交|陰部|排泄|拷問|処刑|虐待|幼児|児童買春|近親相姦|変態|淫|裸婦|ヌード/u;
+const aozoraJa = async () => {
+  const probe = await get(`${HF}/rows?dataset=globis-university%2Faozorabunko-clean&config=default&split=train&offset=0&length=1`);
+  const total = probe.num_rows_total, out = [], seenWork = new Set(), seenText = new Set(), perAuthor = new Map();
+  for (let k = 0; k < 20 && out.length < 100; k++) {
+    const offset = Math.floor(total * (0.01 + k * 0.05));
+    let j;
+    try { j = await get(`${HF}/rows?dataset=globis-university%2Faozorabunko-clean&config=default&split=train&offset=${offset}&length=100`); } catch { continue; }
+    for (const item of j.rows ?? []) {
+      const row = item.row, meta = row.meta ?? {};
+      if (meta["作品著作権フラグ"] !== "なし" || meta["人物著作権フラグ"] !== "なし" || meta["文字遣い種別"] !== "新字新仮名") continue;
+      const author = `${meta["姓"] ?? ""}${meta["名"] ?? ""}`.trim();
+      if ((perAuthor.get(author) ?? 0) >= 2) continue;
+      const raw = String(row.text ?? "").replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+      if (/https?:\/\/|\{\{|\[\[|\]\]|<[a-z/]|｜|《|》|※/i.test(raw)) continue;
+      const text = cutBeta(raw, 450), key = text.slice(0, 100), workId = String(meta["作品ID"] ?? ""), title = String(meta["作品名"] ?? "");
+      if (words(text) < 80 || !workId || seenWork.has(workId) || seenText.has(key) || AOZORA_BAD.test(title) || AOZORA_BAD.test(text)) continue;
+      seenWork.add(workId); seenText.add(key); perAuthor.set(author, (perAuthor.get(author) ?? 0) + 1);
+      out.push({ id: `aozora-${workId}`, lang: "ja", label: "human", genre: "literature", model: null, licence: "CC-BY-4.0", credit: "Aozora Bunko contributors", ref: meta["図書カードURL"] || "https://www.aozora.gr.jp/", title, author, text });
+      if (out.length >= 100) return out;
+    }
+    await wait(250);
+  }
+  return out;
+};
+
 const SOURCES = {
   "wasit-en": async () => (await rows("wasitaigeneratedcom/ai-detector-benchmark-2026-09", "default", "train", "", 2600)).filter((r) => r.lang === "en" && r.text && ["human", "ai"].includes(r.label)).map((r) => ({ id: r.id, lang: "en", label: r.label, genre: r.group.split("/")[1] ?? r.group, model: r.generator, licence: r.text_license, text: r.text })),
   "humanizerbench-en": async () => (await rows("HumanizerBench/humanizerbench", "samples", "train", "", 300)).map((r) => ({ id: r.id, lang: "en", label: "ai", genre: r.category, model: r.source_model_slug, licence: "CC-BY-4.0", text: r.input_text })),
@@ -169,6 +227,10 @@ const SOURCES = {
     for (let page = 1; page <= 8; page++) out.push(...(await get(`https://id.globalvoices.org/wp-json/wp/v2/posts?before=2022-11-01T00:00:00&per_page=50&page=${page}&_fields=id,date,link,title,content`)).map((p) => ({ id: `gv-${p.id}`, lang: "id", label: "human", genre: "journalism", model: null, licence: "CC-BY-3.0", ref: p.link, title: html(p.title.rendered), text: cut(html(p.content.rendered)) })));
     return out;
   },
+  "globalvoices-id-older": globalVoices("id", "https://id.globalvoices.org", 9),
+  "globalvoices-en": globalVoices("en", "https://globalvoices.org"),
+  "globalvoices-fr": globalVoices("fr", "https://fr.globalvoices.org"),
+  "globalvoices-ko": globalVoices("ko", "https://ko.globalvoices.org"),
   "wiki-id": async () => {
     // Featured and good articles as they stood on 31 October 2022, before ChatGPT. One request at a time, as Wikipedia asks
     const out = [], titles = [];
@@ -184,6 +246,7 @@ const SOURCES = {
   "wiki-fr": wikiBeta("fr", "20231101.fr", "French"),
   "wiki-zh": wikiBeta("zh", "20231101.zh", "Chinese"),
   "news-zh": zhNews,
+  "aozora-ja": aozoraJa,
   "hoppscotch-en": uiSource("hoppscotch", "en"),
   "hoppscotch-id": uiSource("hoppscotch", "id"),
   "jitsi-en": uiSource("jitsi", "en"),

@@ -8,7 +8,7 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 
 ## Current state (1 January 2027, post-v0.35.0)
 
-The live backlog map is at the top of [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md); the active queue is Marathon 4 in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md). Current facts: 411 tests and coverage 93.96/84.39/93.25; 11 domains, 46 sub-mediums, 185 rules and 6 languages; official comparison is still EN/ID only (24 drafts, rank 3.5/7 and 4.3/9, facts 100%); Mandarin has 12 native tasks as hand-authored fixtures with no recorded run, and ja/ko/fr peers are pinned candidates without active arms. Shareable corpora: EN 1,994/1,592 human/machine, ID 2,777/232, zh 420/311, ja 100/129, ko 100/122, fr 100/124. Detector rows exist for English (4 headline) and two Indonesian candidates below the bar; Chinese calibration is complete (sloptotal 63.5% found at 5% false alarms, AUC 0.909; mokawa-zh 90.5%, AUC 0.976 with HC3 overlap caveat), while ja/ko/fr remain below the 200/200 threshold and native review is still missing for all beta packs. The latest release is 0.35.0; remaining work stays listed in the backlog map and Marathon 4 queue.
+The live backlog map is at the top of [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md); the active queue is Marathon 4 in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md). Current facts: 412 tests and coverage 93.96/84.17/93.25; 11 domains, 46 sub-mediums, 185 rules and 6 languages; official comparison is still EN/ID only (24 drafts, rank 3.5/7 and 4.3/9, facts 100%); Mandarin has 12 native tasks as hand-authored fixtures with no recorded run, and ja/ko/fr peers are pinned candidates without active arms. Shareable corpora: EN 1,994/1,592 human/machine, ID 2,777/232, zh 420/311, ja 200/129, ko 200/122, fr 200/124; non-Wikipedia human sources now include Global Voices journalism for EN/ID/FR/KO and Aozora Bunko literature for JA. Detector rows exist for English (4 headline) and two Indonesian candidates below the bar; Chinese calibration is complete (sloptotal 63.5% found at 5% false alarms, AUC 0.909; mokawa-zh 90.5%, AUC 0.976 with HC3 overlap caveat), while ja/ko/fr remain below the 200/200 threshold and native review is still missing for all beta packs. The latest release is 0.35.0; remaining work stays listed in the backlog map and Marathon 4 queue.
 
 ## Baseline at v0.28.0
 
@@ -60,6 +60,12 @@ Five batches broaden the evidence and community foundations without changing any
 | CI coverage floor | `npm run coverage` enforces 85% lines, 70% branches and 80% functions; a dedicated Ubuntu Node 24 job in `.github/workflows/test.yml` runs it; suite is at about 93.8% lines, 83.4% branches and 92.6% functions |
 | Community Code of Conduct | `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0 with project-specific rules for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md` |
 | Still gated | Mandarin, Japanese, Korean and French remain beta: corpora are small and native review is missing. UI evidence covers two products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
+
+## Post-0.35.0 work
+
+| Area | State |
+|---|---|
+| Non-Wikipedia human corpora | `globalvoices-en`, `globalvoices-fr`, `globalvoices-ko` and `globalvoices-id-older` (CC-BY-3.0, 100 rows each) plus `aozora-ja` (CC-BY-4.0, 100 literature rows) added; shareable human rows now EN 1,994, ID 2,777, ZH 420, JA/KO/FR 200 each; evidence totals EN 3,533/1,602, ID 4,294/1,386, JA 200/129, KO 200/122, FR 200/124; held-out AUC EN 0.806, ID 0.920, ZH 0.614, JA 0.538, KO 0.574, FR 0.568; beta labels stay |
 
 ## 0.35.0 release work
 

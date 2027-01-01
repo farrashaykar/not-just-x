@@ -30,7 +30,7 @@ The `code/quality` reference applies these lenses when editing quality reports, 
 
 | Characteristic | Current evidence in this repository | Gaps or caution |
 |---|---|---|
-| Functional suitability | 411 unit tests, deterministic golden CLI outputs, playground parity with the CLI, 105 behaviour cases, 12 prompt-injection cases | Recorded behaviour matrices still cover the earlier 61-case version; newer cases have no model rerun |
+| Functional suitability | 412 unit tests, deterministic golden CLI outputs, playground parity with the CLI, 105 behaviour cases, 12 prompt-injection cases | Recorded behaviour matrices still cover the earlier 61-case version; newer cases have no model rerun |
 | Performance efficiency | Zero runtime dependencies, small Node scripts, `tools/bench.mjs`, browser playground runs locally | No formal performance budget or memory profile; eval and classifier scripts are not production services |
 | Compatibility | Node 20+ engines; CI on Ubuntu 20, 22 and 26 and Windows 24; static playground | macOS CI is manual while hosted capacity settles; browser UI is not tested across a browser matrix |
 | Interaction capability | Accessible playground markup, light/dark system colours, keyboard submit shortcut, alt-text guard and guidance | No formal WCAG 2.2 audit, screen-reader test or browser accessibility scan |

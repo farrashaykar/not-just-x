@@ -116,7 +116,7 @@ Code and accept `--model` and `--judge`, so different models can be measured wit
 
 English, Indonesian and Mandarin Chinese (beta), plus beta packs for Japanese, Korean and French. English and Indonesian include casual Indonesian, `gue/nggak`, mixed
 Indonesian–English and formal Indonesian; all three are written separately, not translated from one another. Mandarin has a
-reference file, 36 rules, a 731-text corpus (`hc3-zh`, `wiki-zh`, `news-zh` and `generated-zh`: 420 human, 311 machine) and tests; the corpus is broader but still narrow, so it stays beta. Japanese, Korean and French have beta packs with 17 rules, references, four drafts and four behaviour cases each; each has a first measured corpus of 100 human Wikipedia articles and 122 to 129 generated texts from two prompt sets (held-out AUC 0.552, 0.610 and 0.544), still without native review. More languages may come later; do not claim one is stable before a wider corpus and native review exist.
+reference file, 36 rules, a 731-text corpus (`hc3-zh`, `wiki-zh`, `news-zh` and `generated-zh`: 420 human, 311 machine) and tests; the corpus is broader but still narrow, so it stays beta. Japanese, Korean and French have beta packs with 17 rules, references, four drafts and four behaviour cases each; each has a measured corpus of 200 human rows (Wikipedia plus Global Voices journalism or Aozora Bunko literature) and 122 to 129 generated texts from more than one model and three prompt sets (held-out AUC 0.538, 0.574 and 0.568), still without native review. More languages may come later; do not claim one is stable before a wider corpus and native review exist.
 
 ### Why does not-just-x keep some phrases that look like AI habits?
 

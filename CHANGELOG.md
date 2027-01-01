@@ -2,6 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Non-Wikipedia human corpora for every language: `globalvoices-en`, `globalvoices-fr`, `globalvoices-ko` and `globalvoices-id-older` add 100 CC-BY-3.0 journalism rows each, and `aozora-ja` adds 100 CC-BY-4.0 Japanese public-domain literature excerpts; Chinese already had non-Wikipedia HC3 answers and `news-zh` Wikinews rows. Shareable human rows are now EN 1,994, ID 2,777, ZH 420 and JA/KO/FR 200 each; held-out AUC is EN 0.806, ID 0.920, ZH 0.614, JA 0.538, KO 0.574 and FR 0.568. Weights, evidence, checksums (50 files), docs, tests (412) and six READMEs synced; beta labels stay.
+
 ## [0.35.0] — 1 January 2027
 
 ### Added

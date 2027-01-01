@@ -8,7 +8,7 @@
     "language": "en",
     "mode": "general",
     "words": 26,
-    "score": 72,
+    "score": 71,
     "findings": [
       {
         "rule": "en-contrast-frame",

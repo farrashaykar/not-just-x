@@ -151,7 +151,7 @@ beat was saved elsewhere.
 
 ### Then read it as a stranger
 
-An edit takes two rounds, also for a short text. Read `references/revision.md` and do its two passes before you answer. Keep the original or work on a copy unless the user asked you to change that file. Do not cut a detail to save words. Do not add typos, slang or a personal aside to look human.
+An edit is one pass by default. Read `references/revision.md` and use its checklist while you write the revision; only long or high-risk texts, or a user who asks, need a saved second read. Keep the original or work on a copy unless the user asked you to change that file. Do not cut a detail to save words. Do not add typos, slang or a personal aside to look human.
 
 ## 4. Check with the script
 

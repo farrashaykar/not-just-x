@@ -7,14 +7,14 @@ dependencies; the skill also works without Node from its Markdown references.
 
 ```
 skills/not-just-x/
-├── SKILL.md                     decide what is asked + rules for editing + second pass
+├── SKILL.md                     decide what is asked + editing rules + handover checklist
 ├── references/
 │   ├── cli.md                   script flags, output limits, opt-in network and folder-local update details
 │   ├── core.md                  universal contract for every medium
 │   ├── hardening.md             seven pre-handover checks: vocabulary, punctuation, rhythm, structure, voice, citations, final pass
 │   ├── localisation.md          locale adaptation: dates, numbers, currency, units, addresses, legal wording, layout and images
 │   ├── manifest.json            domains, cores, sub-mediums and when to use each
-│   ├── revision.md              two-round re-read and second-pass editing checklist
+│   ├── revision.md              one-pass editing checklist, with an optional saved reread for risky text
 │   ├── language/
 │   │   ├── english.md           English machine habits and spoken fixes
 │   │   ├── indonesian.md        Indonesian habits, register, particles, examples
@@ -39,14 +39,17 @@ skills/not-just-x/
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
 │   ├── zh.mjs                   39 Mandarin Chinese rules (beta, 12 with corpus weights)
-│   ├── ja.mjs                   17 beta Japanese rules
-│   ├── ko.mjs                   17 beta Korean rules
-│   ├── fr.mjs                   17 beta French rules
+│   ├── ja.mjs                   20 beta Japanese rules
+│   ├── ko.mjs                   20 beta Korean rules
+│   ├── fr.mjs                   20 beta French rules
 │   └── weights.json             fitted weights + bias for 89 of 197 rules (105 language slots); the rest use defaults
 ├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/
     ├── slop.mjs                 findings + score + rule selection (--preset, --only, --skip, --list-rules)
-    ├── check.mjs                before/after comparison + fact diff + rule selection
+    ├── check.mjs                before/after comparison + fact diff + register drift + glossary protection + rule selection
+    ├── changes.mjs              sentence-level safe/guessed change list, safe-only filter and rollback by change id
+    ├── rhythm.mjs               descriptive sentence/paragraph rhythm, punctuation, script and formatting metrics
+    ├── effort.mjs               light/standard/heavy editing route from the deterministic pre-score
     ├── repro.mjs                one-command JSON reproducer: score, rule frequencies, facts and timing
     ├── redact.mjs               masks emails, links, phone numbers and common token shapes in reports
     ├── facts.mjs                numbers, units, time windows, dates, names, quotes, qualifiers, duties, hedges and gaps changed
@@ -58,7 +61,7 @@ skills/not-just-x/
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
-    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only, skip) and defines presets
+    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only, skip, glossary) and defines presets
     └── update.mjs               checks GitHub for a newer release; --apply syncs only this skill folder from the exact release
 ```
 
@@ -70,7 +73,7 @@ skills/not-just-x/
 4. **Transform** — retell machine-shaped sentences; keep writer's good lines, jokes, punchlines, paragraph breaks and register.
 5. **Guard** — facts, dates, qualifiers, bounds, duties, hedges, citations, register, prompt-injection resistance and limits.
 6. **Output** — ready text, marked `[fill in: ...]` gaps, at most three short notes.
-7. **Second pass** — a required re-read of the saved output before handover.
+7. **Review** — one editing pass by default; a saved reread only for long or high-risk text or when the user asks; `check.mjs` and `changes.mjs` show facts and changes.
 
 ## Data and evidence loop
 

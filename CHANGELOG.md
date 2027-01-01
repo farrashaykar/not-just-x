@@ -2,6 +2,18 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.39.0] - 1 January 2027
+
+### Added
+- `scripts/changes.mjs` (npm bin `changes`): sentence-level change list with ids, `safe`/`guessed` labels, reasons, `--safe-only`, `--json`, and `--revert <ids|all>` rollback. Safe means no detected fact item or protected glossary term changed; new sentences are always guessed. Works across English, Indonesian, Mandarin, Japanese, Korean and French with paragraph-preserving rollback. Tests in `tests/changes.test.mjs` plus CLI/bin coverage; documented in `references/cli.md`, `docs/RULES.md`, `docs/QA-GATE.md` and six READMEs.
+- `check.mjs` now reports English/Indonesian register drift in JSON (`register`) and text, and protects exact glossary terms through `--glossary "Cedar Point,Acme"` or `glossary` in `.notjustx.json`, with a `glossary` report and warning when terms are missing or reduced. `config.mjs` validates glossary lists; `changes.mjs` uses the same list to label lost protected terms as guessed.
+- ClawHub 1.0.16 audit checked at 09:02 UTC on 1 January 2027 (18 findings); bare `hero`/`landing` aliases removed from `product/landing` and `route.mjs` now requires landing-page/copy context for those tokens, with route tests; rows 37-38 in `docs/SECURITY-AUDIT.md`.
+
+### Changed
+- One editing pass is now the default in `SKILL.md`, `references/core.md`, `references/revision.md` and `effort.mjs`; a saved reread is reserved for long or high-risk text or when the user asks. `docs/CONTEXT-PROFILE.md` records refreshed static sizes and light/standard/heavy reference-read estimates; model-run token/time measurement against the 0.36.0 English baseline remains open and is not claimed.
+- Verification: 452 tests; coverage 93.94% lines / 82.80% branches / 93.64% functions; lint (100 scripts, 24 JSON files, 8,301 data rows, 123 public docs), links, visuals, metadata, checksums and playground parity pass.
+- Still open and not claimed: isolated model-run token/time measurement from 5L; refreshed official comparison, native tasks JA/KO/FR, fair peer arms, new corpus rows and native review from 5C/5M. Beta labels stay beta.
+
 ## [0.38.0] - 1 January 2027
 
 ### Added

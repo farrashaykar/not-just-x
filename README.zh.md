@@ -56,7 +56,7 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 444 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、46 个子媒介、197 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
+| 测试与规模 | 452 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、46 个子媒介、197 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
 | 事实与含义 | 官方对比中英文和印尼文均保留 100% 列出事实；两种语言每篇文本平均新增陈述 0.0 条、改动陈述 0.1 条；现在还检查单位、时间范围和残留的 `[fill in: ...]` 空位 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.806、中文 0.614（beta 语料：HC3、维基百科、维基新闻和生成文本） |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；2027 年 1 月 1 日的 105 用例运行（OpenCode 默认模型，编辑者和评判者相同，无基线）为 85/105 干净运行、826/865 项检查（95.5%） |
@@ -198,6 +198,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 |---|---|
 | [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | 单篇文本的分数和发现；支持 `--json` 和 `--fail-on` |
 | [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 前后对比，包含事实、空位和新模式；多文件时每个文件一份报告 |
+| [`changes.mjs`](skills/not-just-x/scripts/changes.mjs) | 句子级改动清单，含 id、安全/推测标签、仅安全筛选，以及按改动 id 回滚 |
 | [`repro.mjs`](skills/not-just-x/scripts/repro.mjs) | 一条命令复现你的文本：分数、规则频率、事实和耗时，输出 JSON |
 | [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版本之间变化的数字、日期、姓名、引语、限定词、义务和保留语气 |
 | [`format.mjs`](skills/not-just-x/scripts/format.mjs) | 检查 CSS 或 HTML 中的字体堆叠、字号过小、行距过紧、行宽过长和页边距过窄 |
@@ -214,7 +215,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [GitHub Action](action.yml) | 检查变更的文档和 UI 文案；见 [ACTION.md](docs/ACTION.md) |
 | [演练场](https://farrashaykar.github.io/not-just-x/) | 在线浏览器页面，提供同样的规则、发现项、规则命中、事实保护和短文本警告；离线副本在 [playground/index.html](playground/index.html)，无需安装或联网；旁边有 [文档与项目链接](https://farrashaykar.github.io/not-just-x/site/index.html) |
 
-`slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh|ja|ko|fr>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。需要硬性事实门禁时，用 `check.mjs original.md edited.md --fail-on-facts`：当 `changed` 级事实落在 `--allow-facts` 之外时以代码 3 退出；可在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。不用模型的纯脚本文档演示见 [examples/script-only-demo.md](examples/script-only-demo.md)。`facts.mjs`、`check.mjs`、`slop.mjs` 和 `repro.mjs` 的 `--redact` 会在文本和 JSON 报告中遮蔽邮箱、链接、电话号码和常见令牌格式。 npm 命令提供同样的脚本；`format.mjs` 用 `--json`、`--redact` 和 `--fail` 检查排版，[references/formatting.md](skills/not-just-x/references/formatting.md) 给出各媒介的字体、字号、行距和页边距指引。`alt.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 HTML、SVG 和 Markdown 中的替代文本，指引见 [references/mediums/ux/alt-text.md](skills/not-just-x/references/mediums/ux/alt-text.md)。`register.mjs` 用 `--json` 和 `--fail` 比较草稿与修改版，在英文和印尼文中检查丢失的随性表达或新增的公文腔；指引见 [references/language/register.md](skills/not-just-x/references/language/register.md)。`seo.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 HTML 的标题、元描述和 H1，指引见 [references/mediums/product/seo.md](skills/not-just-x/references/mediums/product/seo.md)。`slides.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 Markdown 幻灯片中的过密页面、过长或缺失的标题、过长行、流行套话、全大写、表情符号项目、套路结尾和占位声明，指引见 [references/mediums/formal/slides.md](skills/not-just-x/references/mediums/formal/slides.md)。
+`slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh|ja|ko|fr>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`；在其中添加 `glossary` 可在 `check.mjs` 和 `changes.mjs` 中保护精确术语。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。需要硬性事实门禁时，用 `check.mjs original.md edited.md --fail-on-facts`：当 `changed` 级事实落在 `--allow-facts` 之外时以代码 3 退出；可在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。不用模型的纯脚本文档演示见 [examples/script-only-demo.md](examples/script-only-demo.md)。`facts.mjs`、`check.mjs`、`slop.mjs` 和 `repro.mjs` 的 `--redact` 会在文本和 JSON 报告中遮蔽邮箱、链接、电话号码和常见令牌格式。 npm 命令提供同样的脚本；`format.mjs` 用 `--json`、`--redact` 和 `--fail` 检查排版，[references/formatting.md](skills/not-just-x/references/formatting.md) 给出各媒介的字体、字号、行距和页边距指引。`alt.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 HTML、SVG 和 Markdown 中的替代文本，指引见 [references/mediums/ux/alt-text.md](skills/not-just-x/references/mediums/ux/alt-text.md)。`register.mjs` 用 `--json` 和 `--fail` 比较草稿与修改版，在英文和印尼文中检查丢失的随性表达或新增的公文腔；指引见 [references/language/register.md](skills/not-just-x/references/language/register.md)。`seo.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 HTML 的标题、元描述和 H1，指引见 [references/mediums/product/seo.md](skills/not-just-x/references/mediums/product/seo.md)。`slides.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 Markdown 幻灯片中的过密页面、过长或缺失的标题、过长行、流行套话、全大写、表情符号项目、套路结尾和占位声明，指引见 [references/mediums/formal/slides.md](skills/not-just-x/references/mediums/formal/slides.md)。
 
 在 GitHub Actions 中，[docs/ACTION.md](docs/ACTION.md) 里的复合动作会检查变更的文档和 UI 文案，并在达到指定分数时失败；同一个辅助脚本也可用于本地 pre-commit 检查。
 
@@ -238,7 +239,7 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 444 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 452 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 行为用例 | 105 个用例（英文 42，印尼文 42，中文 beta 6，日文、韩文、法文 beta 各 5）；2027 年 1 月 1 日运行覆盖全部 105 个用例（每个用例一次运行，无基线）；此前的 61 用例运行属于历史 | OpenCode 默认模型（编辑与评审同一模型）：85/105 干净运行（英文 39/42、印尼文 31/42、中文 beta 6/6、法文、日文、韩文各 3/5）；检查通过 826/865（95.5%）；2 次运行未调用技能（`injection-tool-en`、`slang-register-ja`）；此前 61 用例行为历史记录 | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮；另有 12 个任务的普通话试点（plain 对比 not-just-x） | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100%。普通话试点平均排名并列 1.5，两组列出事实保留率均为 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md); [RESULTS-ZH.md](evals/compare/RESULTS-ZH.md) |
@@ -293,7 +294,7 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 `data/texts/` 中可共享的文本包括英文 1,994 篇人类文本和 1,592 篇机器文本，印尼文 2,777 篇人类文本和 232 篇机器文本，中文 420 篇人类文本和 311 篇机器文本，以及日文 200 篇人类文本和 129 篇机器文本、韩文 200 篇和 122 篇、法文 200 篇和 124 篇：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写、40 篇 Jakarta Lisan 口语叙述、108 篇印尼文学术摘要、278 篇印尼文技术文档、100 条 Hoppscotch 印尼文 UI 文案、100 条 Jitsi Meet 印尼文 UI 文案、100 条 Zulip 印尼文 UI 文案、100 条 Medusa 印尼文 UI 文案、100 条 Strapi 印尼文 UI 文案、157 篇英文 Kubernetes 文档、100 条 Hoppscotch 英文 UI 文案、100 条 Jitsi Meet 英文 UI 文案、100 条 Zulip 英文 UI 文案、100 条 Medusa 英文 UI 文案、100 条 Strapi 英文 UI 文案、180 条 Dolly 提示、440 条中文 HC3 回答、中文的 100 篇维基百科文章、100 篇维基新闻文章和 91 篇生成文本、日文、韩文、法文 beta 各 100 篇维基百科文章、100 篇非维基人类文本（韩文和法文为 Global Voices 新闻，日文为青空文库文学）和 122 至 129 篇生成文本，以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 197 条：19 条共享，44 条英文，35 条印尼文，39 条中文，日文、韩文、法文 beta 各 20 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 420 篇人类文本和 311 篇机器文本（`hc3-zh`、`wiki-zh` 和 `news-zh` 和 `generated-zh`：HC3 回答、100 篇维基百科文章、100 篇维基新闻文章和 91 篇生成文本）上测量，留出 AUC 为 0.614，规则列表仍在演化。日文、韩文和法文也仍是 beta：各用 100 篇人类维基百科文章加上 100 篇非维基人类文本（韩文和法文为 Global Voices 新闻，日文为青空文库文学）和 122 至 129 篇生成文本测量，留出 AUC 分别为 0.538、0.569 和 0.568；各有多种模型和三套提示词，且尚无母语审校。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 46 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.806，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 444 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。语言就绪清单：[docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md)。代码质量标准：[docs/CODE-QUALITY.md](docs/CODE-QUALITY.md)。
+规则共 197 条：19 条共享，44 条英文，35 条印尼文，39 条中文，日文、韩文、法文 beta 各 20 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 420 篇人类文本和 311 篇机器文本（`hc3-zh`、`wiki-zh` 和 `news-zh` 和 `generated-zh`：HC3 回答、100 篇维基百科文章、100 篇维基新闻文章和 91 篇生成文本）上测量，留出 AUC 为 0.614，规则列表仍在演化。日文、韩文和法文也仍是 beta：各用 100 篇人类维基百科文章加上 100 篇非维基人类文本（韩文和法文为 Global Voices 新闻，日文为青空文库文学）和 122 至 129 篇生成文本测量，留出 AUC 分别为 0.538、0.569 和 0.568；各有多种模型和三套提示词，且尚无母语审校。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 46 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.806，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 452 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。语言就绪清单：[docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md)。代码质量标准：[docs/CODE-QUALITY.md](docs/CODE-QUALITY.md)。
 
 ## 路线图
 

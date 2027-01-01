@@ -11,6 +11,7 @@ const SCRIPTS = join(ROOT, "skills", "not-just-x", "scripts");
 const COMMANDS = {
   slop: "slop.mjs",
   check: "check.mjs",
+  changes: "changes.mjs",
   facts: "facts.mjs",
   voice: "voice.mjs",
   rhythm: "rhythm.mjs",
@@ -35,6 +36,7 @@ Usage:
 Commands:
   slop      findings and 0-100 score for one or two files
   check     compare a draft and an edit, including facts and rule selection
+  changes   list safe and guessed sentence changes, and roll back by change id
   facts     compare two texts for changed numbers, names, dates and claims
   format    check CSS/HTML typography: font families, font sizes, spacing and margins
   alt       check image alt text in HTML, SVG and Markdown: missing, generic, filename, redundant, keyword and long alt
@@ -56,6 +58,7 @@ Global help:
 Examples:
   not-just-x slop draft.md --mode general
   not-just-x check before.md after.md --fail-on-facts
+  not-just-x changes before.md after.md --safe-only
   not-just-x format styles.css
   not-just-x alt page.html
   not-just-x register draft.md edited.md

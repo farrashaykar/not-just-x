@@ -2371,11 +2371,11 @@ exports.redactText = redactText; exports.redactValue = redactValue;
 __define("skills/not-just-x/scripts/config.mjs", function (exports, require) {
 "use strict";
 // Loads the nearest .notjustx.json from the working directory upwards.
-// Allowed keys: mode, preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only and skip. Use either mode or preset, not both.
+// Allowed keys: mode, preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only, skip and glossary. Use either mode or preset, not both.
 const { existsSync, readFileSync } = require("node:fs");
 const { dirname, join, resolve } = require("node:path");
 const LANGUAGES = ["en", "id", "zh", "ja", "ko", "fr"];
-const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "strictFacts", "only", "skip"];
+const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "strictFacts", "only", "skip", "glossary"];
 
 // Friendly names for common jobs. A preset picks a mode; the mode controls which rules apply.
 const PRESETS = {
@@ -2395,7 +2395,7 @@ const PRESETS = {
 };
 
 // Flags that take a value, so the shared argument reader can tell them from file paths.
-const VALUE_FLAGS = ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts", "--out"];
+const VALUE_FLAGS = ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts", "--glossary", "--out"];
 
 /**
  * Read the value after the first matching flag. Returns undefined when absent and null when the value is missing.
@@ -2462,6 +2462,28 @@ function parseSelectors(value) {
 }
 
 /**
+ * Turn a comma-separated string or an array of strings into clean glossary terms.
+ * Array items stay whole so a protected term can contain a comma; a CLI string is split on commas.
+ * @param {string | string[] | undefined | null} value
+ * @returns {string[]}
+ */
+function parseGlossary(value) {
+  if (value === undefined || value === null) return [];
+  const list = Array.isArray(value) ? value : typeof value === "string" ? [value] : null;
+  if (!list) throw new Error("Glossary terms must be a string or an array of strings");
+  const out = [];
+  for (const item of list) {
+    if (typeof item !== "string") throw new Error("Glossary terms must be strings");
+    const parts = Array.isArray(value) ? [item] : item.split(",");
+    for (const part of parts) {
+      const term = part.trim();
+      if (term && !out.includes(term)) out.push(term);
+    }
+  }
+  return out;
+}
+
+/**
  * Find the nearest .notjustx.json at or above start, or null.
  * @param {string} [start]
  * @returns {string | null}
@@ -2481,7 +2503,7 @@ function findConfig(start = process.cwd()) {
  * Load and validate the nearest .notjustx.json upward from start.
  * @param {string} [start]
  * @param {{ modes?: string[] }} [options]
- * @returns {{ file: string | null, mode?: string, preset?: string, lang?: string, failOn?: number, failOnFacts?: boolean, allowFacts?: string[], strictFacts?: boolean, only?: string[], skip?: string[] }}
+ * @returns {{ file: string | null, mode?: string, preset?: string, lang?: string, failOn?: number, failOnFacts?: boolean, allowFacts?: string[], strictFacts?: boolean, only?: string[], skip?: string[], glossary?: string[] }}
  */
 function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   const file = findConfig(start);
@@ -2526,10 +2548,14 @@ function loadConfig(start = process.cwd(), { modes = [] } = {}) {
     try { out[key] = parseSelectors(raw[key]); }
     catch (e) { throw new Error(`Invalid ${key} in ${file}: ${e.message}`); }
   }
+  if (raw.glossary !== undefined) {
+    try { out.glossary = parseGlossary(raw.glossary); }
+    catch (e) { throw new Error(`Invalid glossary in ${file}: ${e.message}`); }
+  }
   return out;
 }
 
-exports.flagValue = flagValue; exports.positionals = positionals; exports.assertFlags = assertFlags; exports.parseSelectors = parseSelectors; exports.findConfig = findConfig; exports.loadConfig = loadConfig; exports.LANGUAGES = LANGUAGES; exports.CONFIG_KEYS = CONFIG_KEYS; exports.PRESETS = PRESETS; exports.VALUE_FLAGS = VALUE_FLAGS;
+exports.flagValue = flagValue; exports.positionals = positionals; exports.assertFlags = assertFlags; exports.parseSelectors = parseSelectors; exports.parseGlossary = parseGlossary; exports.findConfig = findConfig; exports.loadConfig = loadConfig; exports.LANGUAGES = LANGUAGES; exports.CONFIG_KEYS = CONFIG_KEYS; exports.PRESETS = PRESETS; exports.VALUE_FLAGS = VALUE_FLAGS;
 });
 __define("skills/not-just-x/scripts/slop.mjs", function (exports, require) {
 "use strict";
@@ -2785,7 +2811,7 @@ const slop = __require("skills/not-just-x/scripts/slop.mjs");
   const voice = __require("skills/not-just-x/scripts/voice.mjs");
   const redact = __require("skills/not-just-x/scripts/redact.mjs");
   globalThis.NotJustX = {
-    version: "0.38.0",
+    version: "0.39.0",
     inspect: slop.inspect,
     compare: facts.compare,
     report: slop.report,

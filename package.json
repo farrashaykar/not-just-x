@@ -1,6 +1,6 @@
 {
   "name": "not-just-x",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "description": "Anti-slop and humanizer skill and CLI for every medium, in English, Indonesian, Mandarin and beta language packs. No frontier model required.",
   "license": "MIT",
   "author": "Farras Haykar",
@@ -66,6 +66,7 @@
     "slop": "node skills/not-just-x/scripts/slop.mjs",
     "repro": "node skills/not-just-x/scripts/repro.mjs",
     "check": "node skills/not-just-x/scripts/check.mjs",
+    "changes": "node skills/not-just-x/scripts/changes.mjs",
     "facts": "node skills/not-just-x/scripts/facts.mjs",
     "voice": "node skills/not-just-x/scripts/voice.mjs",
     "paper": "node skills/not-just-x/scripts/paper.mjs",

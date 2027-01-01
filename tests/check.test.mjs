@@ -82,6 +82,24 @@ test("check reports an over-edit warning when most sentences are replaced", () =
   assert.equal(light.editGuard.warning, null);
   assert.ok(light.editGuard.sentenceChangeShare <= 0.3);
 });
+test("check reports register drift and protects glossary terms", () => {
+  const before = file("guard-register-a.md", "It's fine. We sold 40 loaves on Monday."), after = file("guard-register-b.md", "It is fine. We sold 40 loaves on Monday.");
+  const reg = JSON.parse(run(before, after, "--json").stdout);
+  assert.equal(reg.register.supported, true);
+  assert.equal(reg.register.before, "casual");
+  assert.ok(reg.register.findings.some((f) => f.rule === "register-casual-dropped"));
+  assert.match(run(before, after).stdout, /Register check: register-casual-dropped/);
+  const ga = file("guard-glossary-a.md", "We use Cedar Point for the July campout."), gb = file("guard-glossary-b.md", "We use the old venue for the July campout.");
+  const gloss = JSON.parse(run(ga, gb, "--json", "--glossary", "Cedar Point").stdout);
+  assert.deepEqual(gloss.glossary.missing, ["Cedar Point"]);
+  assert.match(gloss.glossary.warning, /Cedar Point \(1 -> 0\)/);
+  assert.match(run(ga, gb, "--glossary", "Cedar Point").stdout, /Glossary check: protected term missing or reduced/);
+  const kept = JSON.parse(run(ga, file("guard-glossary-c.md", "We use Cedar Point for the August campout."), "--json", "--glossary", "Cedar Point").stdout);
+  assert.deepEqual(kept.glossary.missing, []);
+  assert.match(run(ga, file("guard-glossary-d.md", "We use Cedar Point for the August campout."), "--glossary", "Cedar Point").stdout, /Glossary check: all 1 protected term kept/);
+  assert.equal(run(ga, gb, "--glossary").status, 1);
+});
+
 test("--json gives the same comparison as structured data", () => {
   const a = file("h.md", "It's not just a shop, it's a movement. We sold 40 loaves on Monday."), b = file("i.md", "We sold 40 loaves on Monday.");
   const j = JSON.parse(run(a, b, "--json").stdout);

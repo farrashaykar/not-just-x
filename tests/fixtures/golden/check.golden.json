@@ -54,6 +54,23 @@
     "wordChangeShare": 0.269,
     "warning": "More than 60% of sentences changed; check that this is a requested retell and not over-editing."
   },
+  "register": {
+    "language": "en",
+    "supported": true,
+    "before": "casual",
+    "after": "neutral",
+    "findings": [
+      {
+        "rule": "register-casual-dropped",
+        "message": "Casual words, particles or chat spellings from the draft are gone",
+        "terms": [
+          "it's"
+        ],
+        "why": "Dropping the writer's casual terms raises the register to a voice the draft did not have.",
+        "fix": "Put the original casual terms back; if one is unclear, ask instead of flattening it."
+      }
+    ]
+  },
   "newPatterns": [],
   "facts": {
     "changed": 4,

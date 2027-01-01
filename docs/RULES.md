@@ -76,11 +76,12 @@ A `.notjustx.json` file in the working directory or a parent applies to `slop.mj
   "lang": "en",
   "failOn": 40,
   "only": ["en-contrast-frame", "en-inflated-words", "en-post-*"],
-  "skip": ["en-plain-adjectives"]
+  "skip": ["en-plain-adjectives"],
+  "glossary": ["Cedar Point", "Acme, Inc."]
 }
 ```
 
-Allowed keys are `mode`, `preset`, `lang`, `failOn`, `failOnFacts`, `allowFacts`, `strictFacts`, `only` and `skip`. Use either `mode` or `preset`, not both. `only` and `skip` accept an array of selectors or one comma-separated string. `failOnFacts` and `strictFacts` are booleans and `allowFacts` is a string or array for the hard fact gate in [QA-GATE.md](QA-GATE.md).
+Allowed keys are `mode`, `preset`, `lang`, `failOn`, `failOnFacts`, `allowFacts`, `strictFacts`, `only`, `skip` and `glossary`. Use either `mode` or `preset`, not both. `only` and `skip` accept an array of selectors or one comma-separated string. `failOnFacts` and `strictFacts` are booleans and `allowFacts` is a string or array for the hard fact gate in [QA-GATE.md](QA-GATE.md). `glossary` is an array of exact, case-sensitive terms that `check.mjs` and `changes.mjs` protect; an array entry may contain a comma. In `changes.mjs`, losing a listed term makes that change guessed instead of safe. Missing terms in `check.mjs` are warnings, not a hard gate.
 
 ## Read rule ids and frequencies in JSON
 

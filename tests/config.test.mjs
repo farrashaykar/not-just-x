@@ -60,6 +60,29 @@ test(".notjustx.json applies mode, lang and failOn, and CLI flags override", () 
   }
 });
 
+test(".notjustx.json protects glossary terms and validates the list", () => {
+  const dir = mkdtempSync(join(tmpdir(), "njx-config-glossary-"));
+  try {
+    writeFileSync(join(dir, "before.md"), "We use Cedar Point for the July campout.");
+    writeFileSync(join(dir, "after.md"), "We use the old venue for the July campout.");
+    writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ glossary: ["Cedar Point", "Acme, Inc."] }));
+    const r = run(CHECK, ["before.md", "after.md", "--json"], { cwd: dir });
+    assert.equal(r.status, 0, r.stderr);
+    const j = JSON.parse(r.stdout);
+    assert.deepEqual(j.glossary.missing, ["Cedar Point"]);
+    assert.equal(j.glossary.terms.length, 2);
+    assert.match(j.glossary.warning, /Cedar Point \(1 -> 0\)/);
+    const human = run(CHECK, ["before.md", "after.md"], { cwd: dir });
+    assert.match(human.stdout, /Glossary check: protected term missing or reduced: Cedar Point/);
+    writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ glossary: 5 }));
+    const invalid = run(CHECK, ["before.md", "after.md"], { cwd: dir });
+    assert.equal(invalid.status, 1);
+    assert.match(invalid.stderr, /Invalid glossary/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test(".notjustx.json can turn on the facts gate and whitelist values", () => {
   const dir = mkdtempSync(join(tmpdir(), "njx-config-gate-"));
   try {

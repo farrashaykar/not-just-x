@@ -133,16 +133,17 @@
       "subs": {
         "landing": {
           "file": "mediums/product/landing.md",
-          "when": "landing pages, sales pages, hero and CTA copy",
+          "when": "landing pages, sales pages, hero section and CTA copy",
           "aliases": [
             "landing page",
+            "halaman landing",
             "halaman depan",
             "halaman utama",
             "halaman awal",
             "sales page",
-            "hero",
-            "cta",
-            "landing"
+            "hero section",
+            "hero copy",
+            "cta"
           ]
         },
         "listing": {

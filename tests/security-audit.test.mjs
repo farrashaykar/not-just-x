@@ -77,5 +77,5 @@ test("the security follow-up covers the ClawHub snapshots and is linked from SEC
   const security = read("SECURITY.md");
   assert.ok(security.includes("docs/SECURITY-AUDIT.md"));
   for (const part of ["allowed-tools", "redirects", "never runs `git`", "hard links", "Pasted drafts", "ordinary single"]) assert.ok(security.includes(part), `SECURITY.md missing ${part}`);
-  assert.ok(read("docs/AUDIT.md").includes("444 tests"));
+  assert.ok(read("docs/AUDIT.md").includes("452 tests"));
 });

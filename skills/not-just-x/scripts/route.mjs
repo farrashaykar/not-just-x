@@ -128,6 +128,11 @@ function bm25(queryTokens, docs, avgLen) {
 
 const CHECK_ONLY = /(?:jangan\s+(?:diubah|diapa|disunting)|tandain\s+aja|check\s+only|only\s+tell\s+me|which\s+bits|bagian\s+mana|is\s+this\s+(?:ai|slop)|kerasa\s+ai|terdeteksi\s+ai)/iu;
 const REGISTER_ONLY = /(?:(?:bikin|buat|make|ubah)\s+(?:ini\s+|it\s+|this\s+)?(?:lebih\s+)?(?:santai|kasual|formal|informal|casual)|(?:ganti|ubah|change)\s+(?:gaya|nada|tone|register))/iu;
+// Everyday words that only cue product landing copy when the request carries a page/copy phrase.
+const CONTEXT_TERMS = {
+  hero: ["hero section", "hero copy", "landing page", "halaman landing", "sales page"],
+  landing: ["landing page", "halaman landing", "landing page copy", "sales page"],
+};
 
 /**
  * Return ranked domains and sub-mediums plus reference paths. `needsReview` is true when the query is empty, has no
@@ -138,7 +143,8 @@ const REGISTER_ONLY = /(?:(?:bikin|buat|make|ubah)\s+(?:ini\s+|it\s+|this\s+)?(?
  */
 export function routeQuery(text, { drafts = [], refsDir = DEFAULT_REFS, top = 3 } = {}) {
   const index = buildIndex(refsDir);
-  const queryTokens = tokenize([text, ...drafts].join("\n"));
+  const joined = [text, ...drafts].join("\n"), lower = joined.normalize("NFKC").toLowerCase().replace(/\s+/g, " ");
+  const queryTokens = tokenize(joined).filter((t) => !CONTEXT_TERMS[t] || CONTEXT_TERMS[t].some((phrase) => lower.includes(phrase)));
   const domains = bm25(queryTokens, index.domainDocs, index.avgDomain).filter((x) => x.score > 0);
   const subs = bm25(queryTokens, index.subDocs, index.avgSub).filter((x) => x.score > 0);
   const topDomain = domains[0], secondDomain = domains[1];

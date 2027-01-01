@@ -91,11 +91,20 @@ test("route CLI rejects invalid --top and unreadable drafts", () => {
 test("generic everyday aliases are not router triggers", () => {
   const manifest = JSON.parse(readFileSync(join(ROOT, "skills/not-just-x/references/manifest.json"), "utf8"));
   const all = Object.values(manifest.domains).flatMap((d) => Object.values(d.subs).flatMap((s) => s.aliases ?? []));
-  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini"]) assert.ok(!all.includes(bad), `generic alias still present: ${bad}`);
+  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini", "hero", "landing"]) assert.ok(!all.includes(bad), `generic alias still present: ${bad}`);
   for (const q of ["the support team sent a note", "a simple plan for Saturday", "a short summary of the meeting", "an explanation of photosynthesis"]) {
     const r = route(q);
     assert.notEqual(r.chosen?.sub, "product/pricing-support", q);
     assert.equal(r.subs[0]?.key, r.chosen?.sub, q);
+  }
+  for (const q of ["the hero of the story", "landing the plane"]) {
+    const r = route(q);
+    assert.notEqual(r.chosen?.sub, "product/landing", q);
+    assert.ok(r.tokens.every((t) => t !== "hero" && t !== "landing"), q);
+  }
+  for (const q of ["write a landing page for a bike shop", "hero section copy for this page", "rapihin halaman landing produk ini"]) {
+    const r = route(q);
+    assert.equal(r.chosen?.sub, "product/landing", q);
   }
 });
 test("route CLI human output lists sub files, alternatives and review notes", () => {

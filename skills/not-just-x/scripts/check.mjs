@@ -17,19 +17,26 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, wr
 import { homedir, tmpdir, userInfo } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { compare, allowFact } from "./facts.mjs";
-import { LANGUAGES, PRESETS, assertFlags, flagValue, loadConfig, parseSelectors, positionals } from "./config.mjs";
+import { LANGUAGES, PRESETS, assertFlags, flagValue, loadConfig, parseGlossary, parseSelectors, positionals } from "./config.mjs";
 import { CODE_FILES, MODES, inspect, report, resolveSelection, selectionNote } from "./slop.mjs";
+import { inspectRegister } from "./register.mjs";
 import { redactText } from "./redact.mjs";
 
-const usage = `Usage: node check.mjs [--start] draft.md | original.md edited.md | file.md [more.md ...] | --stdin [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--json] [--redact] [--fail-on 0..100] [--fail-on-facts] [--strict-facts] [--allow-facts list] [--only ids] [--skip ids]`;
+const usage = `Usage: node check.mjs [--start] draft.md | original.md edited.md | file.md [more.md ...] | --stdin [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--json] [--redact] [--fail-on 0..100] [--fail-on-facts] [--strict-facts] [--allow-facts list] [--glossary terms] [--only ids] [--skip ids]`;
 const fail = (message) => { if (message) console.error(`not-just-x: ${message}`); console.error(usage); process.exit(1); };
+const countTerm = (text, term) => { let count = 0, at = 0; for (;;) { const found = text.indexOf(term, at); if (found < 0) return count; count++; at = found + Math.max(1, term.length); } };
+const glossaryReport = (terms, before, after) => {
+  const rows = terms.map((term) => ({ term, before: countTerm(before, term), after: countTerm(after, term) }));
+  const missing = rows.filter((row) => row.after < row.before);
+  return { terms: rows, missing: missing.map((row) => row.term), warning: missing.length ? `protected term${missing.length === 1 ? "" : "s"} missing or reduced: ${missing.map((row) => `${row.term} (${row.before} -> ${row.after})`).join(", ")}` : null };
+};
 let config = { file: null };
 try { config = loadConfig(process.cwd(), { modes: MODES }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
 const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin"), start = args.includes("--start"), redactOn = args.includes("--redact");
-try { assertFlags(args, { value: ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts"], flags: ["--start", "--stdin", "--json", "--redact", "--fail-on-facts", "--strict-facts"] }); } catch (e) { fail(e.message); }
+try { assertFlags(args, { value: ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts", "--glossary"], flags: ["--start", "--stdin", "--json", "--redact", "--fail-on-facts", "--strict-facts"] }); } catch (e) { fail(e.message); }
 const say = (...parts) => console.log(...parts.map((part) => (redactOn && typeof part === "string" ? redactText(part) : part)));
 const cliMode = flagValue(args, "--mode"), cliPreset = flagValue(args, "--preset"), cliLang = flagValue(args, "--lang");
-const onlyFlag = flagValue(args, "--only", "--rules"), skipFlag = flagValue(args, "--skip"), failFlag = flagValue(args, "--fail-on"), allowFlag = flagValue(args, "--allow-facts");
+const onlyFlag = flagValue(args, "--only", "--rules"), skipFlag = flagValue(args, "--skip"), failFlag = flagValue(args, "--fail-on"), allowFlag = flagValue(args, "--allow-facts"), glossaryFlag = flagValue(args, "--glossary");
 const factsGateFlag = args.includes("--fail-on-facts");
 if (cliMode === null) fail("Missing value for --mode");
 if (cliPreset === null) fail("Missing value for --preset");
@@ -38,6 +45,9 @@ if (onlyFlag === null) fail("Missing value for --only");
 if (skipFlag === null) fail("Missing value for --skip");
 if (failFlag === null) fail("Missing value for --fail-on");
 if (allowFlag === null) fail("Missing value for --allow-facts");
+if (glossaryFlag === null) fail("Missing value for --glossary");
+let glossary;
+try { glossary = parseGlossary(glossaryFlag !== undefined ? glossaryFlag : config.glossary); } catch (e) { fail(e.message); }
 if (cliMode !== undefined && cliPreset !== undefined) fail("Use either --mode or --preset, not both");
 if (cliMode !== undefined && !MODES.includes(cliMode)) fail(`Unknown mode: ${cliMode}`);
 if (cliPreset !== undefined && !(cliPreset in PRESETS)) fail(`Unknown preset: ${cliPreset}`);
@@ -162,12 +172,19 @@ if (texts.length === 1) {
   };
   const gateBlocked = gateOn ? facts.items.filter((x) => (x.level === "changed" || strictFacts) && !allowFact(x, allowFacts, texts[0], texts[1])) : [];
   const factsGate = { enabled: gateOn, allow: allowFacts, blocked: gateBlocked.length, strict: strictFacts };
-  if (json) say(JSON.stringify({ files, mode, before: brief(results[0]), after: brief(last), unchangedSentences: { same, of: old.length }, editGuard, newPatterns: fresh, facts, ...(gateOn ? { factsGate } : {}), gaps }, null, 2));
+  const reg = inspectRegister(texts[0], texts[1]);
+  const register = reg.supported
+    ? { language: reg.language, supported: true, before: reg.before.register, after: reg.after.register, findings: reg.findings }
+    : { language: reg.language, supported: false, findings: [], note: reg.note };
+  const glossaryState = glossary.length ? glossaryReport(glossary, texts[0], texts[1]) : null;
+  if (json) say(JSON.stringify({ files, mode, before: brief(results[0]), after: brief(last), unchangedSentences: { same, of: old.length }, editGuard, register, newPatterns: fresh, facts, ...(glossaryState ? { glossary: glossaryState } : {}), ...(gateOn ? { factsGate } : {}), gaps }, null, 2));
   else {
     say(`${last.score == null ? `findings ${results[0].findings.length} -> ${last.findings.length}` : `slop score ${results[0].score} -> ${last.score}`}, words ${results[0].words} -> ${last.words}`);
     if (last.selection) say(selectionNote(last.selection));
     if (old.length >= 4 && mode !== "code") say(`${same} of ${old.length} sentences are unchanged. A repair leaves most of them alone, a retelling leaves few`);
     if (editGuard.warning) say(`Edit check: ${editGuard.warning}`);
+    if (register.findings.length) say(`Register check: ${register.findings.map((f) => f.rule).join(", ")}. ${register.findings[0].why} Fix: ${register.findings[0].fix}`);
+    if (glossaryState) say(glossaryState.warning ? `Glossary check: ${glossaryState.warning}.` : `Glossary check: all ${glossaryState.terms.length} protected term${glossaryState.terms.length === 1 ? "" : "s"} kept.`);
     if (fresh.length) say(`New in your version, or more often than before: ${fresh.join(", ")}`);
     say(last.findings.length ? `\nStill there:\n${report(last, false)}` : "\nNo known pattern left.");
     say(facts.items.length ? "\nFacts, each one needs a reason:" : "\nFacts: nothing changed.");

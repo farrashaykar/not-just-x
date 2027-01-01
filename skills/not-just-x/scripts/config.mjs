@@ -1,10 +1,10 @@
 // Loads the nearest .notjustx.json from the working directory upwards.
-// Allowed keys: mode, preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only and skip. Use either mode or preset, not both.
+// Allowed keys: mode, preset, lang, failOn, failOnFacts, allowFacts, strictFacts, only, skip and glossary. Use either mode or preset, not both.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 export const LANGUAGES = ["en", "id", "zh", "ja", "ko", "fr"];
-export const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "strictFacts", "only", "skip"];
+export const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "strictFacts", "only", "skip", "glossary"];
 
 // Friendly names for common jobs. A preset picks a mode; the mode controls which rules apply.
 export const PRESETS = {
@@ -24,7 +24,7 @@ export const PRESETS = {
 };
 
 // Flags that take a value, so the shared argument reader can tell them from file paths.
-export const VALUE_FLAGS = ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts", "--out"];
+export const VALUE_FLAGS = ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts", "--glossary", "--out"];
 
 /**
  * Read the value after the first matching flag. Returns undefined when absent and null when the value is missing.
@@ -91,6 +91,28 @@ export function parseSelectors(value) {
 }
 
 /**
+ * Turn a comma-separated string or an array of strings into clean glossary terms.
+ * Array items stay whole so a protected term can contain a comma; a CLI string is split on commas.
+ * @param {string | string[] | undefined | null} value
+ * @returns {string[]}
+ */
+export function parseGlossary(value) {
+  if (value === undefined || value === null) return [];
+  const list = Array.isArray(value) ? value : typeof value === "string" ? [value] : null;
+  if (!list) throw new Error("Glossary terms must be a string or an array of strings");
+  const out = [];
+  for (const item of list) {
+    if (typeof item !== "string") throw new Error("Glossary terms must be strings");
+    const parts = Array.isArray(value) ? [item] : item.split(",");
+    for (const part of parts) {
+      const term = part.trim();
+      if (term && !out.includes(term)) out.push(term);
+    }
+  }
+  return out;
+}
+
+/**
  * Find the nearest .notjustx.json at or above start, or null.
  * @param {string} [start]
  * @returns {string | null}
@@ -110,7 +132,7 @@ export function findConfig(start = process.cwd()) {
  * Load and validate the nearest .notjustx.json upward from start.
  * @param {string} [start]
  * @param {{ modes?: string[] }} [options]
- * @returns {{ file: string | null, mode?: string, preset?: string, lang?: string, failOn?: number, failOnFacts?: boolean, allowFacts?: string[], strictFacts?: boolean, only?: string[], skip?: string[] }}
+ * @returns {{ file: string | null, mode?: string, preset?: string, lang?: string, failOn?: number, failOnFacts?: boolean, allowFacts?: string[], strictFacts?: boolean, only?: string[], skip?: string[], glossary?: string[] }}
  */
 export function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   const file = findConfig(start);
@@ -154,6 +176,10 @@ export function loadConfig(start = process.cwd(), { modes = [] } = {}) {
     if (raw[key] === undefined) continue;
     try { out[key] = parseSelectors(raw[key]); }
     catch (e) { throw new Error(`Invalid ${key} in ${file}: ${e.message}`); }
+  }
+  if (raw.glossary !== undefined) {
+    try { out.glossary = parseGlossary(raw.glossary); }
+    catch (e) { throw new Error(`Invalid glossary in ${file}: ${e.message}`); }
   }
   return out;
 }

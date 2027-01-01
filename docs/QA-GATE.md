@@ -70,6 +70,12 @@ The same pattern works in GitLab CI, a pre-commit hook or a release script: expo
 4. Send exit code 3 back to the editor with the JSON `facts` list; only a person may add an item to the allowlist.
 5. Store the JSON report with the release record so the approved change is visible later.
 
+## Glossary, register and change review
+
+`check.mjs` also compares register in English and Indonesian and reports dropped casual terms, added officialese, pronoun shifts or collapsed line breaks. Add a `glossary` array to `.notjustx.json` (or pass `--glossary "Cedar Point,Acme"`) to watch protected terms: each term is matched literally and case-sensitively, and the report warns when it is missing or used fewer times. Glossary warnings do not change exit code 3 unless the term also appears in the fact diff; fix the draft or approve the fact explicitly.
+
+When a reviewer wants to see or undo individual edits, run `changes.mjs before.md after.md`: it lists sentence changes with ids, marks each `safe` or `guessed`, and supports `--safe-only` and `--revert <ids>`. Safe means no detected fact item or protected glossary term changed; a new sentence is always guessed. Rollback prints the reconstructed text, it does not edit files. Read the changed sentences before trusting the label.
+
 ## What the gate does and does not do
 
 - It checks fidelity to the draft you pass in, not whether the draft's facts are true. Verify sources separately; use `paper.mjs` for citations, p-values, reference lists and optional DOI lookup.

@@ -16,13 +16,13 @@ const STEPS = {
   ],
   standard: [
     "Read SKILL.md, references/core.md, references/hardening.md, references/language/<language>.md and only the selected medium core/sub.",
-    "Edit in one pass, then use references/revision.md for the second read.",
+    "Edit in one pass using references/revision.md as a checklist; save a saved reread for long or high-risk text.",
     "Compare facts with check.mjs and report only material changes.",
   ],
   heavy: [
     "Read the standard set plus references/revision.md; diagnose the dominant patterns before editing.",
     "Edit in one targeted pass; split chunks only for very long text and never reload every reference per chunk.",
-    "Run check.mjs for facts, register and changed-sentence counts; review every fact item and quote.",
+    "Run check.mjs for facts, register and changed-sentence counts; use changes.mjs for a safe/guessed list and rollback ids when the user wants to review edits.",
   ],
 };
 

@@ -66,6 +66,7 @@ Five batches broaden the evidence and community foundations without changing any
 | Area | State |
 |---|---|
 | Non-Wikipedia human corpora | `globalvoices-en`, `globalvoices-fr`, `globalvoices-ko` and `globalvoices-id-older` (CC-BY-3.0, 100 rows each) plus `aozora-ja` (CC-BY-4.0, 100 literature rows) added; shareable human rows now EN 1,994, ID 2,777, ZH 420, JA/KO/FR 200 each; evidence totals EN 3,533/1,602, ID 4,294/1,386, JA 200/129, KO 200/122, FR 200/124; held-out AUC EN 0.806, ID 0.920, ZH 0.614, JA 0.538, KO 0.574, FR 0.568; beta labels stay |
+| Retrieval labels and rerun | All 16 newer practice pairs labelled (56 in-scope items, 28 EN/28 ID, plus 8 out-of-scope); BM25 request-only domain@1 78.6%, sub@1 85.7%, routed@1 76.8%; request+draft domain@1 80.4%, routed@1 78.6%; baseline 66.1% / 78.6% / 60.7%; `experiments/retrieval/README.md` and `results.json` synced; misses now mostly taxonomy boundaries |
 
 ## 0.35.0 release work
 

@@ -91,6 +91,10 @@ export const PRACTICE_SUB_LABELS = {
 
   "code-readme-csvsplit": "readme-docs",
   "code-readme-ongkir": "readme-docs",
+  "code-api-reference-refunds": "api-reference",
+  "code-referensi-api-refund": "api-reference",
+  "code-quality-report-parse": "quality",
+  "code-laporan-kualitas-parse": "quality",
 
   "content-email-delay": "email",
   "content-garden-newsletter": "long-form",
@@ -99,6 +103,10 @@ export const PRACTICE_SUB_LABELS = {
   "content-antrean-bengkel": "caption",
   "content-email-dosen": "email",
   "content-kelas-jahit": "caption",
+  "content-localisation-date-currency": "email",
+  "content-lokalisasi-tanggal-mata-uang": "email",
+  "content-newsletter-subject-and-opening": "newsletter",
+  "content-newsletter-subjek-dan-pembuka": "newsletter",
 
   "data-causal-summary": "dashboard",
   "data-sales-summary": "dashboard",
@@ -110,6 +118,8 @@ export const PRACTICE_SUB_LABELS = {
 
   "formal-notice-maintenance": "notices",
   "formal-sop-archive": "policy-sop",
+  "formal-slides-quarterly-update": "slides",
+  "formal-slide-rapat-triwulan": "slides",
 
   "product-bike-light": "listing",
   "product-invoice-landing": "landing",
@@ -118,12 +128,18 @@ export const PRACTICE_SUB_LABELS = {
   "product-laundry": "landing",
   "product-sambal-botol": "listing",
   "product-tas-lipat": "listing",
+  "product-seo-title-meta": "seo",
+  "product-seo-judul-meta": "seo",
 
   "prompt-support-agent": "system",
   "prompt-classifier-agent": "system",
+  "prompt-image-prompt-product-photo": "image-prompts",
+  "prompt-prompt-gambar-produk": "image-prompts",
 
   "ux-error-checkout": "errors",
   "ux-error-upload": "errors",
+  "ux-alt-text-bike-checkout": "alt-text",
+  "ux-teks-alt-sepeda-checkout": "alt-text",
 };
 
 // Extra coverage: behaviour cases whose prompt names an obvious medium from the
@@ -718,7 +734,7 @@ function loadPractices() {
   for (const lang of ["en", "id"]) {
     const dir = join(PRACTICE_DIR, lang);
     for (const file of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
-      // practice/ also holds retired official drafts; this experiment keeps its 40 labelled development items and 8 out-of-scope items
+      // practice/ also holds retired official drafts; this experiment keeps its 56 labelled development items and 8 out-of-scope items
       const stem = file.slice(0, -3);
       if (!(stem in PRACTICE_SUB_LABELS) && !PRACTICE_OUT_OF_SCOPE.has(stem)) continue;
       items.push(readPracticeItem(lang, file));

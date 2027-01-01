@@ -5,6 +5,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 ## [Unreleased]
 
 ### Added
+- Retrieval label refresh: all 16 newer practice pairs (API reference, code quality, newsletter, localisation notice, slide deck, SEO metadata, image prompt, alt text) are now labelled in `experiments/retrieval/run.mjs`; the experiment covers 56 in-scope practice items (28 EN, 28 ID) plus 8 out-of-scope items and the results were rerun. BM25 request-only domain@1 is 78.6%, sub@1 85.7%, routed sub@1 76.8%; request+draft domain@1 80.4%, routed sub@1 78.6%; the 14 request-only misses are mostly taxonomy boundaries (notices/email/newsletter/product support, image prompts/alt-text, code quality/errors). `experiments/retrieval/README.md`, `results.json`, `experiments/README.md`, `evals/compare/README.md` and `docs/BACKLOG-AUDIT.md` are synced; no held-out validation or Chinese queries are claimed.
 - Non-Wikipedia human corpora for every language: `globalvoices-en`, `globalvoices-fr`, `globalvoices-ko` and `globalvoices-id-older` add 100 CC-BY-3.0 journalism rows each, and `aozora-ja` adds 100 CC-BY-4.0 Japanese public-domain literature excerpts; Chinese already had non-Wikipedia HC3 answers and `news-zh` Wikinews rows. Shareable human rows are now EN 1,994, ID 2,777, ZH 420 and JA/KO/FR 200 each; held-out AUC is EN 0.806, ID 0.920, ZH 0.614, JA 0.538, KO 0.574 and FR 0.568. Weights, evidence, checksums (50 files), docs, tests (412) and six READMEs synced; beta labels stay.
 
 ## [0.35.0] — 1 January 2027

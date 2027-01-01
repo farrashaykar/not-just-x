@@ -1,8 +1,8 @@
 # Backlog audit: skipped, deferred and unfinished work
 
-## Current backlog map (1 January 2027, post-v0.35.0)
+## Current backlog map (1 January 2027, post-v0.36.0)
 
-This is the live map of what is still unfinished after the 0.35.0 release (detector calibration, weakness probes and fixes, free-model data, Chinese Wikinews corpus and ClawHub follow-up). The v0.23.0 audit below is kept as historical evidence and is not the current baseline.
+This is the live map of what is still unfinished after the 0.36.0 release (non-Wikipedia human corpora, full 105-case behaviour run, Mandarin pilot, retrieval labels and ClawHub audit follow-up). The v0.23.0 audit below is kept as historical evidence and is not the current baseline.
 
 | Area | Done and verified | Still open or blocked |
 |---|---|---|
@@ -14,7 +14,7 @@ This is the live map of what is still unfinished after the 0.35.0 release (detec
 | Language corpus and readiness | Shareable data: EN 1,994 human / 1,592 machine; ID 2,777 / 232; zh 420 / 311 (hc3-zh, wiki-zh, news-zh, generated-zh); ja/ko/fr 200 human each / 129, 122, 124 machine (wiki, Global Voices journalism for ko/fr, Aozora Bunko literature for ja, plus three prompt sets/free models); held-out AUC zh 0.614, ja 0.538, ko 0.574, fr 0.568; beta labels remain | Readiness gates for zh/ja/ko/fr: ≥300 human across ≥4 genres, ≥150 machine from ≥2 models/sets, native review; human genres for ja/ko/fr are encyclopedia plus literature (ja) or journalism (ko/fr), still two genres; zh human genres are qa, finance, encyclopedia and news; Indonesian career and written casual, human Indonesian academic/code and English docs/UI/prompts still missing; pt-BR deferred (#2), French seed issue #1 open |
 | Practice and retrieval | 48 practice files per EN/ID language (including newsletter, API reference, quality, alt-text, image prompts, slides, SEO, localisation); retrieval experiment now labels all 56 in-scope items (28 EN, 28 ID) plus 8 out-of-scope and reran results (BM25 request-only domain@1 78.6%, sub@1 85.7%, routed@1 76.8%; baseline 66.1% / 78.6% / 60.7%) | 14/56 request-only and 12/56 request+draft BM25 misses, mostly taxonomy boundaries (notices vs email vs newsletter vs product support, image prompts vs alt-text, code quality vs errors); no held-out validation and no Chinese queries |
 | Security and governance | ClawHub 1.0.12 published (latest); `docs/SECURITY-AUDIT.md` maps visible findings across snapshots through checked 1.0.12; `allowed-tools` declared; updater folder-local with pre-copy symlink checks; `repro --out` input guard; DOI lookup allowlist; GitHub About/topics updated; publish workflow accepts an explicit version input; both earlier Low items fixed (CV aliases removed, Japanese conventional closing no longer flagged) | 1.0.12 audit checked (17 visible findings across A.I.G 1 Warning shared temp cache in `check.mjs` + SkillSpector 16; warning and new Low prompt aliases fixed in rows 30-31; earlier rows 26-29 fixed too); next ClawHub publish will carry these fixes; no independent SAST/accessibility audit; macOS push CI still manual |
-| Release and distribution | v0.35.0 tag/release/npm latest with provenance; live playground and `/site/`; automatic ClawHub workflow with an optional explicit version input for pending-version conflicts; site metadata synced | No 0.36.0 slice yet; next work is the remaining gaps above; no paid compute action without explicit permission (Vast.ai) |
+| Release and distribution | v0.36.0 tag/release/npm latest with provenance; live playground and `/site/`; automatic ClawHub workflow with an optional explicit version input for pending-version conflicts; site metadata synced | No 0.37.0 slice yet; next work is the remaining gaps above; no paid compute action without explicit permission (Vast.ai) |
 
 ### Remaining priority queue (after 0.35.0)
 

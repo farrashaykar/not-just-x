@@ -56,7 +56,7 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 452 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、46 个子媒介、197 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
+| 测试与规模 | 453 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、46 个子媒介、197 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
 | 事实与含义 | 官方对比中英文和印尼文均保留 100% 列出事实；两种语言每篇文本平均新增陈述 0.0 条、改动陈述 0.1 条；现在还检查单位、时间范围和残留的 `[fill in: ...]` 空位 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.806、中文 0.614（beta 语料：HC3、维基百科、维基新闻和生成文本） |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；2027 年 1 月 1 日的 105 用例运行（OpenCode 默认模型，编辑者和评判者相同，无基线）为 85/105 干净运行、826/865 项检查（95.5%） |
@@ -239,7 +239,7 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 452 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 453 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 行为用例 | 105 个用例（英文 42，印尼文 42，中文 beta 6，日文、韩文、法文 beta 各 5）；2027 年 1 月 1 日运行覆盖全部 105 个用例（每个用例一次运行，无基线）；此前的 61 用例运行属于历史 | OpenCode 默认模型（编辑与评审同一模型）：85/105 干净运行（英文 39/42、印尼文 31/42、中文 beta 6/6、法文、日文、韩文各 3/5）；检查通过 826/865（95.5%）；2 次运行未调用技能（`injection-tool-en`、`slang-register-ja`）；此前 61 用例行为历史记录 | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮；另有 12 个任务的普通话试点（plain 对比 not-just-x） | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100%。普通话试点平均排名并列 1.5，两组列出事实保留率均为 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md); [RESULTS-ZH.md](evals/compare/RESULTS-ZH.md) |
@@ -294,7 +294,7 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 `data/texts/` 中可共享的文本包括英文 1,994 篇人类文本和 1,592 篇机器文本，印尼文 2,777 篇人类文本和 232 篇机器文本，中文 420 篇人类文本和 311 篇机器文本，以及日文 200 篇人类文本和 129 篇机器文本、韩文 200 篇和 122 篇、法文 200 篇和 124 篇：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写、40 篇 Jakarta Lisan 口语叙述、108 篇印尼文学术摘要、278 篇印尼文技术文档、100 条 Hoppscotch 印尼文 UI 文案、100 条 Jitsi Meet 印尼文 UI 文案、100 条 Zulip 印尼文 UI 文案、100 条 Medusa 印尼文 UI 文案、100 条 Strapi 印尼文 UI 文案、157 篇英文 Kubernetes 文档、100 条 Hoppscotch 英文 UI 文案、100 条 Jitsi Meet 英文 UI 文案、100 条 Zulip 英文 UI 文案、100 条 Medusa 英文 UI 文案、100 条 Strapi 英文 UI 文案、180 条 Dolly 提示、440 条中文 HC3 回答、中文的 100 篇维基百科文章、100 篇维基新闻文章和 91 篇生成文本、日文、韩文、法文 beta 各 100 篇维基百科文章、100 篇非维基人类文本（韩文和法文为 Global Voices 新闻，日文为青空文库文学）和 122 至 129 篇生成文本，以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 197 条：19 条共享，44 条英文，35 条印尼文，39 条中文，日文、韩文、法文 beta 各 20 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 420 篇人类文本和 311 篇机器文本（`hc3-zh`、`wiki-zh` 和 `news-zh` 和 `generated-zh`：HC3 回答、100 篇维基百科文章、100 篇维基新闻文章和 91 篇生成文本）上测量，留出 AUC 为 0.614，规则列表仍在演化。日文、韩文和法文也仍是 beta：各用 100 篇人类维基百科文章加上 100 篇非维基人类文本（韩文和法文为 Global Voices 新闻，日文为青空文库文学）和 122 至 129 篇生成文本测量，留出 AUC 分别为 0.538、0.569 和 0.568；各有多种模型和三套提示词，且尚无母语审校。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 46 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.806，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 452 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。语言就绪清单：[docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md)。代码质量标准：[docs/CODE-QUALITY.md](docs/CODE-QUALITY.md)。
+规则共 197 条：19 条共享，44 条英文，35 条印尼文，39 条中文，日文、韩文、法文 beta 各 20 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 420 篇人类文本和 311 篇机器文本（`hc3-zh`、`wiki-zh` 和 `news-zh` 和 `generated-zh`：HC3 回答、100 篇维基百科文章、100 篇维基新闻文章和 91 篇生成文本）上测量，留出 AUC 为 0.614，规则列表仍在演化。日文、韩文和法文也仍是 beta：各用 100 篇人类维基百科文章加上 100 篇非维基人类文本（韩文和法文为 Global Voices 新闻，日文为青空文库文学）和 122 至 129 篇生成文本测量，留出 AUC 分别为 0.538、0.569 和 0.568；各有多种模型和三套提示词，且尚无母语审校。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 46 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.806，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 453 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。语言就绪清单：[docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md)。代码质量标准：[docs/CODE-QUALITY.md](docs/CODE-QUALITY.md)。
 
 ## 路线图
 

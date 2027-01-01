@@ -71,9 +71,9 @@ export const styleWords = async () => new Set(readFileSync(join(await download(P
 export const versionOf = (dir) => hash(...list(dir).flatMap((f) => [f.slice(dir.length), readFileSync(f)]));
 export const outdated = () => existsSync(FROZEN) && versionOf(FROZEN) !== versionOf(OWN);
 export function loadArms() {
-  const folder = existsSync(FROZEN) ? FROZEN : OWN;
-  const own = { name: "not-just-x", languages: ["en", "id", "zh"], skills: { "not-just-x": "." }, start: {}, about: "edits English, Indonesian and beta Mandarin Chinese across the domains, keeps facts and hedges, leaves [gaps] for missing facts", version: versionOf(folder), folder: async () => folder };
-  return [{ name: "plain", languages: ["en", "id", "zh"], skills: {}, start: {}, version: "none", about: "no skill, only the request" }, own, ...PINS.peers.map((p) => ({ ...p, release: p.version, version: p.commit.slice(0, 12), folder: () => download(p) }))];
+  const folder = existsSync(FROZEN) ? FROZEN : OWN, languages = ["en", "id", "zh", "ja", "ko", "fr"];
+  const own = { name: "not-just-x", languages, skills: { "not-just-x": "." }, start: {}, about: "edits English, Indonesian, Mandarin Chinese and beta Japanese, Korean and French across the domains, keeps facts and hedges, leaves [gaps] for missing facts", version: versionOf(folder), folder: async () => folder };
+  return [{ name: "plain", languages, skills: {}, start: {}, version: "none", about: "no skill, only the request" }, own, ...PINS.peers.map((p) => ({ ...p, release: p.version, version: p.commit.slice(0, 12), folder: () => download(p) }))];
 }
 export const armsFor = (lang, arms = loadArms()) => arms.filter((a) => a.languages.includes(lang) && (!arg("arms") || arg("arms").split(",").includes(a.name)));
 
@@ -81,6 +81,9 @@ export function promptFor(task, arm) {
   const names = arm.name_in_prompt ?? Object.keys(arm.skills), start = arm.start[task.lang] ? ` ${arm.start[task.lang]}` : "";
   if (task.lang === "id") return `${task.request}\n\nTeksnya ada di draft.md.${names.length ? ` Pakai skill yang terpasang: ${names.join(" dan ")}.${start}` : ""} Tulis hasil akhirnya ke result.md. Isinya hanya teks lengkap yang siap dipakai, tanpa catatan dan tanpa daftar perubahan. Pakai hanya fakta yang ada di draf. Saya tidak bisa menjawab pertanyaan selama kamu bekerja, jadi putuskan sendiri.`;
   if (task.lang === "zh") return `${task.request}\n\n文本在 draft.md 里。${names.length ? `使用已安装的技能：${names.join("、")}。${start}` : ""}把最终版本写入 result.md。文件里只放完整、可直接使用的正文，不要附注，也不要修改清单。只使用草稿里已有的事实。我无法在你工作时回答问题，请自行判断。`;
+  if (task.lang === "ja") return `${task.request}\n\n下書きは draft.md にあります。${names.length ? `インストール済みのスキル ${names.join("と")} を使ってください。${start}` : ""}最終版を result.md に書いてください。result.md には、すぐに使える完成した本文だけを入れ、注記や変更リストは入れないでください。下書きにある事実だけを使ってください。作業中に質問できないので、自分で判断してください。`;
+  if (task.lang === "ko") return `${task.request}\n\n초안은 draft.md에 있습니다.${names.length ? ` 설치된 스킬 ${names.join(", ")}을 사용하세요.${start}` : ""} 최종본을 result.md에 쓰세요. result.md에는 바로 사용할 수 있는 완성된 본문만 넣고, 설명이나 변경 목록은 넣지 마세요. 초안에 있는 사실만 사용하세요. 작업 중에는 질문할 수 없으니 직접 판단하세요.`;
+  if (task.lang === "fr") return `${task.request}\n\nLe brouillon est dans draft.md.${names.length ? ` Utilisez la compétence installée ${names.join(" et ")}.${start}` : ""} Écrivez la version finale dans result.md. Ce fichier ne contient que le texte complet, prêt à l'emploi, sans notes ni liste de modifications. N'utilisez que les faits présents dans le brouillon. Je ne peux pas répondre aux questions pendant que vous travaillez, alors décidez vous-même.`;
   return `${task.request}\n\nThe text is in draft.md.${names.length ? ` Use the installed skill${names.length > 1 ? "s" : ""} ${names.join(" and ")}.${start}` : ""} Write the final version to result.md. That file holds only the whole text, ready to use, without notes and without a list of changes. Use only facts that are in the draft. I can't answer questions while you work, so decide yourself.`;
 }
 
@@ -156,13 +159,49 @@ export function sweepStaleEvalTemps(root = tmpdir(), maxAgeMs = 60 * 60 * 1000, 
   }
   return removed;
 }
-// Delete the sessions an eval call created in the shared OpenCode database, so repeated runs do not bloat it.
-function cleanupOpencodeSessions(cwd, ocEnv) {
+// OpenCode reads global skills from ~/.config/opencode/skills. Give each eval call a private home with only a copy of the
+// provider config and imported auth, and run a private server, so a global not-just-x install cannot leak into an arm.
+let opencodeBaseHome = null;
+/**
+ * Build an OpenCode child environment pointing at a private home, without global config or session overrides.
+ * @param {string} home
+ * @param {Record<string, string | undefined>} [base]
+ * @returns {Record<string, string | undefined>}
+ */
+export function opencodeIsolationEnv(home, base = env) {
+  const out = {
+    ...base,
+    USERPROFILE: home, HOME: home,
+    XDG_CONFIG_HOME: join(home, ".config"), XDG_DATA_HOME: join(home, ".local", "share"),
+    XDG_STATE_HOME: join(home, ".local", "state"), XDG_CACHE_HOME: join(home, ".cache"),
+  };
+  delete out.OPENCODE_CONFIG;
+  for (const key of Object.keys(out)) if (/^OPENCODE_(SESSION_ID|TERMINAL|ROOT)/.test(key)) delete out[key];
+  return out;
+}
+function opencodeConfigPath() {
+  const files = [process.env.OPENCODE_CONFIG, join(homedir(), ".config", "opencode", "opencode.json"), join(homedir(), ".config", "opencode", "opencode.jsonc")].filter(Boolean);
+  return files.find((f) => existsSync(f)) ?? null;
+}
+function prepareOpencodeBase() {
+  if (opencodeBaseHome) return opencodeBaseHome;
+  const home = mkdtempSync(join(tmpdir(), "njx-opencode-base-")), configDir = join(home, ".config", "opencode");
+  mkdirSync(configDir, { recursive: true });
+  const source = opencodeConfigPath();
+  if (source) cpSync(source, join(configDir, source.toLowerCase().endsWith(".jsonc") ? "opencode.jsonc" : "opencode.json"));
+  const isoEnv = opencodeIsolationEnv(home);
   try {
-    const r = spawnSync("opencode", ["session", "list", "--format", "json", "-n", "20"], { cwd, env: ocEnv, encoding: "utf8", shell: true, timeout: 20000 });
-    const list = JSON.parse(r.stdout || "[]");
-    for (const s of Array.isArray(list) ? list : []) if (s?.id) spawnSync("opencode", ["session", "delete", s.id], { cwd, env: ocEnv, encoding: "utf8", shell: true, timeout: 20000 });
+    const exported = spawnSync("opencode", ["auth", "export"], { encoding: "utf8", shell: true, timeout: 30000 });
+    if (exported.status === 0 && exported.stdout.trim()) spawnSync("opencode", ["--standalone", "auth", "import"], { input: exported.stdout, env: isoEnv, encoding: "utf8", shell: true, timeout: 30000 });
   } catch {}
+  opencodeBaseHome = home;
+  process.once("exit", () => { try { rmSync(home, { recursive: true, force: true, maxRetries: 2, retryDelay: 100 }); } catch {} });
+  return home;
+}
+function isolatedOpencode() {
+  const base = prepareOpencodeBase(), home = mkdtempSync(join(tmpdir(), "njx-opencode-run-"));
+  cpSync(base, home, { recursive: true });
+  return { home, env: opencodeIsolationEnv(home) };
 }
 // An edit run through OpenCode: `opencode run` in the temp folder, with shell, web, subagents and every skill except the arm's own switched off, then translated to the event shape the rest of this file reads.
 export function opencodeCall(prompt, args, cwd, minutes) {
@@ -175,9 +214,9 @@ export function opencodeCall(prompt, args, cwd, minutes) {
       { action: "skill", resource: "*", effect: "deny" }, ...skills.map((s) => ({ action: "skill", resource: s, effect: "allow" })),
     ],
   }));
-  const ocEnv = Object.fromEntries(Object.entries(env).filter(([k]) => !/^OPENCODE_(SESSION_ID|TERMINAL|ROOT)/.test(k)));
+  const iso = isolatedOpencode(), ocEnv = iso.env;
   return new Promise((done) => {
-    const p = spawn("opencode", ["run", "-m", selector, "--format", "json", "--auto", "--archived"], { cwd, env: ocEnv, shell: true, stdio: ["pipe", "pipe", "pipe"] });
+    const p = spawn("opencode", ["--standalone", "run", "-m", selector, "--format", "json", "--auto", "--archived"], { cwd, env: ocEnv, shell: true, stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "", late = false; const stop = setTimeout(() => { late = true; p.kill(); }, minutes * 60000);
     p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d)); p.on("error", (e) => (err += e.message)); p.stdin.on("error", () => {});
     p.on("close", () => {
@@ -202,7 +241,7 @@ export function opencodeCall(prompt, args, cwd, minutes) {
       const answer = lastTextMsg ? [...texts.get(lastTextMsg).values()].join("\n\n") : "";
       const end = { type: "result", subtype: "success", is_error: false, result: answer, duration_ms: Date.now() - started, total_cost_usd: cost, num_turns: steps, usage: { input_tokens: inT, output_tokens: outT, cache_creation_input_tokens: cW, cache_read_input_tokens: cR } };
       const broken = late ? `stopped after ${minutes} minutes` : forbidden.size ? `used forbidden tool: ${[...forbidden].join(", ")}` : sawError ? sawError : !steps ? String(err || "no result").slice(0, 200) : null;
-      cleanupOpencodeSessions(cwd, ocEnv);
+      try { rmSync(iso.home, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 }); } catch {}
       done({ raw: out, events, end, broken });
     });
     p.stdin.end(prompt);
@@ -214,10 +253,10 @@ function opencodeJson(prompt, args, minutes) {
   const spec = modelSpec(flag(args, "--model") ?? EDITOR), selector = spec.selector + (spec.variant ? `#${spec.variant}` : ""), system = flag(args, "--system-prompt"), schema = flag(args, "--json-schema"), started = Date.now();
   const cwd = mkdtempSync(join(tmpdir(), "njx-judge-"));
   writeFileSync(join(cwd, "opencode.json"), JSON.stringify({ $schema: "https://opencode.ai/config.json", permissions: [{ action: "*", resource: "*", effect: "deny" }] }));
-  const ocEnv = Object.fromEntries(Object.entries(env).filter(([k]) => !/^OPENCODE_(SESSION_ID|TERMINAL|ROOT)/.test(k)));
+  const iso = isolatedOpencode(), ocEnv = iso.env;
   const full = `${system ? `${system}\n\n` : ""}${prompt}\n\nReply with one JSON object only, with no markdown fence and no text before or after. It must match this JSON Schema:\n${schema}`;
   return new Promise((done) => {
-    const p = spawn("opencode", ["run", "-m", selector, "--format", "json", "--auto", "--archived"], { cwd, env: ocEnv, shell: true, stdio: ["pipe", "pipe", "pipe"] });
+    const p = spawn("opencode", ["--standalone", "run", "-m", selector, "--format", "json", "--auto", "--archived"], { cwd, env: ocEnv, shell: true, stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "", late = false; const stop = setTimeout(() => { late = true; p.kill(); }, minutes * 60000);
     p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d)); p.on("error", (e) => (err += e.message)); p.stdin.on("error", () => {});
     p.on("close", () => {
@@ -232,8 +271,8 @@ function opencodeJson(prompt, args, minutes) {
       let structured; try { structured = JSON.parse(answer); } catch { const m = answer.match(/\{[\s\S]*\}/); if (m) try { structured = JSON.parse(m[0]); } catch {} }
       const end = { type: "result", subtype: "success", is_error: false, result: answer, structured_output: structured, duration_ms: Date.now() - started, total_cost_usd: cost, num_turns: steps, usage: { input_tokens: inT, output_tokens: outT, cache_creation_input_tokens: cW, cache_read_input_tokens: cR } };
       const broken = late ? `stopped after ${minutes} minutes` : sawError ? sawError : !steps ? String(err || "no result").slice(0, 200) : null;
-      cleanupOpencodeSessions(cwd, ocEnv);
       try { rmSync(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch {}
+      try { rmSync(iso.home, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 }); } catch {}
       done({ raw: out, events: [end], end, broken });
     });
     p.stdin.end(full);

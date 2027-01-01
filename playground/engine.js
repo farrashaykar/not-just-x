@@ -2811,7 +2811,7 @@ const slop = __require("skills/not-just-x/scripts/slop.mjs");
   const voice = __require("skills/not-just-x/scripts/voice.mjs");
   const redact = __require("skills/not-just-x/scripts/redact.mjs");
   globalThis.NotJustX = {
-    version: "0.39.0",
+    version: "0.40.0",
     inspect: slop.inspect,
     compare: facts.compare,
     report: slop.report,

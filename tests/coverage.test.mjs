@@ -188,6 +188,16 @@ test("compare runner helpers load arms and tasks, build prompts and read version
   const zhTask = { lang: "zh", request: "请检查这段文字。" };
   assert.match(promptFor(zhTask, own), /使用已安装的技能：not-just-x/);
   assert.match(promptFor(zhTask, plain), /文本在 draft\.md 里。/);
+  for (const [lang, request, ownPattern, plainPattern] of [
+    ["ja", "\u3053\u306e\u6587\u3092\u6574\u3048\u3066", /\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u6e08\u307f\u306e\u30b9\u30ad\u30eb not-just-x/, /\u4e0b\u66f8\u304d\u306f draft\.md/],
+    ["ko", "\uc774 \ubb38\ub2e8\uc744 \ub2e4\ub4ec\uc5b4", /\uc124\uce58\ub41c \uc2a4\ud0ac not-just-x/, /\ucd08\uc548\uc740 draft\.md/],
+    ["fr", "Corrigez ce texte", /Utilisez la comp\u00e9tence install\u00e9e not-just-x/, /Le brouillon est dans draft\.md/],
+  ]) {
+    const task = { lang, request };
+    assert.match(promptFor(task, own), ownPattern, lang);
+    assert.match(promptFor(task, plain), plainPattern, lang);
+    assert.ok(armsFor(lang, arms).some((a) => a.name === "not-just-x"), lang);
+  }
   assert.ok(hasFact("这项研究调查了 84 位学生，并提到 CWE-20 输入校验。", { words: ["84", "CWE-20"] }));
   const badArm = spawnSync(process.execPath, [join(ROOT, "evals/compare/run.mjs"), "--list", "--arms", "no-such-arm"], { encoding: "utf8" });
   assert.equal(badArm.status, 1); assert.match(badArm.stderr, /No such arm: no-such-arm/);

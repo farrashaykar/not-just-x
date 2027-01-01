@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, utimesSync } from "node:fs"
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { sweepStaleEvalTemps } from "../evals/compare/run.mjs";
+import { opencodeIsolationEnv, sweepStaleEvalTemps } from "../evals/compare/run.mjs";
+import { language } from "../skills/not-just-x/scripts/voice.mjs";
 import { rates, steady, summary, worse } from "../evals/summary.mjs";
 import { evalCases, folders, globMatch, judgeGraders, judgeList, judgePrompt, patternGraders, skillState } from "../evals/run.mjs";
 import behaviour from "../evals/cases/behaviour.mjs";
@@ -80,6 +81,21 @@ test("skill calls are found and failed skill calls are told apart", () => {
   assert.deepEqual(skillState([call, bad]), { called: 1, loaded: 0, failed: 1 });
   assert.deepEqual(skillState([{ type: "assistant", message: { content: [{ type: "tool_use", id: "t3", name: "Skill", input: { skill: "other" } }] } }]).called, 0);
 });
+test("OpenCode eval calls get a private home without global config or session overrides", () => {
+  const home = join(tmpdir(), "njx-isolated-home");
+  const out = opencodeIsolationEnv(home, { USERPROFILE: "C:\\real-user", HOME: "/real-user", XDG_CONFIG_HOME: "/real/.config", OPENCODE_CONFIG: "/real/opencode.json", OPENCODE_SESSION_ID: "ses_parent", OPENCODE_TERMINAL: "1", OPENCODE_ROOT: "/real", PATH: "keep" });
+  assert.equal(out.USERPROFILE, home);
+  assert.equal(out.HOME, home);
+  assert.equal(out.XDG_CONFIG_HOME, join(home, ".config"));
+  assert.equal(out.XDG_DATA_HOME, join(home, ".local", "share"));
+  assert.equal(out.XDG_STATE_HOME, join(home, ".local", "state"));
+  assert.equal(out.XDG_CACHE_HOME, join(home, ".cache"));
+  assert.equal(out.OPENCODE_CONFIG, undefined);
+  assert.equal(out.OPENCODE_SESSION_ID, undefined);
+  assert.equal(out.OPENCODE_TERMINAL, undefined);
+  assert.equal(out.OPENCODE_ROOT, undefined);
+  assert.equal(out.PATH, "keep");
+});
 test("stale eval temp folders are swept without touching active runs or other temp data", () => {
   const root = mkdtempSync(join(tmpdir(), "njx-sweep-test-"));
   try {
@@ -111,13 +127,14 @@ test("keep patterns and judge checks become named graders", () => {
 test("the held-out comparison task set loads and every listed fact is in its draft", async () => {
   const { loadTasks } = await import("../evals/compare/run.mjs");
   const tasks = loadTasks();
-  assert.equal(tasks.length, 36);
-  assert.equal(tasks.filter((t) => t.lang === "en").length, 12);
-  assert.equal(tasks.filter((t) => t.lang === "id").length, 12);
-  assert.equal(tasks.filter((t) => t.lang === "zh").length, 12);
-  assert.equal(new Set(tasks.map((t) => t.id)).size, 36);
+  assert.equal(tasks.length, 72);
+  for (const lang of ["en", "id", "zh", "ja", "ko", "fr"]) assert.equal(tasks.filter((t) => t.lang === lang).length, 12, lang);
+  assert.equal(new Set(tasks.map((t) => t.id)).size, 72);
   for (const t of tasks) { assert.ok(t.domain && t.register && t.request, t.id); assert.ok(t.facts.length >= 5, t.id); assert.ok(t.avoid.length >= 2, t.id); }
-  assert.deepEqual(tasks.filter((t) => t.domain === "clean").map((t) => t.lang).sort(), ["en", "id", "zh"]);
+  assert.deepEqual(tasks.filter((t) => t.domain === "clean").map((t) => t.lang).sort(), ["en", "fr", "id", "ja", "ko", "zh"]);
+  for (const t of tasks.filter((t) => ["ja", "ko", "fr"].includes(t.lang) && t.domain !== "clean")) assert.match(t.writer, /assistant-authored fixture/, t.id);
+  for (const t of tasks.filter((t) => t.domain === "clean" && ["ja", "ko", "fr"].includes(t.lang))) assert.ok(t.source && /CC-BY/.test(t.credit), t.id);
+  for (const t of tasks.filter((t) => ["ja", "ko", "fr"].includes(t.lang))) assert.equal(language(t.draft), t.lang, t.id);
   const practice = spawnSync(process.execPath, [join(import.meta.dirname, "../evals/compare/run.mjs"), "--set", "practice", "--list"], { encoding: "utf8" });
   assert.equal(practice.status, 0, practice.stderr);
   for (const id of ["en/content-short-video-script", "en/content-chat-shorthand", "en/formal-welcome-remarks", "en/docs-help-center-guide", "id/content-skrip-video-pendek", "id/content-singkatan-chat", "id/formal-sambutan-perpisahan", "id/docs-panduan-help-center"]) assert.ok(practice.stdout.includes(id), id);

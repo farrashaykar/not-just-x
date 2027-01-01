@@ -1,6 +1,6 @@
 # Beta-language peer landscape
 
-Checked 1 January 2027 and re-scanned the same day after the strategic research in [docs/RESEARCH-2027-01-01.md](../../docs/RESEARCH-2027-01-01.md). This page records the search for peer skills in Mandarin (`zh`), Japanese (`ja`), Korean (`ko`) and French (`fr`) before any beta-language comparison is run. Candidates are pinned to a commit and listed in `peers.json` under `beta_candidates`; they are not active comparison arms until the task set for that language exists and the runner supports it.
+Checked 1 January 2027 and re-scanned the same day after the strategic research in [docs/RESEARCH-2027-01-01.md](../../docs/RESEARCH-2027-01-01.md). This page records the search for peer skills in Mandarin (`zh`), Japanese (`ja`), Korean (`ko`) and French (`fr`) before any beta-language comparison is run. Candidates are pinned to a commit and listed in `peers.json` under `beta_candidates`; they are not active comparison arms until a run is recorded and native review exists. Twelve planning tasks per language now exist for all four beta languages, and the runner, judge and report support Japanese, Korean and French prompts and language names; the Japanese, Korean and French non-clean drafts are assistant-authored fixtures pending native review, not translated tasks.
 
 Search method: GitHub API repository and release metadata, `gh search repos` and web search for `chinese humanizer`, `japanese humanizer`, `korean humanizer`, `french humanizer`, `humanizer` and related terms; repository metadata, licence files, trees, READMEs and `SKILL.md` were read for the selected candidates. Stars are the values shown on 1 January 2027 and will drift. A high star count is adoption, not correctness; peer claims were not rerun. No peer code, prompt, rule text or example is copied into this repository.
 
@@ -20,7 +20,7 @@ Search method: GitHub API repository and release metadata, `gh search repos` and
 | French (`fr`) | [samber/cc-skills](https://github.com/samber/cc-skills) (`humaniseur-fr`) | `e5d716ee487337a59875121469094e8fa0e84fbe` | repo v2.3.0; skill 1.1.3 | MIT | 395 repo | `skills/humaniseur-fr` | 38 patterns, French anglicisms and typography, register priority, a three-signal density rule and regional voice guidance; prompt-only skill inside a larger collection |
 | French (`fr`) | [kofekod23/french-humanizer](https://github.com/kofekod23/french-humanizer) | `6e0913b227639d1c89c450f1a92ed20cee7e336c` | 0.6.0 | LICENSE says MIT; API reports Other | 2 | `.` | 42 register profiles, French-specific patterns and optional Python scan/clean scripts; very small adoption, kept as an alternate until the licence metadata is cleared |
 
-All candidates in this table have a `SKILL.md` and references or scripts. None has been scored in `evals/compare` yet. The comparison harness disallows shell, so the prompt-only candidates are the cleanest first arms; `natural-japanese` and `im-not-ai` must first be tested without their scripts and any disadvantage recorded. The Mandarin, Japanese, Korean and French task sets do not yet exist except the 12 hand-authored Mandarin planning fixtures, and no Mandarin peer arm has run.
+All candidates in this table have a `SKILL.md` and references or scripts. None has been scored in `evals/compare` yet. The comparison harness disallows shell, so the prompt-only candidates are the cleanest first arms; `natural-japanese` and `im-not-ai` must first be tested without their scripts and any disadvantage recorded. The Mandarin, Japanese, Korean and French task sets now exist as 12 planning fixtures each; only the Mandarin pilot (plain versus not-just-x, no peer) has run, and no Japanese, Korean or French run has been recorded.
 
 ## Research references (not peer arms)
 
@@ -51,6 +51,6 @@ All candidates in this table have a `SKILL.md` and references or scripts. None h
 ## What comes next
 
 - Regenerate or natively review the 12 Mandarin tasks, then run the first fair Mandarin arm (`Humanizer-zh` or `shuorenhua`) against `not-just-x` and plain; the earlier pilot had plain only and used hand-authored fixtures.
-- Write 12 native-language tasks and a prompt branch for Japanese, Korean and French, never translated from English or Indonesian; then test the prompt-only peers without shell and record any script disadvantage.
+- Regenerate or natively review the Japanese, Korean and French planning fixtures (written natively, not translated), run a recorded plain baseline first, then test the prompt-only peers without shell and record any script disadvantage; no beta-language peer score is claimed yet.
 - Re-check each candidate's `SKILL.md` behaviour and licence before activating it; prefer two to three peers per language and use a plain baseline where no fair peer exists.
 - Record sample sizes, judge limits, same-model bias and exact selectors in the results; no candidate has a score yet.

@@ -10,7 +10,7 @@ import { EDITOR, RESULTS, arg, armsFor, claude, hasFact, hash, loadArms, loadTas
 
 export const JUDGE = EDITOR, POINTS = ["natural", "clear", "fits", "meaning"];
 const OUT = join(RESULTS, arg("dir", "compare"), "judge"), ANCHORS = readFileSync(join(import.meta.dirname, "README.md"), "utf8").match(/### Anchors\n([\s\S]*?)\n###/)[1].trim();
-const NAMES = { en: "English", id: "Indonesian", zh: "Mandarin Chinese" };
+const NAMES = { en: "English", id: "Indonesian", zh: "Mandarin Chinese", ja: "Japanese", ko: "Korean", fr: "French" };
 
 // ---- Blinding ----
 const straight = (t) => t.replace(/^\uFEFF/, "").replace(/\r/g, "").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'").replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();

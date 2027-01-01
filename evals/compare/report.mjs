@@ -8,7 +8,7 @@ import { inspect } from "../../skills/not-just-x/scripts/slop.mjs";
 import { PARTS, POINTS, blind, complete, judged } from "./judge.mjs";
 import { EDITOR, arg, armsFor, loadArms, loadTasks, outdated, saved, styleWords } from "./run.mjs";
 
-const US = "not-just-x", NAMES = { en: "English", id: "Indonesian", zh: "Mandarin Chinese" }, MODE = { casual: "content", clean: "general" }, READS = ["first", "second", "third"];
+const US = "not-just-x", NAMES = { en: "English", id: "Indonesian", zh: "Mandarin Chinese", ja: "Japanese (beta)", ko: "Korean (beta)", fr: "French (beta)" }, MODE = { casual: "content", clean: "general" }, READS = ["first", "second", "third"];
 // The published page names the model, not the connection or provider prefix (for example deepseek/deepseek-v4.1-flash-1214).
 const modelName = (name) => { const p = String(name).split("/"); return p.length > 1 ? p.slice(1).join("/") : name; };
 const words = (t) => t.toLowerCase().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [], mean = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : null);
@@ -50,7 +50,7 @@ const out = [], say = (...l) => out.push(...l), table = (head, body) => say(`| $
 const pick = (lang, arm, key) => rows.filter((r) => r.task.lang === lang && r.arm === arm).map((r) => (typeof key === "function" ? key(r) : r[key])).filter((x) => x != null);
 const release = (a) => (a.repo ? `${a.release}, commit ${a.version.slice(0, 7)}` : a.name === US ? `files ${a.version}` : "-");
 say("# Results", "", open.length ? `**Incomplete: ${rows.length ? judgements.length : 0} of ${tasks.length} tasks. Do not quote these numbers.** Open: ${open.join("; ")}.` : `Editor ${modelName(EDITOR)}, judge ${modelName(judgements[0].judge)}. The method was fixed before the run and is in [README.md](README.md).`, "", ...(outdated() ? [`not-just-x has changed since this run. These numbers belong to the version with the files ${arms.find((a) => a.name === US).version}.`, ""] : []));
-for (const lang of ["en", "id", "zh"].filter((l) => judgements.some((j) => j.task.lang === l))) {
+for (const lang of ["en", "id", "zh", "ja", "ko", "fr"].filter((l) => judgements.some((j) => j.task.lang === l))) {
   const mine = armsFor(lang, arms), n = judgements.filter((j) => j.task.lang === lang).length, by = [...mine].sort((a, b) => mean(pick(lang, a.name, "rank")) - mean(pick(lang, b.name, "rank")));
   const domains = [...new Set(judgements.filter((j) => j.task.lang === lang).map((j) => j.task.domain))];
   say(`## ${NAMES[lang]}`, "", `${n} ${n === 1 ? "task" : "tasks"}, ${mine.length} versions each. Rank 1 is best. ${n < 5 ? "Too few tasks for intervals." : "In brackets: 95% interval over tasks."}`, "");
@@ -74,7 +74,7 @@ for (const lang of ["en", "id", "zh"].filter((l) => judgements.some((j) => j.tas
 say(`## Where ${US} loses`, "");
 const CHECKS = [["mean rank", (r) => r.rank, -1], ...POINTS.map((p) => [{ natural: "natural", clear: "clear", fits: "fits", meaning: "keeps the meaning" }[p], (r) => r[p], 1]), ["listed facts kept", (r) => r.fact.kept, 1], ["statements changed", (r) => r.fact.changed.length, -1], ["statements added", (r) => r.fact.added.length, -1], ["words changed in the human text", (r) => r.moved, -1], ["our slop score", (r) => r.slop, -1], ["style words", (r) => r.style, -1], ["list price", (r) => r.run.cost, -1], ["seconds", (r) => r.run.seconds, -1]];
 let losses = 0;
-for (const lang of ["en", "id", "zh"].filter((l) => judgements.some((j) => j.task.lang === l))) {
+for (const lang of ["en", "id", "zh", "ja", "ko", "fr"].filter((l) => judgements.some((j) => j.task.lang === l))) {
   say(`### ${NAMES[lang]}`, "");
   for (const [name, get, sign] of CHECKS) {
     const better = armsFor(lang, arms).filter((a) => a.name !== US).map((a) => { const d = judgements.filter((j) => j.task.lang === lang).map((j) => { const [us, them] = [US, a.name].map((n) => get(rows.find((r) => r.task === j.task && r.arm === n))); return us == null || them == null ? null : sign * (them - us); }).filter((x) => x != null); return { name: a.name, d: mean(d), sure: (interval(d)?.[0] ?? -1) > 0 }; }).filter((x) => x.d > 1e-9).sort((x, y) => y.d - x.d);

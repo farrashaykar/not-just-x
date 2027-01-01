@@ -132,6 +132,9 @@ const REGISTER_ONLY = /(?:(?:bikin|buat|make|ubah)\s+(?:ini\s+|it\s+|this\s+)?(?
 const CONTEXT_TERMS = {
   hero: ["hero section", "hero copy", "landing page", "halaman landing", "sales page"],
   landing: ["landing page", "halaman landing", "landing page copy", "sales page"],
+  statistic: ["statistical reporting", "statistics section", "research statistics", "statistical analysis", "academic statistics", "statistik penelitian", "analisis statistik", "pelaporan statistik", "p-value", "p value"],
+  statistik: ["statistical reporting", "statistics section", "research statistics", "statistical analysis", "academic statistics", "statistik penelitian", "analisis statistik", "pelaporan statistik", "p-value", "p value"],
+  disclosure: ["ai disclosure", "ai-use disclosure", "ai use disclosure", "funding disclosure", "financial disclosure", "conflict of interest disclosure", "disclosure statement", "disclosure of ai", "pengungkapan ai"],
 };
 
 /**

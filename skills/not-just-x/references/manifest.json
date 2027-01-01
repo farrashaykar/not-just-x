@@ -314,7 +314,7 @@
         },
         "citations-stats": {
           "file": "mediums/academic/citations-stats.md",
-          "when": "citations, p-values, numbers, AI-use disclosure",
+          "when": "citations, p-values, statistical reporting, AI-use or funding disclosure",
           "aliases": [
             "citation",
             "citations",
@@ -323,12 +323,17 @@
             "kutipan",
             "p-value",
             "p value",
-            "statistics",
-            "statistik",
-            "disclosure",
-            "ai disclosure",
             "daftar pustaka",
-            "statistical reporting"
+            "statistical reporting",
+            "statistics section",
+            "research statistics",
+            "statistik penelitian",
+            "analisis statistik",
+            "pelaporan statistik",
+            "ai disclosure",
+            "ai-use disclosure",
+            "funding disclosure",
+            "disclosure statement"
           ]
         }
       }

@@ -49,6 +49,10 @@ A 12-task pilot ran the native Mandarin task set with the plain baseline and `no
 
 The two arms tied on mean rank; the judge placed not-just-x higher in 14 of 36 readings, the same place in 9 and lower in 13 (rank difference 0.0, interval -0.3 to 0.4). not-just-x added fewer statements (0.0 vs 0.4 per text) and changed less of the human clean text (6% vs 13%), while plain scored slightly higher on clarity and cost less. The judge's agreement on reading order was 62% (chance 50%), so differences are within noise at 12 tasks. Pilot edit cost was about US$0.11 and judging about US$0.01; one run per arm, no native review.
 
+## Japanese, Korean and French planning tasks (1 January 2027)
+
+The comparison task set now holds 12 planning tasks for each of six languages (72 files). The Japanese, Korean and French non-clean drafts were written natively on 1 January 2027 as assistant-authored fixtures (`writer: assistant-authored fixture (not a native human draft; pending native review)`), never translated from the English, Indonesian or Mandarin tasks; each clean text comes from Aozora Bunko, Global Voices or French Wikipedia with source, credit and licence in the file. The runner has Japanese, Korean and French prompt branches and the judge/report know those language names, but **no Japanese, Korean or French run, peer arm or native review has been recorded**; these are planning fixtures, not results. The 0.40.0 OpenCode runner isolation fix means future runs use the arm's temporary skill copy rather than a globally installed skill.
+
 ## Full 105-case behaviour run (1 January 2027)
 
 First complete run of the current 105-case suite: one run per case with the skill, no baseline arm, default model as both editor and judge; there is no human judge. Exact model selectors, per-language counts and failed-run names are in tracked [behaviour-105-2027-01-01.json](../evals/results/behaviour-105-2027-01-01.json); skill files version `69e2b50c7732` (at commit `7d73823`). Cost was about US$0.54 across runs; 0 runs broke off.

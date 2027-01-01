@@ -71,11 +71,11 @@ test("the security follow-up covers the ClawHub snapshots and is linked from SEC
   const doc = read("docs/SECURITY-AUDIT.md");
   assert.ok(doc.includes("https://clawhub.ai/farrashaykar/skills/not-just-x/security-audit"));
   assert.match(doc, /false positive/i);
-  for (const part of ["18 findings", "23 findings", "Findings (26)", "Version 1.0.4", "Version 1.0.5", "Version 1.0.6", "French, Japanese and Korean rewrite examples", "Citation-editing example", "Reference-letter example", "Pasted drafts", "Japanese pack flags ordinary polite requests", "feedback", "Destination symlinks checked only after copying", "French rules flag standalone politeness", "Japanese ending rule flags the exact standalone polite request", "Revision workflow requires writing and changing a file", "Generic code-reference aliases", "Never writes outside the skill folder", "syncs only the installed skill folder"]) {
+  for (const part of ["18 findings", "23 findings", "Findings (26)", "Version 1.0.4", "Version 1.0.5", "Version 1.0.6", "Version 1.0.16", "Version 1.0.17", "French, Japanese and Korean rewrite examples", "Citation-editing example", "Reference-letter example", "Pasted drafts", "Japanese pack flags ordinary polite requests", "feedback", "Destination symlinks checked only after copying", "French rules flag standalone politeness", "Japanese ending rule flags the exact standalone polite request", "Revision workflow requires writing and changing a file", "Generic code-reference aliases", "Never writes outside the skill folder", "syncs only the installed skill folder"]) {
     assert.ok(doc.includes(part), `SECURITY-AUDIT missing ${part}`);
   }
   const security = read("SECURITY.md");
   assert.ok(security.includes("docs/SECURITY-AUDIT.md"));
   for (const part of ["allowed-tools", "redirects", "never runs `git`", "hard links", "Pasted drafts", "ordinary single"]) assert.ok(security.includes(part), `SECURITY.md missing ${part}`);
-  assert.ok(read("docs/AUDIT.md").includes("452 tests"));
+  assert.ok(read("docs/AUDIT.md").includes("453 tests"));
 });

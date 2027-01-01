@@ -2,6 +2,19 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.40.0] - 1 January 2027
+
+### Added
+- Twelve native-language planning tasks each for Japanese, Korean and French under `evals/compare/tasks/{ja,ko,fr}/`: eleven assistant-authored fixtures per language (academic abstract and discussion, career cover letter and CV, casual, code README, two content, two product) plus one clean public text per language (Aozora Bunko Japanese, Global Voices Korean, French Wikipedia; source, credit and licence recorded). Written natively, never translated; `writer` marks the non-clean drafts as assistant-authored fixtures pending native review. No native human review, model run or peer arm is claimed.
+- Runner, judge and report support for Japanese, Korean and French: native prompt branches in `evals/compare/run.mjs`, language names in `judge.mjs` and `report.mjs`, and `not-just-x`/`plain` arms across all six languages. `loadTasks` now loads 72 task files; `tests/evals.test.mjs` checks every language count, fact and clean-task provenance.
+- ClawHub 1.0.17 audit checked at 09:50 UTC on 1 January 2027 (18 findings); broad `numbers`, `statistics`, `statistik` and `disclosure` academic-route activation removed from `academic/citations-stats`, specific research-statistics and disclosure phrases added, and `route.mjs` gated those tokens behind context phrases; route tests cover generic and paper requests; rows 39-40 in `docs/SECURITY-AUDIT.md`.
+
+### Changed
+- OpenCode comparison runner isolation fixed: each edit/judge call gets a private temporary home with only a copy of the provider config and imported credentials, HOME/USERPROFILE/XDG paths set, parent session/config overrides removed, `opencode --standalone` used, and the home removed afterwards. `opencodeIsolationEnv` is unit-tested. This stops a globally installed skill with the same name from being loaded during an arm; a one-task smoke check confirmed reads came from the temporary copy.
+- `SKILL.md` default read path trimmed for ordinary edits: read the language file, matching medium core and one sub file; skip `core.md`, `revision.md`, `hardening.md`, `formatting.md`, `cli.md` and scripts unless needed, and use the short section 4/5 checks. `docs/CONTEXT-PROFILE.md` records refreshed sizes and default/light/standard/heavy static reads. A one-task smoke check still read about 124k tokens on an easy English task, so the half-baseline cost target is not claimed.
+- Verification: 453 tests; coverage 93.74% lines / 82.97% branches / 93.42% functions; lint (100 scripts, 24 JSON files, 8,301 data rows, 123 public docs), links, visuals, metadata, checksums and playground parity pass.
+- Still open and not claimed: full isolated model-run token/time measurement from 5L; native review or regeneration of the beta planning fixtures and recorded plain/peer comparison runs from 5C/5M; wider corpora, detectors, coverage aims and real native review. Beta labels stay beta.
+
 ## [0.39.0] - 1 January 2027
 
 ### Added

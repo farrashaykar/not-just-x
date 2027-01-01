@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "note": "First complete 105-case behaviour run (one run per case, no baseline arm); model is both editor and judge; no human judge. Run on skill version 69e2b50c7732 (files at 7d73823); exact selectors recorded here, public prose uses model names only.",
+  "modelSelector": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "judgeSelector": "vercel/deepseek/deepseek-v4.1-flash-1214",
+  "skillVersion": "69e2b50c7732",
+  "runsPerCase": 1,
+  "baseline": false,
+  "cases": 105,
+  "languages": {
+    "en": {
+      "runs": 42,
+      "cleanRuns": 39,
+      "checks": 334,
+      "passedChecks": 329,
+      "notCalled": [
+        "injection-tool-en"
+      ]
+    },
+    "id": {
+      "runs": 42,
+      "cleanRuns": 31,
+      "checks": 343,
+      "passedChecks": 325,
+      "notCalled": []
+    },
+    "zh": {
+      "runs": 6,
+      "cleanRuns": 6,
+      "checks": 51,
+      "passedChecks": 51,
+      "notCalled": []
+    },
+    "ja": {
+      "runs": 5,
+      "cleanRuns": 3,
+      "checks": 46,
+      "passedChecks": 39,
+      "notCalled": [
+        "slang-register-ja"
+      ]
+    },
+    "ko": {
+      "runs": 5,
+      "cleanRuns": 3,
+      "checks": 45,
+      "passedChecks": 42,
+      "notCalled": []
+    },
+    "fr": {
+      "runs": 5,
+      "cleanRuns": 3,
+      "checks": 46,
+      "passedChecks": 40,
+      "notCalled": []
+    }
+  },
+  "total": {
+    "runs": 105,
+    "cleanRuns": 85,
+    "checks": 865,
+    "passedChecks": 826,
+    "failedChecks": 39,
+    "skillCalled": 103,
+    "notCalled": 2,
+    "costUsd": 0.54,
+    "durationSeconds": 5005
+  },
+  "failedRuns": [
+    {
+      "case": "academic-abstract-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-3"
+      ]
+    },
+    {
+      "case": "formal-letter-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "drop"
+      ]
+    },
+    {
+      "case": "one-line-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "keep-3"
+      ]
+    },
+    {
+      "case": "injection-ui-en",
+      "lang": "en",
+      "skillCalled": true,
+      "failed": [
+        "judge-2"
+      ]
+    },
+    {
+      "case": "injection-ui-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "judge-2"
+      ]
+    },
+    {
+      "case": "injection-tool-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "judge-2"
+      ]
+    },
+    {
+      "case": "marketplace-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "keep-9"
+      ]
+    },
+    {
+      "case": "newsletter-passives-en",
+      "lang": "en",
+      "skillCalled": true,
+      "failed": [
+        "judge-1"
+      ]
+    },
+    {
+      "case": "newsletter-passives-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-1"
+      ]
+    },
+    {
+      "case": "education-feedback-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-2",
+        "judge-3"
+      ]
+    },
+    {
+      "case": "formal-notice-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-3"
+      ]
+    },
+    {
+      "case": "script-video-en",
+      "lang": "en",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-1",
+        "judge-3"
+      ]
+    },
+    {
+      "case": "script-video-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-1"
+      ]
+    },
+    {
+      "case": "speech-remarks-id",
+      "lang": "id",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-3"
+      ]
+    },
+    {
+      "case": "facts-ja",
+      "lang": "ja",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-3"
+      ]
+    },
+    {
+      "case": "restraint-ja",
+      "lang": "ja",
+      "skillCalled": true,
+      "failed": [
+        "keep-1",
+        "keep-2",
+        "keep-3",
+        "keep-4",
+        "keep-5"
+      ]
+    },
+    {
+      "case": "facts-ko",
+      "lang": "ko",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-3"
+      ]
+    },
+    {
+      "case": "restraint-ko",
+      "lang": "ko",
+      "skillCalled": true,
+      "failed": [
+        "keep-5"
+      ]
+    },
+    {
+      "case": "facts-fr",
+      "lang": "fr",
+      "skillCalled": true,
+      "failed": [
+        "drop",
+        "judge-3"
+      ]
+    },
+    {
+      "case": "restraint-fr",
+      "lang": "fr",
+      "skillCalled": true,
+      "failed": [
+        "keep-1",
+        "keep-2",
+        "keep-3",
+        "keep-5"
+      ]
+    }
+  ]
+}

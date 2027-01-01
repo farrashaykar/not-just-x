@@ -238,8 +238,8 @@ humanize these three prompts without making them vague
 |---|---|---|---|
 | 単体・ルールテスト | `tests/`、モデルなし | 412 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 振る舞いケース | 105 ケース（英語 42、インドネシア語 42、中国語ベータ 6、日本語・韓国語・フランス語ベータ各 5）。記録済みの実行は以前の 61 ケース版 | OpenCode 既定（0.21.0 ファイル）：英語 25/29・インドネシア語 22/29・中国語ベータ 2/3 のクリーン実行、チェック合格 97% / 96% / 96%。Claude Code（0.19.0 ファイル）：22/29・22/29・3/3、96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
-| ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 3.5/7（7 中 1 位）・インドネシア語 4.3/9（9 中 3 位）、記載事実の保持 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| 振る舞いケース | 105 ケース（英語 42、インドネシア語 42、中国語ベータ 6、日本語・韓国語・フランス語ベータ各 5）。2027 年 1 月 1 日の実行は 105 ケースすべてをカバー（1 ケース 1 回、ベースラインなし）。以前の 61 ケース実行は履歴 | OpenCode 既定モデル（編集者と審査が同じ）：クリーン実行 85/105（英語 39/42、インドネシア語 31/42、中国語ベータ 6/6、フランス語・日本語・韓国語 各 3/5）、チェック合格 826/865（95.5%）。スキル未開始 2 件（`injection-tool-en`、`slang-register-ja`）。以前の 61 ケース行は履歴 | [docs/MODELS.md](docs/MODELS.md) |
+| ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回、加えて中国語 12 タスクのパイロット（plain 対 not-just-x） | `not-just-x` の平均順位 英語 3.5/7（7 中 1 位）・インドネシア語 4.3/9（9 中 3 位）、記載事実の保持 100% / 100%。中国語パイロットは平均順位 1.5 で並び、記載事実の保持は両 arm とも 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md); [RESULTS-ZH.md](evals/compare/RESULTS-ZH.md) |
 | 検出ツールのベンチマーク | オープン検出ツール 9、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。12 月 30 日の 96 テキスト再実行: desklib 編集前 50.0% → 編集後 8.3%、tropa-mini 91.7% → 58.3%、greyscope 91.7% → 91.7%、vanguard 100.0% → 41.7%（各 12 ペア） | [evals/detectors/README.md](evals/detectors/README.md) |
 | モデルとハーネスのマトリクス | Claude Code、OpenCode、7 モデル | モデル別のトリガーと振る舞いの結果 | [docs/MODELS.md](docs/MODELS.md) |
 | ルーティングと分類器の実験 | BM25 ルーター、TF-IDF 分類器 | ルーターは任意ヘルパーとして採用、分類器は交絡監査の後で不採用 | [experiments/README.md](experiments/README.md) |

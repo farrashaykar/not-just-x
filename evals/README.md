@@ -9,12 +9,12 @@ have full paired coverage, including paired alt-text, image-prompt, slide-deck, 
 | Does each rule fire where it should, and stay silent where it should? | `tests/`, runs on every push | code |
 | How often does a rule fire on people, and how often on machines? | `tools/measure.mjs`, results in [docs/evidence.md](../docs/evidence.md) | code |
 | Does the skill start when it should, and stay out when it should not? 10 prompts each | `cases/trigger.mjs` | code |
-| Does it follow the task, keep facts and hedges, match a voice, leave good text alone, cope with hard input? 105 cases (42 English, 42 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); recorded matrix runs cover the earlier 61-case version | `cases/behaviour.mjs` | code and a model |
+| Does it follow the task, keep facts and hedges, match a voice, leave good text alone, cope with hard input? 105 cases (42 English, 42 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); full 105-case run recorded 1 January 2027 (one run per case, no baseline) | `cases/behaviour.mjs` | code and a model |
 | Do the scripts run on real files in Claude Code? | `scripts.mjs` | code |
 | Is the result better than no skill, and than seven other skills? | [compare/](compare/README.md) | a model that does not know who wrote what |
 | How do texts score on AI detectors, before and after? | [detectors/](detectors/README.md) | seven open detectors |
 
-The trigger and behaviour results for each model tested so far are in [docs/MODELS.md](../docs/MODELS.md). The recorded matrix rows still cover the earlier 61-case suite; the refresh for the current 105 cases is tracked as T12 and was blocked on model budget and runner access on 1 January 2027. On 1 January 2027 a targeted partial probe ran the 20-prompt trigger suite and a 12-case behaviour subset on free routes plus a two-case GLM-5.3 sanity subset; exact selectors and failures are in [model-probes-2027-01-01.json](results/model-probes-2027-01-01.json) and summarized in [docs/MODELS.md](../docs/MODELS.md). Do not quote pass rates for the newer cases until the full run is recorded.
+The trigger and behaviour results for each model tested so far are in [docs/MODELS.md](../docs/MODELS.md). The first complete 105-case behaviour run (1 January 2027, one run per case, no baseline, default model as editor and judge) recorded 85/105 clean runs and 826/865 checks (95.5%) with 2 runs not calling the skill; exact selectors and summary are in [behaviour-105-2027-01-01.json](results/behaviour-105-2027-01-01.json). On the same day a targeted partial probe also ran the 20-prompt trigger suite and a 12-case behaviour subset on free routes plus a two-case GLM-5.3 sanity subset; exact selectors and failures are in [model-probes-2027-01-01.json](results/model-probes-2027-01-01.json). Earlier 61-case matrix rows remain historical.
 
 ## Run it
 

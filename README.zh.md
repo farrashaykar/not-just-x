@@ -238,8 +238,8 @@ humanize these three prompts without making them vague
 |---|---|---|---|
 | 单元与规则测试 | `tests/`，不调用模型 | 412 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 105 个用例（英文 42，印尼文 42，中文 beta 6，日文、韩文、法文 beta 各 5）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
-| 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| 行为用例 | 105 个用例（英文 42，印尼文 42，中文 beta 6，日文、韩文、法文 beta 各 5）；2027 年 1 月 1 日运行覆盖全部 105 个用例（每个用例一次运行，无基线）；此前的 61 用例运行属于历史 | OpenCode 默认模型（编辑与评审同一模型）：85/105 干净运行（英文 39/42、印尼文 31/42、中文 beta 6/6、法文、日文、韩文各 3/5）；检查通过 826/865（95.5%）；2 次运行未调用技能（`injection-tool-en`、`slang-register-ja`）；此前 61 用例行为历史记录 | [docs/MODELS.md](docs/MODELS.md) |
+| 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮；另有 12 个任务的普通话试点（plain 对比 not-just-x） | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100%。普通话试点平均排名并列 1.5，两组列出事实保留率均为 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md); [RESULTS-ZH.md](evals/compare/RESULTS-ZH.md) |
 | 检测工具基准 | 9 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；12 月 30 日 96 篇重跑：desklib 修改前 50.0% 到 8.3%，tropa-mini 91.7% 到 58.3%，greyscope 91.7% 到 91.7%，vanguard 100.0% 到 41.7%（各 12 对） | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
 | 路由与分类器实验 | BM25 路由、TF-IDF 分类器 | 路由已作为可选辅助工具采用；分类器因混杂审计被否定 | [experiments/README.md](experiments/README.md) |

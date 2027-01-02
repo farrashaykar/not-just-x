@@ -102,6 +102,15 @@ test("generic everyday aliases are not router triggers", () => {
     assert.notEqual(r.chosen?.sub, "product/landing", q);
     assert.ok(r.tokens.every((t) => t !== "hero" && t !== "landing"), q);
   }
+  for (const q of ["an explanation of photosynthesis", "give me an explanation of this error", "what is a plain explanation of inflation"]) {
+    const r = route(q);
+    assert.notEqual(r.chosen?.sub, "education/rubric-lesson", q);
+    assert.ok(!r.tokens.includes("explanation"), q);
+  }
+  for (const q of ["write a lesson explanation about photosynthesis for my class", "buat penjelasan pelajaran tentang fotosintesis untuk siswa"]) {
+    const r = route(q);
+    assert.equal(r.chosen?.sub, "education/rubric-lesson", q);
+  }
   for (const q of ["write a landing page for a bike shop", "hero section copy for this page", "rapihin halaman landing produk ini"]) {
     const r = route(q);
     assert.equal(r.chosen?.sub, "product/landing", q);

@@ -16,7 +16,7 @@ body:
     id: version
     attributes:
       label: Version or commit
-      placeholder: "0.40.0 or commit hash"
+      placeholder: "0.40.1 or commit hash"
   - type: dropdown
     id: medium
     attributes:

@@ -8,7 +8,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="ライセンス: Apache-2.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 以上"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
-  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
+  <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20ready%20%7C%20beta%3A%20ZH%20JA%20KO%20FR-7c3aed.svg" alt="English and Indonesian ready; beta Chinese, Japanese, Korean and French"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -16,7 +16,7 @@
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="npm バージョン"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm downloads"></a>
   <a href="https://github.com/adramelech-labs/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/adramelech-labs/not-just-x?label=stars&color=0f172a" alt="GitHub スター"></a>
-  <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><img src="https://upstar.dev/badge/adramelech-labs/not-just-x.svg" alt="Upstar: weekly rank in Claude Code"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
 </p>
 
@@ -24,8 +24,8 @@
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
   <a href="https://skills.sh/adramelech-labs/not-just-x"><img src="https://skills.sh/b/adramelech-labs/not-just-x" alt="skills.sh installs" height="20"></a>
-  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?size=s&style=flat" alt="Trendoday: Rising で最高 #3、2026年12月28日"></a>
-  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: スキャン A"></a>
+  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?v=rank-history-4" alt="Trendoday: Rising で最高 #3、2026年12月28日"></a>
+  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badge/gh-adramelech-labs-not-just-x.svg" alt="Skills Depository: スキャン結果"></a>
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 31, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@
 
 | 指標 | 結果 |
 |---|---|
-| テストと規模 | 453 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。11 ドメイン、46 サブメディア、197 ルール（英語・インドネシア語・中国語、日本語・韓国語・フランス語はベータ） |
+| テストと規模 | 454 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。11 ドメイン、46 サブメディア、197 ルール（英語・インドネシア語・中国語、日本語・韓国語・フランス語はベータ） |
 | 事実と意味 | 公式比較で、英語とインドネシア語の記載事実を 100% 保持。両言語とも 1 テキストあたり追加文は 0.0、変更文は 0.1。単位、時間窓、残った `[fill in: ...]` の空欄も検査 |
 | ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.806、中国語 0.614（ベータコーパス：HC3、Wikipedia、Wikinews、生成テキスト） |
 | トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。2027 年 1 月 1 日の 105 ケース実行（OpenCode 既定モデル、編集者と判定者が同じ、ベースラインなし）は 85/105 クリーン実行、826/865 チェック（95.5%） |
@@ -239,7 +239,7 @@ humanize these three prompts without making them vague
 
 | 評価 | 範囲 | 最新結果 | 詳細 |
 |---|---|---|---|
-| 単体・ルールテスト | `tests/`、モデルなし | 453 テスト合格 | `npm test` |
+| 単体・ルールテスト | `tests/`、モデルなし | 454 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 振る舞いケース | 105 ケース（英語 42、インドネシア語 42、中国語ベータ 6、日本語・韓国語・フランス語ベータ各 5）。2027 年 1 月 1 日の実行は 105 ケースすべてをカバー（1 ケース 1 回、ベースラインなし）。以前の 61 ケース実行は履歴 | OpenCode 既定モデル（編集者と審査が同じ）：クリーン実行 85/105（英語 39/42、インドネシア語 31/42、中国語ベータ 6/6、フランス語・日本語・韓国語 各 3/5）、チェック合格 826/865（95.5%）。スキル未開始 2 件（`injection-tool-en`、`slang-register-ja`）。以前の 61 ケース行は履歴 | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回、加えて中国語 12 タスクのパイロット（plain 対 not-just-x） | `not-just-x` の平均順位 英語 3.5/7（7 中 1 位）・インドネシア語 4.3/9（9 中 3 位）、記載事実の保持 100% / 100%。中国語パイロットは平均順位 1.5 で並び、記載事実の保持は両 arm とも 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md); [RESULTS-ZH.md](evals/compare/RESULTS-ZH.md) |
@@ -294,7 +294,7 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 
 `data/texts/` で共有できるテキストは、英語が人間 1,994 本と機械 1,592 本、インドネシア語が人間 2,777 本と機械 232 本、中国語が人間 420 本と機械 311 本、日本語が人間 200 本と機械 129 本、韓国語が人間 200 本と機械 122 本、フランス語が人間 200 本と機械 124 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、Jakarta Lisan の話し言葉 40 本、インドネシア語の学術要旨 108 本、インドネシア語の技術文書 278 本、Hoppscotch のインドネシア語 UI 文言 100 本、Jitsi Meet のインドネシア語 UI 文言 100 本、Zulip のインドネシア語 UI 文言 100 本、Medusa のインドネシア語 UI 文言 100 本、Strapi のインドネシア語 UI 文言 100 本、英語の Kubernetes 文書 157 本、Hoppscotch の英語 UI 文言 100 本、Jitsi Meet の英語 UI 文言 100 本、Zulip の英語 UI 文言 100 本、Medusa の英語 UI 文言 100 本、Strapi の英語 UI 文言 100 本、Dolly のプロンプト 180 本、中国語 HC3 の回答 440 本、中国語の Wikipedia 記事 100 本、Wikinews 記事 100 本と生成テキスト 91 本、日本語・韓国語・フランス語のベータ各言語の Wikipedia 記事 100 本、Global Voices のジャーナリズム記事 100 本（韓国語・フランス語）または青空文庫の文学作品 100 本（日本語）、生成テキスト 122〜129 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 197 個で、共有 19、英語 44、インドネシア語 35、中国語 39、日本語・韓国語・フランス語のベータが各 20 です。中国語はまだベータで、17 本の集中的な下書きと 3 本のカジュアル下書きでテストし、420 本の人間テキストと 311 本の機械テキスト（`hc3-zh`、`wiki-zh`、`news-zh`、`generated-zh`：HC3 の回答、Wikipedia 記事 100 本、Wikinews 記事 100 本、生成テキスト 91 本）で計測しています。保持テキストの AUC は 0.614 で、ルール一覧も成長中です。日本語・韓国語・フランス語もベータで、それぞれ人間の Wikipedia 記事 100 本に、非 Wikipedia の人間テキスト 100 本（韓国語・フランス語は Global Voices のジャーナリズム、日本語は青空文庫の文学）と生成テキスト 122〜129 本を加えて計測し、保持テキストの AUC は 0.538、0.569、0.568 です。モデルは複数、プロンプト集合は 3 つで、ネイティブレビューはまだありません。リファレンスは共通 core、言語ファイル、タイポグラフィ指針、11 ドメインと 46 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.806、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 453 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。言語の準備状況: [docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md)。コード品質の基準: [docs/CODE-QUALITY.md](docs/CODE-QUALITY.md)。
+ルールは 197 個で、共有 19、英語 44、インドネシア語 35、中国語 39、日本語・韓国語・フランス語のベータが各 20 です。中国語はまだベータで、17 本の集中的な下書きと 3 本のカジュアル下書きでテストし、420 本の人間テキストと 311 本の機械テキスト（`hc3-zh`、`wiki-zh`、`news-zh`、`generated-zh`：HC3 の回答、Wikipedia 記事 100 本、Wikinews 記事 100 本、生成テキスト 91 本）で計測しています。保持テキストの AUC は 0.614 で、ルール一覧も成長中です。日本語・韓国語・フランス語もベータで、それぞれ人間の Wikipedia 記事 100 本に、非 Wikipedia の人間テキスト 100 本（韓国語・フランス語は Global Voices のジャーナリズム、日本語は青空文庫の文学）と生成テキスト 122〜129 本を加えて計測し、保持テキストの AUC は 0.538、0.569、0.568 です。モデルは複数、プロンプト集合は 3 つで、ネイティブレビューはまだありません。リファレンスは共通 core、言語ファイル、タイポグラフィ指針、11 ドメインと 46 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.806、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 454 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。言語の準備状況: [docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md)。コード品質の基準: [docs/CODE-QUALITY.md](docs/CODE-QUALITY.md)。
 
 ## ロードマップ
 

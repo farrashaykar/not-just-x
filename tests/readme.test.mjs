@@ -19,13 +19,40 @@ test("every README medium table lists every core and sub-medium from the manifes
     assert.ok(!text.includes("<details"), `${f}: <details> hides important sections; keep them visible`);
   }
 });
+test("README badges use current live endpoints and every internal badge anchor matches its localized heading", () => {
+  const anchors = {
+    "README.md": "#what-it-handles",
+    "README.id.md": "#yang-ditangani",
+    "README.ms.md": "#apa-yang-ditangani",
+    "README.es.md": "#qué-cubre",
+    "README.ja.md": "#対応メディア",
+    "README.zh.md": "#适用媒介",
+  };
+  const current = [
+    "https://img.shields.io/badge/languages-EN%20%7C%20ID%20ready%20%7C%20beta%3A%20ZH%20JA%20KO%20FR-7c3aed.svg",
+    "https://upstar.dev/badge/adramelech-labs/not-just-x.svg",
+    "https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg",
+    "https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?v=rank-history-4",
+    "https://skillsdepository.com/badge/gh-adramelech-labs-not-just-x.svg",
+  ];
+  const stale = ["Upstar-%235%20Agent%20skills%20this%20week", "skillsdepository.com/badges/scan-a.svg", "size=s&style=flat", "December 28, 2026"];
+  const slug = (heading) => heading.trim().toLowerCase().replace(/`/g, "").replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s+/g, "-");
+  for (const f of readmes) {
+    const text = readFileSync(join(ROOT, f), "utf8");
+    for (const url of current) assert.ok(text.includes(url), `${f}: missing current badge ${url}`);
+    for (const part of stale) assert.ok(!text.includes(part), `${f}: stale badge text ${part}`);
+    assert.ok(text.includes(`<a href="${anchors[f]}"><img src="https://img.shields.io/badge/languages-`), `${f}: language badge anchor`);
+    const headings = new Set([...text.matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => slug(m[1])));
+    for (const [, href] of text.matchAll(/<a href="#([^"]+)"/g)) assert.ok(headings.has(decodeURIComponent(href)), `${f}: broken anchor #${href}`);
+  }
+});
 test("every README keeps the evaluation overview with current test count and links", () => {
   const tests = readFileSync(join(ROOT, "tests/references.test.mjs"), "utf8").length; // read to ensure exists
   assert.ok(tests > 0);
   for (const f of readmes) {
     const text = readFileSync(join(ROOT, f), "utf8");
     for (const link of ["docs/MODELS.md", "evals/compare/RESULTS.md", "evals/detectors/README.md", "experiments/README.md", "docs/ACTION.md", "docs/MCP.md"]) assert.ok(text.includes(link), `${f}: missing ${link}`);
-    assert.match(text, /453/);
+    assert.match(text, /454/);
   }
 });
 test("every README links the docs and project links page beside the playground", () => {

@@ -8,7 +8,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Licencia: Apache-2.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 o superior"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
-  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
+  <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20ready%20%7C%20beta%3A%20ZH%20JA%20KO%20FR-7c3aed.svg" alt="English and Indonesian ready; beta Chinese, Japanese, Korean and French"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -16,7 +16,7 @@
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="Versión npm"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm downloads"></a>
   <a href="https://github.com/adramelech-labs/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/adramelech-labs/not-just-x?label=stars&color=0f172a" alt="Estrellas en GitHub"></a>
-  <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><img src="https://upstar.dev/badge/adramelech-labs/not-just-x.svg" alt="Upstar: weekly rank in Claude Code"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
 </p>
 
@@ -24,8 +24,8 @@
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
   <a href="https://skills.sh/adramelech-labs/not-just-x"><img src="https://skills.sh/b/adramelech-labs/not-just-x" alt="skills.sh installs" height="20"></a>
-  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?size=s&style=flat" alt="Trendoday: mejor puesto #3 en Rising, 28 dic 2026"></a>
-  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: análisis A"></a>
+  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?v=rank-history-4" alt="Trendoday: mejor puesto #3 en Rising, 28 dic 2026"></a>
+  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badge/gh-adramelech-labs-not-just-x.svg" alt="Skills Depository: resultado del análisis"></a>
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 31, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 453 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 46 submedios y 197 reglas para inglés, indonesio, mandarín y packs beta de japonés, coreano y francés |
+| Pruebas y tamaño | 454 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 46 submedios y 197 reglas para inglés, indonesio, mandarín y packs beta de japonés, coreano y francés |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 100% en indonesio en la comparación oficial; 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas por texto en ambos idiomas; también se comprueban unidades, ventanas de tiempo y huecos `[fill in: ...]` sobrantes |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio, 0.806 en inglés y 0.614 en mandarín (corpus beta: HC3, Wikipedia, Wikinews y textos generados) |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; la ejecución del 1 de enero de 2027 de 105 casos en el modelo predeterminado de OpenCode (mismo editor y juez, sin baseline) tuvo 85/105 ejecuciones limpias y 826/865 comprobaciones (95.5%) |
@@ -239,7 +239,7 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 453 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 454 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Casos de comportamiento | 105 casos (42 inglés, 42 indonesio, 6 chino beta y 5 de cada pack beta de japonés, coreano y francés); la ejecución del 1 de enero de 2027 cubre los 105 casos (una ejecución por caso, sin baseline); las ejecuciones anteriores de 61 casos son históricas | Modelo predeterminado de OpenCode (mismo editor y juez): 85/105 ejecuciones limpias (39/42 inglés, 31/42 indonesio, 6/6 chino beta, 3/5 en francés, japonés y coreano); 826/865 comprobaciones (95,5%); 2 ejecuciones no llamaron a la skill (`injection-tool-en`, `slang-register-ja`); las filas anteriores de 61 casos son históricas | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez; más un piloto mandarín de 12 tareas (plain vs not-just-x) | puesto medio de `not-just-x` 3.5/7 inglés (primero de 7) y 4.3/9 indonesio (tercero de 9); hechos listados conservados 100% / 100%. El piloto mandarín empató en puesto medio 1.5 con hechos listados conservados 100% en ambos brazos | [evals/compare/RESULTS.md](evals/compare/RESULTS.md); [RESULTS-ZH.md](evals/compare/RESULTS-ZH.md) |
@@ -294,7 +294,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,994 textos humanos y 1,592 de máquina en inglés, 2,777 humanos y 232 de máquina en indonesio, 420 humanos y 311 de máquina en mandarín, y 200 humanos cada uno para japonés, coreano y francés con 129, 122 y 124 textos de máquina respectivamente: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya, 40 narraciones habladas de Jakarta Lisan, 108 resúmenes académicos en indonesio, 278 documentos técnicos en indonesio, 100 textos de UI de Hoppscotch en indonesio, 100 textos de UI de Jitsi Meet en indonesio, 100 textos de UI de Zulip en indonesio, 100 textos de UI de Medusa en indonesio, 100 textos de UI de Strapi en indonesio, 157 documentos de Kubernetes en inglés, 100 textos de UI de Hoppscotch en inglés, 100 textos de UI de Jitsi Meet en inglés, 100 textos de UI de Zulip en inglés, 100 textos de UI de Medusa en inglés, 100 textos de UI de Strapi en inglés, 180 prompts de Dolly, 440 respuestas de HC3 en mandarín, 100 artículos de Wikipedia, 100 artículos de Wikinews y 91 textos generados para mandarín, 100 artículos de Wikipedia, 100 artículos de periodismo de Global Voices para coreano y francés, 100 textos de literatura de Aozora Bunko para japonés y 122 a 129 textos generados, y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 197: 19 compartidas, 44 de inglés, 35 de indonesio, 39 de chino mandarín y 20 para cada pack beta de japonés, coreano y francés. El mandarín sigue en beta: sus reglas se prueban en 17 borradores enfocados y 3 casuales, y se miden con 420 textos humanos y 311 de máquina (`hc3-zh`, `wiki-zh`, `news-zh` y `generated-zh`: respuestas HC3, 100 artículos de Wikipedia, 100 artículos de Wikinews y 91 textos generados), con una AUC reservada de 0.614; la lista sigue evolucionando. El japonés, el coreano y el francés también siguen en beta: cada uno se mide con 100 artículos humanos de Wikipedia más 100 textos humanos no wiki (periodismo de Global Voices para coreano y francés, literatura de Aozora Bunko para japonés) y 122 a 129 textos generados, con AUC reservada de 0.538, 0.569 y 0.568; hay m?s de un modelo y tres conjuntos de prompts, y aún no hay revisión nativa. Las referencias son un core universal, archivos de idioma, guía de tipografía y 11 dominios con 46 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.806 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 453 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub. Lista de preparación de idiomas: [docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md). Estándares de calidad de código: [docs/CODE-QUALITY.md](docs/CODE-QUALITY.md).
+Las reglas son 197: 19 compartidas, 44 de inglés, 35 de indonesio, 39 de chino mandarín y 20 para cada pack beta de japonés, coreano y francés. El mandarín sigue en beta: sus reglas se prueban en 17 borradores enfocados y 3 casuales, y se miden con 420 textos humanos y 311 de máquina (`hc3-zh`, `wiki-zh`, `news-zh` y `generated-zh`: respuestas HC3, 100 artículos de Wikipedia, 100 artículos de Wikinews y 91 textos generados), con una AUC reservada de 0.614; la lista sigue evolucionando. El japonés, el coreano y el francés también siguen en beta: cada uno se mide con 100 artículos humanos de Wikipedia más 100 textos humanos no wiki (periodismo de Global Voices para coreano y francés, literatura de Aozora Bunko para japonés) y 122 a 129 textos generados, con AUC reservada de 0.538, 0.569 y 0.568; hay m?s de un modelo y tres conjuntos de prompts, y aún no hay revisión nativa. Las referencias son un core universal, archivos de idioma, guía de tipografía y 11 dominios con 46 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.806 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 454 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub. Lista de preparación de idiomas: [docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md). Estándares de calidad de código: [docs/CODE-QUALITY.md](docs/CODE-QUALITY.md).
 
 ## Hoja de ruta
 

@@ -5,8 +5,8 @@ This is a static size snapshot, not a tokenizer measurement. It explains why the
 ## Static inventory
 
 - `skills/not-just-x/SKILL.md`: 199 lines, 25,544 bytes (about 6,391 estimated tokens).
-- `references/`: 73 Markdown and JSON files, 351,911 bytes, 4,376 lines in total.
-- `references/manifest.json`: 821 lines, 23,189 bytes (about 5,797 estimated tokens); it is shipped for `route.mjs`, not read whole by a careful editor.
+- `references/`: 73 Markdown and JSON files, 352,031 bytes, 4,379 lines in total.
+- `references/manifest.json`: 824 lines, 23,309 bytes (about 5,827 estimated tokens); it is shipped for `route.mjs`, not read whole by a careful editor.
 - Largest single references: `references/core.md` 55 lines (11,409 bytes), `references/language/indonesian.md` 114 lines (9,218 bytes), `references/hardening.md` 79 lines (9,937 bytes), `references/formatting.md` 66 lines (8,056 bytes), `references/localisation.md` 83 lines (8,188 bytes), `references/language/english.md` 98 lines (8,119 bytes).
 
 ## Typical read path (one language, one medium)

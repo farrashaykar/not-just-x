@@ -2,10 +2,21 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.40.1] - 2 January 2027
 
 ### Changed
 - Repository licence updated from MIT to Apache-2.0 for new releases; releases up to v0.40.0 remain available under the MIT licence. Added `NOTICE` and the Developer Certificate of Origin 1.1 (`DCO.txt`); new commits require a `Signed-off-by` line (`git commit -s`) and a DCO workflow checks pull requests. Third-party texts in `data/` and credits in `CREDITS.md` keep their own licences and attribution.
+
+### Fixed
+- README badge audit across all six languages: the five translated READMEs now link the language badge to their own localized medium heading instead of the English `#what-it-handles` anchor. The languages badge now reads `EN | ID ready | beta: ZH JA KO FR` instead of marking only French as beta.
+- Replaced the stale static Upstar `#5 Agent skills this week` shields badge with the live Upstar weekly-rank badge, updated the Upstar Riser Of The Day alt date to December 31, 2026, switched Trendoday to its versioned official embed URL and Skills Depository to its live grade badge. All current badge endpoints returned HTTP 200 on 2 January 2027.
+- Added `tests/readme.test.mjs` badge coverage for live endpoints, stale badge fragments, localized language-badge anchors and every internal README anchor.
+
+### Security
+- ClawHub 1.0.18 audit checked at 10:43 UTC on 1 January 2027 (19 findings); removed the unqualified `explanations` education-route activation from `education/rubric-lesson`, added lesson/classroom explanation phrases and gated the token in `route.mjs`; route tests cover ordinary explanation requests and classroom requests; rows 41-42 in `docs/SECURITY-AUDIT.md`.
+
+### Verification
+- 454 tests; coverage 93.74% lines / 82.93% branches / 93.42% functions; lint (100 scripts, 24 JSON files, 8,301 data rows, 123 public docs), links, visuals, metadata, checksums and playground parity pass.
 
 ## [0.40.0] - 1 January 2027
 

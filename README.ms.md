@@ -8,7 +8,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Lesen: Apache-2.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baharu"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
-  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
+  <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20ready%20%7C%20beta%3A%20ZH%20JA%20KO%20FR-7c3aed.svg" alt="English and Indonesian ready; beta Chinese, Japanese, Korean and French"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
 </p>
 
@@ -16,7 +16,7 @@
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="Versi npm"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm downloads"></a>
   <a href="https://github.com/adramelech-labs/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/adramelech-labs/not-just-x?label=stars&color=0f172a" alt="Bintang GitHub"></a>
-  <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><img src="https://upstar.dev/badge/adramelech-labs/not-just-x.svg" alt="Upstar: weekly rank in Claude Code"></a>
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
 </p>
 
@@ -24,8 +24,8 @@
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
   <a href="https://skills.sh/adramelech-labs/not-just-x"><img src="https://skills.sh/b/adramelech-labs/not-just-x" alt="skills.sh installs" height="20"></a>
-  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?size=s&style=flat" alt="Trendoday: kedudukan terbaik #3 di Rising, 28 Dis 2026"></a>
-  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: imbasan A"></a>
+  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?v=rank-history-4" alt="Trendoday: kedudukan terbaik #3 di Rising, 28 Dis 2026"></a>
+  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badge/gh-adramelech-labs-not-just-x.svg" alt="Skills Depository: hasil imbasan"></a>
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 31, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@ Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's
 
 | Isyarat | Hasil |
 |---|---|
-| Ujian dan saiz | 453 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 46 sub-medium dan 197 peraturan untuk Inggeris, Indonesia, Mandarin serta beta Jepun, Korea dan Perancis |
+| Ujian dan saiz | 454 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 46 sub-medium dan 197 peraturan untuk Inggeris, Indonesia, Mandarin serta beta Jepun, Korea dan Perancis |
 | Fakta dan makna | 100% fakta tersenarai dikekalkan dalam bahasa Inggeris dan 100% dalam bahasa Indonesia pada perbandingan rasmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks dalam kedua-dua bahasa; unit, tetingkap masa dan jurang `[isi: ...]` yang tertinggal juga diperiksa |
 | Skor peraturan | AUC held-out 0.920 dalam bahasa Indonesia, 0.806 dalam bahasa Inggeris dan 0.614 dalam bahasa Mandarin (korpus beta: HC3, Wikipedia, Wikinews dan teks dijana) |
 | Pencetus dan tingkah laku | 20/20 prompt pencetus pada Claude Code dan model lalai OpenCode; larian 105 kes 1 Januari 2027 pada model lalai OpenCode (editor dan hakim sama, tiada baseline) mendapat 85/105 larian bersih dan 826/865 semakan (95.5%) |
@@ -239,7 +239,7 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 
 | Penilaian | Skop | Keputusan terkini | Butiran |
 |---|---|---|---|
-| Ujian unit dan peraturan | `tests/`, tanpa model | 453 ujian lulus | `npm test` |
+| Ujian unit dan peraturan | `tests/`, tanpa model | 454 ujian lulus | `npm test` |
 | Kes pencetus | 20 prompt (10 harus bermula, 10 harus senyap) | Claude Code 20/20, OpenCode lalai 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kes tingkah laku | 105 kes (42 Inggeris, 42 Indonesia, 6 Mandarin beta, masing-masing 5 beta Jepun, Korea dan Perancis); larian 1 Januari 2027 meliputi kesemua 105 kes (satu larian setiap kes, tiada baseline); larian 61 kes terdahulu adalah sejarah | Model lalai OpenCode (editor dan hakim sama): 85/105 larian bersih (39/42 Inggeris, 31/42 Indonesia, 6/6 Mandarin beta, 3/5 setiap satu Perancis, Jepun dan Korea); 826/865 semakan (95.5%); 2 larian tidak memanggil skill (`injection-tool-en`, `slang-register-ja`); baris 61 kes terdahulu adalah sejarah | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan rakan | 24 tugasan held-out, 7 arm Inggeris dan 9 arm Indonesia, 3 bacaan hakim; plus juruterbang Mandarin 12 tugasan (plain vs not-just-x) | mean rank `not-just-x` 3.5/7 Inggeris (pertama daripada 7) dan 4.3/9 Indonesia (ketiga daripada 9); fakta tersenarai 100% / 100%. Juruterbang Mandarin seri mean rank 1.5 dengan fakta tersenarai 100% dalam kedua-dua arm | [evals/compare/RESULTS.md](evals/compare/RESULTS.md); [RESULTS-ZH.md](evals/compare/RESULTS-ZH.md) |
@@ -294,7 +294,7 @@ Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode
 
 Teks yang boleh dikongsi di `data/texts/` mengandungi 1,994 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, 2,777 teks manusia dan 232 teks mesin dalam bahasa Indonesia, 420 teks manusia dan 311 teks mesin dalam bahasa Mandarin, serta 200 teks manusia setiap satu untuk Jepun, Korea dan Perancis dengan 129 teks mesin Jepun, 122 Korea dan 124 Perancis: kewartawanan manusia, Wikipedia, blog, perbincangan Wikipedia 2022 hingga 2026, ulasan IndoNLU yang dikurasi, 29 transkrip spoken Karya, 40 naratif lisan Jakarta Lisan, 108 abstrak akademik Indonesia, 278 dokumen teknikal Indonesia, 100 string UI Hoppscotch Indonesia, 100 string UI Jitsi Meet Indonesia, 100 string UI Zulip Indonesia, 100 string UI Medusa Indonesia, 100 string UI Strapi Indonesia, 157 dokumen Kubernetes Inggeris, 100 string UI Hoppscotch Inggeris, 100 string UI Jitsi Meet Inggeris, 100 string UI Zulip Inggeris, 100 string UI Medusa Inggeris, 100 string UI Strapi Inggeris, 180 prompt Dolly, 440 jawapan Mandarin HC3, 100 artikel Wikipedia, 100 artikel Wikinews dan 91 teks dijana untuk Mandarin, 100 artikel Wikipedia, 100 artikel kewartawanan Global Voices untuk Korea dan Perancis, 100 teks sastera Aozora Bunko untuk Jepun dan 129 teks Jepun, 122 Korea dan 124 Perancis dijana, dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 197: 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia, 39 bahasa Mandarin dan 20 setiap satu untuk beta Jepun, Korea dan Perancis. Mandarin masih beta: peraturannya diuji pada 17 draf fokus dan 3 draf santai serta diukur pada 420 teks manusia dan 311 teks mesin (`hc3-zh`, `wiki-zh`, `news-zh`, dan `generated-zh`: jawapan HC3, 100 artikel Wikipedia, 100 artikel Wikinews dan 91 teks dijana), dengan AUC held-out 0.614; senarainya masih berkembang. Jepun, Korea dan Perancis juga masih beta: setiap satu diukur pada 100 artikel Wikipedia manusia tambah 100 baris manusia bukan Wikipedia (kewartawanan Global Voices untuk Korea dan Perancis, sastera Aozora Bunko untuk Jepun) dan 122 hingga 129 teks dijana, dengan AUC held-out 0.538, 0.569 dan 0.568; lebih daripada satu model dan tiga set prompt, dan belum ada semakan penutur asli. Rujukannya ialah core universal, fail bahasa, panduan tipografi dan 11 domain dengan 46 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.806 dalam bahasa Inggeris dan 0.920 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 453 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih. Senarai kesediaan bahasa: [docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md). Standard kualiti kod: [docs/CODE-QUALITY.md](docs/CODE-QUALITY.md).
+Bilangan peraturannya 197: 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia, 39 bahasa Mandarin dan 20 setiap satu untuk beta Jepun, Korea dan Perancis. Mandarin masih beta: peraturannya diuji pada 17 draf fokus dan 3 draf santai serta diukur pada 420 teks manusia dan 311 teks mesin (`hc3-zh`, `wiki-zh`, `news-zh`, dan `generated-zh`: jawapan HC3, 100 artikel Wikipedia, 100 artikel Wikinews dan 91 teks dijana), dengan AUC held-out 0.614; senarainya masih berkembang. Jepun, Korea dan Perancis juga masih beta: setiap satu diukur pada 100 artikel Wikipedia manusia tambah 100 baris manusia bukan Wikipedia (kewartawanan Global Voices untuk Korea dan Perancis, sastera Aozora Bunko untuk Jepun) dan 122 hingga 129 teks dijana, dengan AUC held-out 0.538, 0.569 dan 0.568; lebih daripada satu model dan tiga set prompt, dan belum ada semakan penutur asli. Rujukannya ialah core universal, fail bahasa, panduan tipografi dan 11 domain dengan 46 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.806 dalam bahasa Inggeris dan 0.920 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 454 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih. Senarai kesediaan bahasa: [docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md). Standard kualiti kod: [docs/CODE-QUALITY.md](docs/CODE-QUALITY.md).
 
 ## Peta jalan
 

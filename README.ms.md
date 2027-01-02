@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="ujian"></a>
   <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="Rilis terkini"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lesen: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Lesen: Apache-2.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baharu"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
@@ -352,7 +352,7 @@ Boleh. Pilih preset seperti `caption`, `paper` atau `code-comment`, kemudian gun
 Tidak. Semua skrip berjalan secara tempatan dan luar talian. Hanya `paper.mjs --lookup` (menghantar DOI) dan `scripts/update.mjs` (menyemak keluaran di GitHub) menggunakan rangkaian.
 
 **Adakah ini percuma?**
-Ya, lesen MIT. Anda boleh menggunakannya, membuat fork, atau menghantar cadangan peraturan atau data; soalan lain dijawab dalam [docs/FAQ.md](docs/FAQ.md).
+Ya, lesen Apache-2.0. Anda boleh menggunakannya, membuat fork, atau menghantar cadangan peraturan atau data; soalan lain dijawab dalam [docs/FAQ.md](docs/FAQ.md).
 
 ## Dalam repositori ini
 
@@ -384,4 +384,4 @@ Laporan amaran palsu paling membantu: hantar ayat itu dan sebab ia sudah cukup b
 
 ## Lesen dan kredit
 
-Kod dan arahan berada di bawah [lesen MIT](LICENSE). Teks dalam `data/` mengekalkan lesen sumbernya. [CREDITS.md](CREDITS.md) menyenaraikan skill, kertas dan set data yang menjadi sumber pembelajaran projek ini. Metadata sitasi ada di [CITATION.cff](CITATION.cff).
+Kod dan arahan berada di bawah [lesen Apache-2.0](LICENSE). Teks dalam `data/` mengekalkan lesen sumbernya. [CREDITS.md](CREDITS.md) menyenaraikan skill, kertas dan set data yang menjadi sumber pembelajaran projek ini. Metadata sitasi ada di [CITATION.cff](CITATION.cff).

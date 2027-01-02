@@ -63,4 +63,6 @@ Run `npm run links` before pushing.
 - Do not add runtime dependencies. Dev tools, if any, stay optional.
 - Keep changes focused; one rule or one docs improvement per pull request is easier to review.
 
-By contributing you agree your changes are released under the MIT licence, and texts keep the licence named with them.
+## Licence and sign-off
+
+By contributing you agree your changes are released under the Apache License 2.0, and texts keep the licence named with them. Every new commit must carry a Developer Certificate of Origin 1.1 sign-off (`git commit -s`), adding `Signed-off-by: Your Name <you@example.com>` with your commit identity; see [DCO.txt](DCO.txt). Pull requests are checked by the DCO workflow, and maintainers sign off their commits too. Releases up to v0.40.0 remain under the MIT licence; contributions from 2 January 2027 are under Apache-2.0 with DCO 1.1.

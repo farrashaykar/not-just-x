@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="pruebas"></a>
   <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="última versión"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licencia: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Licencia: Apache-2.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 o superior"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
@@ -352,7 +352,7 @@ Sí. Elige un preset como `caption`, `paper` o `code-comment`, luego usa `--only
 No. Todos los scripts se ejecutan de forma local y sin conexión. Solo `paper.mjs --lookup` (envía un DOI) y `scripts/update.mjs` (consulta GitHub por una versión) usan la red.
 
 **¿Es gratis?**
-Sí, licencia MIT. Puedes usarla, hacer un fork o enviar una propuesta de regla o de datos; más preguntas se responden en [docs/FAQ.md](docs/FAQ.md).
+Sí, licencia Apache-2.0. Puedes usarla, hacer un fork o enviar una propuesta de regla o de datos; más preguntas se responden en [docs/FAQ.md](docs/FAQ.md).
 
 ## En este repositorio
 
@@ -384,4 +384,4 @@ Los reportes de falsos positivos ayudan más: envía la frase y por qué está b
 
 ## Licencia y créditos
 
-El código y las instrucciones están bajo la [licencia MIT](LICENSE). Los textos de `data/` conservan la licencia de su fuente. [CREDITS.md](CREDITS.md) nombra las skills, papers y datasets de los que aprendió este trabajo. Los metadatos de cita están en [CITATION.cff](CITATION.cff).
+El código y las instrucciones están bajo la [licencia Apache-2.0](LICENSE). Los textos de `data/` conservan la licencia de su fuente. [CREDITS.md](CREDITS.md) nombra las skills, papers y datasets de los que aprendió este trabajo. Los metadatos de cita están en [CITATION.cff](CITATION.cff).

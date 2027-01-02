@@ -136,4 +136,4 @@ From [evals/compare/RESULTS.md](../evals/compare/RESULTS.md) (24 held-out drafts
 
 ### Is this affiliated with a vendor or detector maker?
 
-No. It is an independent MIT-licensed project.
+No. It is an independent Apache-2.0-licensed project.

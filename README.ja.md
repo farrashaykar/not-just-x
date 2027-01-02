@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="テスト"></a>
   <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="最新リリース"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="ライセンス: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="ライセンス: Apache-2.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 以上"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
@@ -352,7 +352,7 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 いいえ。すべてのスクリプトはローカルでオフライン動作します。ネットワークを使うのは `paper.mjs --lookup`（DOI を送信）と `scripts/update.mjs`（GitHub のリリースを確認）だけです。
 
 **無料ですか。**
-はい、MIT ライセンスです。利用も fork も、ルールやデータの提案も歓迎します。ほかの質問は [docs/FAQ.md](docs/FAQ.md) にあります。
+はい、Apache-2.0 ライセンスです。利用も fork も、ルールやデータの提案も歓迎します。ほかの質問は [docs/FAQ.md](docs/FAQ.md) にあります。
 
 ## このリポジトリの構成
 
@@ -384,4 +384,4 @@ not-just-x に公式トークンはありません。プロジェクト名と Gi
 
 ## ライセンスとクレジット
 
-コードと指示は [MIT ライセンス](LICENSE) です。`data/` のテキストはそれぞれの出典のライセンスを保ちます。[CREDITS.md](CREDITS.md) に、このプロジェクトが学んだスキル、論文、データセットを挙げています。引用メタデータは [CITATION.cff](CITATION.cff) にあります。
+コードと指示は [Apache-2.0 ライセンス](LICENSE) です。`data/` のテキストはそれぞれの出典のライセンスを保ちます。[CREDITS.md](CREDITS.md) に、このプロジェクトが学んだスキル、論文、データセットを挙げています。引用メタデータは [CITATION.cff](CITATION.cff) にあります。

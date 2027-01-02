@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="测试"></a>
   <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="最新版本"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证：MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="许可证：Apache-2.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 或更高"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="零依赖">
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
@@ -352,7 +352,7 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 不会。所有脚本都在本地离线运行。只有 `paper.mjs --lookup`（发送 DOI）和 `scripts/update.mjs`（检查 GitHub 发布）使用网络。
 
 **免费吗？**
-是的，MIT 许可证。你可以使用、fork，或提交规则与数据提案；更多问题见 [docs/FAQ.md](docs/FAQ.md)。
+是的，Apache-2.0 许可证。你可以使用、fork，或提交规则与数据提案；更多问题见 [docs/FAQ.md](docs/FAQ.md)。
 
 ## 仓库结构
 
@@ -384,4 +384,4 @@ not-just-x 没有任何官方代币。一个第三方 Solana meme 代币使用�
 
 ## 许可证与致谢
 
-代码和说明采用 [MIT 许可证](LICENSE)。`data/` 中的文本保留各自来源的许可证。[CREDITS.md](CREDITS.md) 列出本项目借鉴的技能、论文和数据集。引用信息在 [CITATION.cff](CITATION.cff)。
+代码和说明采用 [Apache-2.0 许可证](LICENSE)。`data/` 中的文本保留各自来源的许可证。[CREDITS.md](CREDITS.md) 列出本项目借鉴的技能、论文和数据集。引用信息在 [CITATION.cff](CITATION.cff)。

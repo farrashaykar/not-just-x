@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="tes"></a>
   <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="Rilis terbaru"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lisensi: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Lisensi: Apache-2.0"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baru"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tanpa dependensi">
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
@@ -352,7 +352,7 @@ Bisa. Pilih preset seperti `caption`, `paper`, atau `code-comment`, lalu pakai `
 Tidak. Semua skrip berjalan lokal dan offline. Hanya `paper.mjs --lookup` (mengirim DOI) dan `scripts/update.mjs` (memeriksa rilis di GitHub) yang memakai jaringan.
 
 **Apakah ini gratis?**
-Ya, lisensi MIT. Kamu bisa memakainya, melakukan fork, atau mengirim proposal aturan atau data; pertanyaan lain dijawab di [docs/FAQ.md](docs/FAQ.md).
+Ya, lisensi Apache-2.0. Kamu bisa memakainya, melakukan fork, atau mengirim proposal aturan atau data; pertanyaan lain dijawab di [docs/FAQ.md](docs/FAQ.md).
 
 ## Di repositori ini
 
@@ -384,4 +384,4 @@ Laporan false alarm paling membantu: kirim kalimatnya dan alasan kenapa kalimat 
 
 ## Lisensi dan kredit
 
-Kode dan instruksi memakai [lisensi MIT](LICENSE). Teks di `data/` tetap memakai lisensi sumbernya. [CREDITS.md](CREDITS.md) menyebut skill, paper, dan dataset yang menjadi bahan belajar proyek ini. Metadata sitasi ada di [CITATION.cff](CITATION.cff).
+Kode dan instruksi memakai [lisensi Apache-2.0](LICENSE). Teks di `data/` tetap memakai lisensi sumbernya. [CREDITS.md](CREDITS.md) menyebut skill, paper, dan dataset yang menjadi bahan belajar proyek ini. Metadata sitasi ada di [CITATION.cff](CITATION.cff).

@@ -4,7 +4,7 @@ type: software
 title: "not-just-x: anti-slop and humanizer skill for every medium"
 version: 0.40.0
 date-released: 2026-12-29
-license: MIT
+license: Apache-2.0
 authors:
   - family-names: Haykar
     given-names: Farras

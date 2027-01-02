@@ -46,7 +46,7 @@ One JSON object per line: `id`, `lang` (`en`, `id`, `zh`, `ja`, `ko` or `fr`), `
 | `arena-id`, `news-id` (cache) | Indonesian chat answers and news | Measured only | [Arena](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k), [COLING 2025 task](https://huggingface.co/datasets/Jinyan1/COLING_2025_MGT_multingual) |
 | `casual-id-human` (cache) | 820 casual Indonesian blog pages | Measured only | Common Crawl, February 2016, found through C4Corpus |
 
-The MIT licence of this repository covers the code and the skill. **Each text keeps its own licence.** If you pass on the CC-BY-SA texts, keep the credit
+The Apache-2.0 licence of this repository covers the code and the skill. **Each text keeps its own licence.** If you pass on the CC-BY-SA texts, keep the credit
 and the same licence. Did we label something wrong, or is a text yours and you want it gone? Open an issue and we remove it.
 
 Markup, signatures and link targets were stripped, and long texts were cut at a sentence end after about 450 words. Email addresses and phone

@@ -2,7 +2,7 @@
   "name": "not-just-x",
   "version": "0.40.0",
   "description": "Anti-slop and humanizer skill and CLI for every medium, in English, Indonesian, Mandarin and beta language packs. No frontier model required.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "Farras Haykar",
   "bin": {
     "not-just-x": "bin/not-just-x.mjs"
@@ -24,7 +24,7 @@
     "examples",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE", "NOTICE"
   ],
   "keywords": [
     "anti-slop",

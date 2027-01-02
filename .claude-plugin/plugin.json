@@ -3,6 +3,6 @@
   "version": "0.40.0",
   "description": "Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine habits with reasons, rewrites while keeping voice and register, and guards facts, numbers, quotes and hedges. No frontier model required.",
   "author": { "name": "Farras Haykar" },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": ["anti-slop", "humanizer", "ai-writing", "editing", "indonesian", "academic", "copywriting", "ux-writing", "developer-tools", "prompt-engineering", "documentation"]
 }

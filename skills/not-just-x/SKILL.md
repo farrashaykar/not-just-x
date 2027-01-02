@@ -12,7 +12,7 @@ description: >-
   "humanize prompt ini", "benerin error message / UI copy", "rapihin komentar kode", "ini buatan AI bukan". Skip when the request is not about how
   the text reads: subject questions, which statistical test to use, translating, summarising, spelling checks alone, scheduling or posting plans,
   file conversion (such as Word to PDF), or code and regexes that only have to work.
-license: MIT
+license: Apache-2.0
 compatibility: Works in any agent that reads skills. The scripts need Node 20 or newer and nothing else. Without Node, use the reference files.
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(node:*)
 ---

@@ -2,6 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Changed
+- Repository licence updated from MIT to Apache-2.0 for new releases; releases up to v0.40.0 remain available under the MIT licence. Added `NOTICE` and the Developer Certificate of Origin 1.1 (`DCO.txt`); new commits require a `Signed-off-by` line (`git commit -s`) and a DCO workflow checks pull requests. Third-party texts in `data/` and credits in `CREDITS.md` keep their own licences and attribution.
+
 ## [0.40.0] - 1 January 2027
 
 ### Added

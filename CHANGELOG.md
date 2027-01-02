@@ -2,6 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Fixed
+- After the repository move to `adramelech-labs`, removed third-party badges whose new-organization endpoints returned 404, not ranked or not listed (Upstar, skills.sh, Trendoday and Skills Depository) instead of showing broken images. The READMEs keep only badges that resolve for the new organization: GitHub Actions, release, stars, Apache-2.0, npm, language, ClawHub, ToolIndex, support, harness and interfaces. The badge regression test now expects the active set and rejects the removed endpoints.
+
 ## [0.40.1] - 2 January 2027
 
 ### Changed

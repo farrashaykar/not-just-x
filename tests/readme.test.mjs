@@ -30,12 +30,17 @@ test("README badges use current live endpoints and every internal badge anchor m
   };
   const current = [
     "https://img.shields.io/badge/languages-EN%20%7C%20ID%20ready%20%7C%20beta%3A%20ZH%20JA%20KO%20FR-7c3aed.svg",
-    "https://upstar.dev/badge/adramelech-labs/not-just-x.svg",
-    "https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg",
-    "https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?v=rank-history-4",
-    "https://skillsdepository.com/badge/gh-adramelech-labs-not-just-x.svg",
+    "https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg",
+    "https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a",
+    "https://img.shields.io/badge/license-Apache--2.0-blue.svg",
+    "https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg",
+    "https://toolindex.org/badges/not-just-x.svg",
   ];
-  const stale = ["Upstar-%235%20Agent%20skills%20this%20week", "skillsdepository.com/badges/scan-a.svg", "size=s&style=flat", "December 28, 2026"];
+  const stale = [
+    "Upstar-%235%20Agent%20skills%20this%20week",
+    "upstar.dev/", "trendoday.com/", "skillsdepository.com/", "skills.sh/",
+    "skillsdepository.com/badges/scan-a.svg", "December 28, 2026",
+  ];
   const slug = (heading) => heading.trim().toLowerCase().replace(/`/g, "").replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s+/g, "-");
   for (const f of readmes) {
     const text = readFileSync(join(ROOT, f), "utf8");

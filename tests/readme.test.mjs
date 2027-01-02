@@ -31,7 +31,7 @@ test("every README keeps the evaluation overview with current test count and lin
 test("every README links the docs and project links page beside the playground", () => {
   for (const f of readmes) {
     const text = readFileSync(join(ROOT, f), "utf8");
-    assert.ok(text.includes("https://farrashaykar.github.io/not-just-x/site/index.html"), `${f}: site links page missing`);
+    assert.ok(text.includes("https://adramelech-labs.github.io/not-just-x/site/index.html"), `${f}: site links page missing`);
   }
 });
 test("the no-Node onboarding, brand-voice template and workflow kit link stay wired", () => {

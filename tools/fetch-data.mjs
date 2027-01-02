@@ -126,7 +126,7 @@ const zhNewsClean = (t) => {
     .split("\n").map((l) => l.trim()).filter((l) => l && !/^[=*#:;|!]/.test(l) && !/^[a-z]{2}:/i.test(l) && !/^(?:分类|分類|新聞|新闻|來源|来源|外部链接|外部連結|參見|参见|相关新闻|相關新聞)[:：]?/.test(l)).join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
 };
 const zhNews = async () => {
-  const headers = { "User-Agent": "not-just-x-data-curation/1.0 (https://github.com/farrashaykar/not-just-x)" };
+  const headers = { "User-Agent": "not-just-x-data-curation/1.0 (https://github.com/adramelech-labs/not-just-x)" };
   const titles = [], seenTitle = new Set(), out = [], seen = new Set();
   for (const c of ["科技", "電腦", "遊戲", "交通", "娛樂", "電影"]) {
     await wait(1500);

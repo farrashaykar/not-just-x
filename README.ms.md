@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="ujian"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="Rilis terkini"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="ujian"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="Rilis terkini"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lesen: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baharu"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="Versi npm"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm downloads"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="Bintang GitHub"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/adramelech-labs/not-just-x?label=stars&color=0f172a" alt="Bintang GitHub"></a>
   <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
 </p>
@@ -23,19 +23,19 @@
 <p align="center">
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
-  <a href="https://skills.sh/farrashaykar/not-just-x"><img src="https://skills.sh/b/farrashaykar/not-just-x" alt="skills.sh installs" height="20"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday: kedudukan terbaik #3 di Rising, 28 Dis 2026"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: imbasan A"></a>
+  <a href="https://skills.sh/adramelech-labs/not-just-x"><img src="https://skills.sh/b/adramelech-labs/not-just-x" alt="skills.sh installs" height="20"></a>
+  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?size=s&style=flat" alt="Trendoday: kedudukan terbaik #3 di Rising, 28 Dis 2026"></a>
+  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: imbasan A"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Sokongan: GitHub issues"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Sokongan: GitHub issues"></a>
   <a href="#model-dan-harness-yang-telah-diuji"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness dan IDE: Claude Code, OpenCode atau mana-mana agen"></a>
   <a href="#kotak-alat"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Antara muka: CLI, pelayan MCP dan GitHub Action"></a>
 </p>
 
 <p align="center">
-  <a href="https://upstar.dev/r/farrashaykar/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/farrashaykar/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/farrashaykar/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
 </p>
 
 <p align="center">
@@ -65,7 +65,7 @@ Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's
 
 Perbandingan rakan ialah larian held-out 30 Disember 2026 (snapshot 0.23.0); keempat-empat pengesan Inggeris utama dijalankan semula pada set itu. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
 
-**Mula sekarang:** pasang CLI npm (`npm install -g not-just-x`, kemudian `not-just-x slop draft.md`; `npx not-just-x` juga boleh), pasang plugin Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, kemudian `claude plugin install not-just-x@not-just-x`), salin [`skills/not-just-x`](skills/not-just-x) untuk agent lain, guna [playground](https://farrashaykar.github.io/not-just-x/), atau guna [GitHub Action](docs/ACTION.md).
+**Mula sekarang:** pasang CLI npm (`npm install -g not-just-x`, kemudian `not-just-x slop draft.md`; `npx not-just-x` juga boleh), pasang plugin Claude Code (`claude plugin marketplace add adramelech-labs/not-just-x`, kemudian `claude plugin install not-just-x@not-just-x`), salin [`skills/not-just-x`](skills/not-just-x) untuk agent lain, guna [playground](https://adramelech-labs.github.io/not-just-x/), atau guna [GitHub Action](docs/ACTION.md).
 
 **Kit aliran kerja untuk not-just-x:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) membawa satu idea daripada brief dan penyelidikan ke outline, draf, humanisasi, semakan fakta, QA dan penggunaan semula merentas 12 format dan 11 saluran. Ia menggunakan skill ini sebagai lapisan kualiti, jadi anti-slop, suara dan pengawal fakta ikut serta dalam keseluruhan aliran kandungan.
 
@@ -172,7 +172,7 @@ not-just-x format page.html --json
 Plugin Claude Code:
 
 ```
-claude plugin marketplace add farrashaykar/not-just-x
+claude plugin marketplace add adramelech-labs/not-just-x
 claude plugin install not-just-x@not-just-x
 ```
 
@@ -213,7 +213,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`effort.mjs`](skills/not-just-x/scripts/effort.mjs) | Mencadangkan laluan suntingan ringan, standard atau berat daripada pra-skor tempatan |
 | [Pelayan MCP](tools/mcp-server.mjs) | Enam alat melalui stdio untuk klien MCP; lihat [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Menyemak dokumen dan teks UI yang berubah; lihat [ACTION.md](docs/ACTION.md) |
-| [Playground](https://farrashaykar.github.io/not-just-x/) | Halaman pelayar dalam talian dengan peraturan, dapatan, rule hit, fact guard dan amaran teks pendek yang sama; salinan luar talian ada di [playground/index.html](playground/index.html), tanpa pemasangan atau rangkaian; [pautan docs dan projek](https://farrashaykar.github.io/not-just-x/site/index.html) ada di sebelahnya |
+| [Playground](https://adramelech-labs.github.io/not-just-x/) | Halaman pelayar dalam talian dengan peraturan, dapatan, rule hit, fact guard dan amaran teks pendek yang sama; salinan luar talian ada di [playground/index.html](playground/index.html), tanpa pemasangan atau rangkaian; [pautan docs dan projek](https://adramelech-labs.github.io/not-just-x/site/index.html) ada di sebelahnya |
 
 `slop.mjs`, `check.mjs` dan `repro.mjs` menerima `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` dan enam lagi), `--only <id>` (alias `--rules`) dan `--skip <id>` untuk mengecilkan pek peraturan, serta `--lang <en|id|zh|ja|ko|fr>` dan `--stdin`. `slop.mjs --list-rules` menunjukkan peraturan yang terpakai untuk mod dan bahasa anda, dan `--json` menyertakan `ruleHits` dengan id dan bilangan setiap peraturan serta `selection` yang aktif. `slop.mjs` dan `check.mjs` juga menerima `--fail-on <skor>`; `check.mjs` menerima tiga fail atau lebih sebagai kelompok dengan satu laporan setiap fail dan keluar dengan kod 2 jika mana-mana fail berskor mencapai ambang. Fail `.notjustx.json` dalam direktori kerja atau induknya boleh menetapkan `mode` atau `preset`, `lang`, `failOn`, `only` dan `skip`; tambah `glossary` di situ untuk melindungi istilah tepat dalam `check.mjs` dan `changes.mjs`. [Panduan peraturan](docs/RULES.md) mengandungi jadual preset, bilangan peraturan setiap mod dan cadangan lalai. Untuk get fakta yang keras, `check.mjs original.md edited.md --fail-on-facts` keluar dengan kod 3 jika fakta `changed` di luar `--allow-facts`; tetapkan `failOnFacts` dan `allowFacts` dalam `.notjustx.json` untuk menyimpannya. Demo skrip sahaja tanpa model ada di [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` pada `facts.mjs`, `check.mjs`, `slop.mjs` dan `repro.mjs` menyamarkan e-mel, pautan, nombor telefon dan bentuk token biasa dalam laporan teks dan JSON. Binari npm menjalankan perintah yang sama, dan `format.mjs` memeriksa tipografi dengan `--json`, `--redact` dan `--fail`; [references/formatting.md](skills/not-just-x/references/formatting.md) memberi panduan font, saiz, jarak baris dan margin untuk setiap medium. `alt.mjs` memeriksa teks alt dalam HTML, SVG dan Markdown dengan `--json`, `--redact` dan `--fail`; [references/mediums/ux/alt-text.md](skills/not-just-x/references/mediums/ux/alt-text.md) mengandungi panduannya. `register.mjs` membandingkan draf dan suntingan dengan `--json` dan `--fail` untuk register santai yang hilang atau bahasa rasmi yang ditambah dalam bahasa Inggeris dan Indonesia; [references/language/register.md](skills/not-just-x/references/language/register.md) mengandungi panduannya. `seo.mjs` memeriksa tajuk, meta description dan H1 HTML dengan `--json`, `--redact` dan `--fail`; [references/mediums/product/seo.md](skills/not-just-x/references/mediums/product/seo.md) mengandungi panduannya. `slides.mjs` memeriksa dek Markdown untuk slaid padat, tajuk panjang atau hilang, baris panjang, buzzword, huruf besar semua, bullet emoji, penutup klise dan dakwaan pemegang tempat dengan `--json`, `--redact` dan `--fail`; [references/mediums/formal/slides.md](skills/not-just-x/references/mediums/formal/slides.md) mengandungi panduannya.
 
@@ -370,7 +370,7 @@ Ya, lesen MIT. Anda boleh menggunakannya, membuat fork, atau menghantar cadangan
 
 ## Komuniti dan maklum balas
 
-Penyelenggara membaca kritikan dan cadangan di merentas platform, terutamanya X dan Threads, lalu menukar yang berguna menjadi ujian, peraturan dan dokumentasi. Ringkasan maklum balas dan pelan tindakan susulan 30 Disember 2026 ada di [docs/COMMUNITY.md](docs/COMMUNITY.md). Laporan false alarm, idea peraturan dan data berlesen jelas dialu-alukan di [issues](https://github.com/farrashaykar/not-just-x/issues).
+Penyelenggara membaca kritikan dan cadangan di merentas platform, terutamanya X dan Threads, lalu menukar yang berguna menjadi ujian, peraturan dan dokumentasi. Ringkasan maklum balas dan pelan tindakan susulan 30 Disember 2026 ada di [docs/COMMUNITY.md](docs/COMMUNITY.md). Laporan false alarm, idea peraturan dan data berlesen jelas dialu-alukan di [issues](https://github.com/adramelech-labs/not-just-x/issues).
 
 **Sponsor:** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) membiayai pengumpulan data berlesen jelas, larian pengesan GPU dan semakan bahasa oleh penutur asli. Butang sponsor juga dipaparkan di bahagian atas repositori.
 

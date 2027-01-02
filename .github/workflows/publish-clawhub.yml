@@ -51,7 +51,7 @@ jobs:
             --slug not-just-x \
             --name "not-just-x" \
             --changelog "Sync from repository ${GITHUB_SHA::7}" \
-            --source-repo "https://github.com/farrashaykar/not-just-x" \
+            --source-repo "https://github.com/adramelech-labs/not-just-x" \
             --source-commit "$GITHUB_SHA" \
             --source-ref main \
             --source-path "skills/not-just-x" \

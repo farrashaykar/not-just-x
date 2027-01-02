@@ -14,7 +14,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isMain } from "./cli.mjs";
 
-export const REPO = "farrashaykar/not-just-x";
+export const REPO = "adramelech-labs/not-just-x";
 export const SKILL_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /**

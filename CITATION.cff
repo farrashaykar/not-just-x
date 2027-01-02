@@ -8,8 +8,8 @@ license: MIT
 authors:
   - family-names: Haykar
     given-names: Farras
-repository-code: "https://github.com/farrashaykar/not-just-x"
-url: "https://github.com/farrashaykar/not-just-x"
+repository-code: "https://github.com/adramelech-labs/not-just-x"
+url: "https://github.com/adramelech-labs/not-just-x"
 abstract: "An open-source anti-slop and humanizer skill for AI agents in English and Indonesian. It detects machine-made habits with reasons, scores text, rewrites or generates while keeping voice and register, and guards numbers, names, quotes, citations and hedges."
 keywords:
   - anti-slop

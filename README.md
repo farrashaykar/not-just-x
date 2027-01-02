@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="tests"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="latest release"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 or newer"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Zero dependencies">
@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm downloads"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub stars"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/adramelech-labs/not-just-x?label=stars&color=0f172a" alt="GitHub stars"></a>
   <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
 </p>
@@ -23,19 +23,19 @@
 <p align="center">
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
-  <a href="https://skills.sh/farrashaykar/not-just-x"><img src="https://skills.sh/b/farrashaykar/not-just-x" alt="skills.sh installs" height="20"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday: best rank #3 on Rising, 28 Dec 2026"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: scan A"></a>
+  <a href="https://skills.sh/adramelech-labs/not-just-x"><img src="https://skills.sh/b/adramelech-labs/not-just-x" alt="skills.sh installs" height="20"></a>
+  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?size=s&style=flat" alt="Trendoday: best rank #3 on Rising, 28 Dec 2026"></a>
+  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: scan A"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
   <a href="#tested-models-and-harnesses"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness and IDE: Claude Code, OpenCode or any agent"></a>
   <a href="#toolbox"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, MCP server and GitHub Action"></a>
 </p>
 
 <p align="center">
-  <a href="https://upstar.dev/r/farrashaykar/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/farrashaykar/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/farrashaykar/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
 </p>
 
 <p align="center">
@@ -65,7 +65,7 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 The peer comparison is the 30 December 2026 held-out run (0.23.0 snapshot); all four headline English detectors were rerun on that set. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
 
-**Start now:** install the npm CLI (`npm install -g not-just-x`, then `not-just-x slop draft.md`; `npx not-just-x` works too), install the Claude Code plugin (`claude plugin marketplace add farrashaykar/not-just-x`, then `claude plugin install not-just-x@not-just-x`), copy [`skills/not-just-x`](skills/not-just-x) for another agent, use the [playground](https://farrashaykar.github.io/not-just-x/), or use the [GitHub Action](docs/ACTION.md).
+**Start now:** install the npm CLI (`npm install -g not-just-x`, then `not-just-x slop draft.md`; `npx not-just-x` works too), install the Claude Code plugin (`claude plugin marketplace add adramelech-labs/not-just-x`, then `claude plugin install not-just-x@not-just-x`), copy [`skills/not-just-x`](skills/not-just-x) for another agent, use the [playground](https://adramelech-labs.github.io/not-just-x/), or use the [GitHub Action](docs/ACTION.md).
 
 **The workflow kit for not-just-x:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) carries one idea from brief and research to outline, draft, humanizing, fact-check, QA and repurposing across 12 formats and 11 channels. It vendors this skill as its quality layer, so the anti-slop, voice and fact guard travel with the whole content workflow.
 
@@ -172,7 +172,7 @@ not-just-x format page.html --json
 Claude Code plugin:
 
 ```
-claude plugin marketplace add farrashaykar/not-just-x
+claude plugin marketplace add adramelech-labs/not-just-x
 claude plugin install not-just-x@not-just-x
 ```
 
@@ -213,7 +213,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`effort.mjs`](skills/not-just-x/scripts/effort.mjs) | Suggests a light, standard or heavy editing path from the local pre-score |
 | [MCP server](tools/mcp-server.mjs) | Six tools over stdio for MCP clients; see [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Checks changed docs and UI strings; see [ACTION.md](docs/ACTION.md) |
-| [Playground](https://farrashaykar.github.io/not-just-x/) | Live browser page with the same rules, findings, rule hits, fact guard and short-text warning; offline copy in [playground/index.html](playground/index.html), no install or network for that copy; [docs and project links](https://farrashaykar.github.io/not-just-x/site/index.html) sit beside it |
+| [Playground](https://adramelech-labs.github.io/not-just-x/) | Live browser page with the same rules, findings, rule hits, fact guard and short-text warning; offline copy in [playground/index.html](playground/index.html), no install or network for that copy; [docs and project links](https://adramelech-labs.github.io/not-just-x/site/index.html) sit beside it |
 
 `slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh|ja|ko|fr>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`; add `glossary` there to protect exact terms in `check.mjs` and `changes.mjs`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults. For a hard fact gate, `check.mjs original.md edited.md --fail-on-facts` exits with code 3 when a `changed` fact is outside `--allow-facts`; set `failOnFacts` and `allowFacts` in `.notjustx.json` to keep it. A script-only demo with no model is in [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` on `facts.mjs`, `check.mjs`, `slop.mjs` and `repro.mjs` masks emails, links, phone numbers and common token shapes in text and JSON reports. The npm binary exposes the same commands, and `format.mjs` checks typography with `--json`, `--redact` and `--fail`; [references/formatting.md](skills/not-just-x/references/formatting.md) gives font, size, leading and margin guidance for each medium. `alt.mjs` checks alt text in HTML, SVG and Markdown with `--json`, `--redact` and `--fail`; [references/mediums/ux/alt-text.md](skills/not-just-x/references/mediums/ux/alt-text.md) has the guidance. `register.mjs` compares a draft and edit with `--json` and `--fail` for lost casual register or added officialese in English and Indonesian; [references/language/register.md](skills/not-just-x/references/language/register.md) has the guidance. `seo.mjs` checks HTML titles, meta descriptions and H1s with `--json`, `--redact` and `--fail`; [references/mediums/product/seo.md](skills/not-just-x/references/mediums/product/seo.md) has the guidance. `slides.mjs` checks Markdown decks for dense slides, long or missing titles, long lines, buzzwords, all-caps, emoji bullets, stock closers and placeholder claims with `--json`, `--redact` and `--fail`; [references/mediums/formal/slides.md](skills/not-just-x/references/mediums/formal/slides.md) has the guidance.
 
@@ -370,7 +370,7 @@ Yes, MIT licence. You can use it, fork it, or send a rule or data proposal; more
 
 ## Community and feedback
 
-The maintainer reads criticism and suggestions across platforms, especially X and Threads, and turns useful ones into tests, rules and docs. The 30 December 2026 feedback summary and follow-up plan are in [docs/COMMUNITY.md](docs/COMMUNITY.md). False alarms, rule ideas and licensed data are welcome in [issues](https://github.com/farrashaykar/not-just-x/issues).
+The maintainer reads criticism and suggestions across platforms, especially X and Threads, and turns useful ones into tests, rules and docs. The 30 December 2026 feedback summary and follow-up plan are in [docs/COMMUNITY.md](docs/COMMUNITY.md). False alarms, rule ideas and licensed data are welcome in [issues](https://github.com/adramelech-labs/not-just-x/issues).
 
 **Sponsor:** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) funds licence-clear data collection, GPU detector runs and native language review. The sponsor button also appears at the top of the repository.
 

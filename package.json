@@ -39,9 +39,9 @@
   "funding": "https://github.com/sponsors/farrashaykar",
   "repository": {
     "type": "git",
-    "url": "https://github.com/farrashaykar/not-just-x.git"
+    "url": "https://github.com/adramelech-labs/not-just-x.git"
   },
-  "homepage": "https://github.com/farrashaykar/not-just-x#readme",
+  "homepage": "https://github.com/adramelech-labs/not-just-x#readme",
   "engines": {
     "node": ">=20"
   },

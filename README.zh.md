@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="测试"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="最新版本"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="测试"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="最新版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证：MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 或更高"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="零依赖">
@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="npm 版本"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm downloads"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub 星标"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/adramelech-labs/not-just-x?label=stars&color=0f172a" alt="GitHub 星标"></a>
   <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
 </p>
@@ -23,19 +23,19 @@
 <p align="center">
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
-  <a href="https://skills.sh/farrashaykar/not-just-x"><img src="https://skills.sh/b/farrashaykar/not-just-x" alt="skills.sh installs" height="20"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday：Rising 最高第 3 名，2026年12月28日"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository：扫描 A"></a>
+  <a href="https://skills.sh/adramelech-labs/not-just-x"><img src="https://skills.sh/b/adramelech-labs/not-just-x" alt="skills.sh installs" height="20"></a>
+  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?size=s&style=flat" alt="Trendoday：Rising 最高第 3 名，2026年12月28日"></a>
+  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository：扫描 A"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="支持：GitHub Issue"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="支持：GitHub Issue"></a>
   <a href="#已测试的模型和运行环境"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="运行环境和 IDE：Claude Code、OpenCode 或任意智能体"></a>
   <a href="#工具箱"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="接口：CLI、MCP 服务器和 GitHub Action"></a>
 </p>
 
 <p align="center">
-  <a href="https://upstar.dev/r/farrashaykar/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/farrashaykar/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/farrashaykar/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
 </p>
 
 <p align="center">
@@ -65,7 +65,7 @@
 
 同行对比是 2026 年 12 月 30 日的留出运行（0.23.0 快照）；四个主要英文检测工具都已在该集合上重跑。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
 
-**立即开始：** 安装 npm CLI（`npm install -g not-just-x`，然后 `not-just-x slop draft.md`；也可用 `npx not-just-x`），安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，使用 [playground](https://farrashaykar.github.io/not-just-x/)，或使用 [GitHub Action](docs/ACTION.md)。
+**立即开始：** 安装 npm CLI（`npm install -g not-just-x`，然后 `not-just-x slop draft.md`；也可用 `npx not-just-x`），安装 Claude Code 插件（`claude plugin marketplace add adramelech-labs/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，使用 [playground](https://adramelech-labs.github.io/not-just-x/)，或使用 [GitHub Action](docs/ACTION.md)。
 
 **not-just-x 的工作流套件：** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) 把一个想法从 brief 和调研带到大纲、草稿、人性化、事实核查、QA，并改写到 12 种格式、11 个渠道。它把本技能作为质量层，因此反 AI 味、声音匹配和事实守卫贯穿整个内容流程。
 
@@ -172,7 +172,7 @@ not-just-x format page.html --json
 Claude Code 插件：
 
 ```
-claude plugin marketplace add farrashaykar/not-just-x
+claude plugin marketplace add adramelech-labs/not-just-x
 claude plugin install not-just-x@not-just-x
 ```
 
@@ -213,7 +213,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`effort.mjs`](skills/not-just-x/scripts/effort.mjs) | 根据本地预评分建议轻量、标准或深入编辑路径 |
 | [MCP 服务器](tools/mcp-server.mjs) | 通过 stdio 为 MCP 客户端提供六个工具；见 [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 检查变更的文档和 UI 文案；见 [ACTION.md](docs/ACTION.md) |
-| [演练场](https://farrashaykar.github.io/not-just-x/) | 在线浏览器页面，提供同样的规则、发现项、规则命中、事实保护和短文本警告；离线副本在 [playground/index.html](playground/index.html)，无需安装或联网；旁边有 [文档与项目链接](https://farrashaykar.github.io/not-just-x/site/index.html) |
+| [演练场](https://adramelech-labs.github.io/not-just-x/) | 在线浏览器页面，提供同样的规则、发现项、规则命中、事实保护和短文本警告；离线副本在 [playground/index.html](playground/index.html)，无需安装或联网；旁边有 [文档与项目链接](https://adramelech-labs.github.io/not-just-x/site/index.html) |
 
 `slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh|ja|ko|fr>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`；在其中添加 `glossary` 可在 `check.mjs` 和 `changes.mjs` 中保护精确术语。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。需要硬性事实门禁时，用 `check.mjs original.md edited.md --fail-on-facts`：当 `changed` 级事实落在 `--allow-facts` 之外时以代码 3 退出；可在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。不用模型的纯脚本文档演示见 [examples/script-only-demo.md](examples/script-only-demo.md)。`facts.mjs`、`check.mjs`、`slop.mjs` 和 `repro.mjs` 的 `--redact` 会在文本和 JSON 报告中遮蔽邮箱、链接、电话号码和常见令牌格式。 npm 命令提供同样的脚本；`format.mjs` 用 `--json`、`--redact` 和 `--fail` 检查排版，[references/formatting.md](skills/not-just-x/references/formatting.md) 给出各媒介的字体、字号、行距和页边距指引。`alt.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 HTML、SVG 和 Markdown 中的替代文本，指引见 [references/mediums/ux/alt-text.md](skills/not-just-x/references/mediums/ux/alt-text.md)。`register.mjs` 用 `--json` 和 `--fail` 比较草稿与修改版，在英文和印尼文中检查丢失的随性表达或新增的公文腔；指引见 [references/language/register.md](skills/not-just-x/references/language/register.md)。`seo.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 HTML 的标题、元描述和 H1，指引见 [references/mediums/product/seo.md](skills/not-just-x/references/mediums/product/seo.md)。`slides.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 Markdown 幻灯片中的过密页面、过长或缺失的标题、过长行、流行套话、全大写、表情符号项目、套路结尾和占位声明，指引见 [references/mediums/formal/slides.md](skills/not-just-x/references/mediums/formal/slides.md)。
 
@@ -370,7 +370,7 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 ## 社区与反馈
 
-维护者会阅读各平台上的批评和建议，尤其是 X 和 Threads，并把有用的反馈变成测试、规则和文档。2026 年 12 月 30 日的反馈摘要和后续计划见 [docs/COMMUNITY.md](docs/COMMUNITY.md)。欢迎在 [issues](https://github.com/farrashaykar/not-just-x/issues) 报告误报、提出规则想法或提供许可证清晰的数据。
+维护者会阅读各平台上的批评和建议，尤其是 X 和 Threads，并把有用的反馈变成测试、规则和文档。2026 年 12 月 30 日的反馈摘要和后续计划见 [docs/COMMUNITY.md](docs/COMMUNITY.md)。欢迎在 [issues](https://github.com/adramelech-labs/not-just-x/issues) 报告误报、提出规则想法或提供许可证清晰的数据。
 
 **赞助：** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) 用于资助许可证清晰的数据收集、GPU 检测运行和母语审校。仓库顶部也显示赞助按钮。
 

@@ -92,7 +92,7 @@ function socialPreview() {
   <text x="754" y="424" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:21px;fill:#e9d5ff">I should have listened to my audience first.</text>
   <text x="754" y="458" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:19px;fill:#c4b5fd">[fill in: what they told you afterwards]</text>
   <text x="72" y="582" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:23px;font-weight:600;fill:#ffffff">Cut the slop. Keep the facts. Keep the voice.</text>
-  <text x="1208" y="582" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;fill:#a5b4fc">github.com/farrashaykar/not-just-x</text>`;
+  <text x="1208" y="582" text-anchor="end" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;fill:#a5b4fc">github.com/adramelech-labs/not-just-x</text>`;
   return svg(1280, 640, "not-just-x — anti-slop and humanizer for every medium", "Social preview card: loop logo mark, not-just-x title, tagline, Detect Transform Guard pills, and a before/after example.", body);
 }
 

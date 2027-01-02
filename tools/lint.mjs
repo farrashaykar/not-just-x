@@ -64,7 +64,7 @@ for (const [file, get] of expectVersion) {
 for (const file of readdirSync(ROOT).filter((f) => /^README(?:\.[\w-]+)?\.md$/.test(f))) {
   const text = read(file);
   // A README may keep the version badge static or use the dynamic GitHub latest-release badge.
-  if (!text.includes(`version-${version}-`) && !text.includes("img.shields.io/github/v/release/farrashaykar/not-just-x")) problems.push(`${file}: version badge is not ${version} and has no dynamic release badge`);
+  if (!text.includes(`version-${version}-`) && !text.includes("img.shields.io/github/v/release/adramelech-labs/not-just-x")) problems.push(`${file}: version badge is not ${version} and has no dynamic release badge`);
 }
 
 // 4. Public documentation rules: no provider or gateway names, READMEs have no em dashes or dash-bullet lists

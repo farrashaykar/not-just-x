@@ -130,7 +130,7 @@ All eleven domains are marked Ready in the six README medium tables because each
 
 ## Static playground
 
-`playground/index.html` is a zero-dependency page that runs the same rule engine and fact guard locally in the browser, offline. `.github/workflows/pages.yml` deploys `playground/` to GitHub Pages at https://farrashaykar.github.io/not-just-x/ on changes to the playground. The playground keeps that existing root URL; a static, script-free links page in `playground/site/index.html` sits beside it at https://farrashaykar.github.io/not-just-x/site/index.html and is linked from the playground footer. `tools/links.mjs` checks local links in both published pages and requires external links to use https.
+`playground/index.html` is a zero-dependency page that runs the same rule engine and fact guard locally in the browser, offline. `.github/workflows/pages.yml` deploys `playground/` to GitHub Pages at https://adramelech-labs.github.io/not-just-x/ on changes to the playground. The playground keeps that existing root URL; a static, script-free links page in `playground/site/index.html` sits beside it at https://adramelech-labs.github.io/not-just-x/site/index.html and is linked from the playground footer. `tools/links.mjs` checks local links in both published pages and requires external links to use https.
 `tools/build-playground.mjs` generates `playground/engine.js` from `rules/*.mjs`, `scripts/slop.mjs`, `scripts/facts.mjs`,
 `scripts/voice.mjs`, `scripts/config.mjs`, `scripts/redact.mjs` and `rules/weights.json`; `playground/app.js` only renders the
 results. `tests/playground.test.mjs` fails when the generated file is stale and compares its findings, rule hits, scores and fact

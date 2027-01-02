@@ -98,7 +98,7 @@ test("site links page is static and links the playground, README languages, docs
   const page = readFileSync(join(PLAY, "site/index.html"), "utf8");
   const index = readFileSync(join(PLAY, "index.html"), "utf8");
   const hrefs = [...page.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  const repo = "https://github.com/farrashaykar/not-just-x";
+  const repo = "https://github.com/adramelech-labs/not-just-x";
   const required = [
     "../index.html",
     "https://www.npmjs.com/package/not-just-x",

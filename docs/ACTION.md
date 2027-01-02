@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: farrashaykar/not-just-x@v0.40.0
+      - uses: adramelech-labs/not-just-x@v0.40.0
         with:
           fail-on: 60
 ```
@@ -23,7 +23,7 @@ jobs:
 `fetch-depth: 0` lets the action diff the pull request or push against its base. If the history is shallow or you want a fixed scope, pass files instead:
 
 ```yaml
-      - uses: farrashaykar/not-just-x@v0.40.0
+      - uses: adramelech-labs/not-just-x@v0.40.0
         with:
           files: |
             docs/**/*.md

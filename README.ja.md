@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="テスト"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="最新リリース"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml"><img src="https://github.com/adramelech-labs/not-just-x/actions/workflows/test.yml/badge.svg" alt="テスト"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/adramelech-labs/not-just-x?label=version&color=0f172a" alt="最新リリース"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="ライセンス: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 以上"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="npm バージョン"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm downloads"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub スター"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/adramelech-labs/not-just-x?label=stars&color=0f172a" alt="GitHub スター"></a>
   <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
 </p>
@@ -23,19 +23,19 @@
 <p align="center">
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
-  <a href="https://skills.sh/farrashaykar/not-just-x"><img src="https://skills.sh/b/farrashaykar/not-just-x" alt="skills.sh installs" height="20"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday: Rising で最高 #3、2026年12月28日"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: スキャン A"></a>
+  <a href="https://skills.sh/adramelech-labs/not-just-x"><img src="https://skills.sh/b/adramelech-labs/not-just-x" alt="skills.sh installs" height="20"></a>
+  <a href="https://trendoday.com/github/repo/adramelech-labs/not-just-x"><img src="https://trendoday.com/badge/github/repo/adramelech-labs/not-just-x.svg?size=s&style=flat" alt="Trendoday: Rising で最高 #3、2026年12月28日"></a>
+  <a href="https://skillsdepository.com/skills/gh-adramelech-labs-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: スキャン A"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="サポート: GitHub Issues"></a>
+  <a href="https://github.com/adramelech-labs/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="サポート: GitHub Issues"></a>
   <a href="#テストしたモデルとハーネス"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="ハーネスと IDE: Claude Code、OpenCode、任意のエージェント"></a>
   <a href="#ツールボックス"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="インターフェース: CLI、MCP サーバー、GitHub Action"></a>
 </p>
 
 <p align="center">
-  <a href="https://upstar.dev/r/farrashaykar/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/farrashaykar/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/farrashaykar/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
+  <a href="https://upstar.dev/r/adramelech-labs/not-just-x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Claude Code, December 28, 2026" src="https://upstar.dev/badge/adramelech-labs/not-just-x/day/claude-code.svg" width="250" height="55"></picture></a>
 </p>
 
 <p align="center">
@@ -65,7 +65,7 @@
 
 ピア比較は 2026 年 12 月 30 日の保持テスト実行（0.23.0 スナップショット）です。主要な英語検出ツール 4 つすべてをそのセットで再実行しました。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
 
-**すぐに始める:** npm CLI をインストール（`npm install -g not-just-x`、続けて `not-just-x slop draft.md`。`npx not-just-x` も可）、Claude Code プラグインをインストール（`claude plugin marketplace add farrashaykar/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピー、[playground](https://farrashaykar.github.io/not-just-x/) を使う、または [GitHub Action](docs/ACTION.md) を使ってください。
+**すぐに始める:** npm CLI をインストール（`npm install -g not-just-x`、続けて `not-just-x slop draft.md`。`npx not-just-x` も可）、Claude Code プラグインをインストール（`claude plugin marketplace add adramelech-labs/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピー、[playground](https://adramelech-labs.github.io/not-just-x/) を使う、または [GitHub Action](docs/ACTION.md) を使ってください。
 
 **not-just-x のためのワークフローキット:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) は、1 つのアイデアを brief とリサーチから構成、下書き、人間らしい編集、ファクトチェック、QA、12 フォーマット・11 チャネルへの再利用まで運びます。このスキルを品質レイヤーとして同梱しているので、アンチスロップ、声、事実ガードがコンテンツの流れ全体に付いてきます。
 
@@ -172,7 +172,7 @@ not-just-x format page.html --json
 Claude Code プラグイン:
 
 ```
-claude plugin marketplace add farrashaykar/not-just-x
+claude plugin marketplace add adramelech-labs/not-just-x
 claude plugin install not-just-x@not-just-x
 ```
 
@@ -213,7 +213,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`effort.mjs`](skills/not-just-x/scripts/effort.mjs) | ローカルの事前スコアから軽量・標準・重点の編集経路を提案 |
 | [MCP サーバー](tools/mcp-server.mjs) | MCP クライアント向けに stdio で 6 つのツール。詳しくは [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 変更されたドキュメントと UI テキストを検査。詳しくは [ACTION.md](docs/ACTION.md) |
-| [プレイグラウンド](https://farrashaykar.github.io/not-just-x/) | 同じルール、指摘、rule hit、fact guard、短いテキストの警告を備えたオンラインのブラウザーページ。オフライン版は [playground/index.html](playground/index.html) にあり、インストールもネットワークも不要。隣に [docs とプロジェクトのリンク](https://farrashaykar.github.io/not-just-x/site/index.html) があります |
+| [プレイグラウンド](https://adramelech-labs.github.io/not-just-x/) | 同じルール、指摘、rule hit、fact guard、短いテキストの警告を備えたオンラインのブラウザーページ。オフライン版は [playground/index.html](playground/index.html) にあり、インストールもネットワークも不要。隣に [docs とプロジェクトのリンク](https://adramelech-labs.github.io/not-just-x/site/index.html) があります |
 
 `slop.mjs`、`check.mjs`、`repro.mjs` は `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` ほか 6 種）、`--only <ids>`（別名 `--rules`）、`--skip <ids>` でルールパックを絞り込め、`--lang <en|id|zh|ja|ko|fr>` と `--stdin` も使えます。`slop.mjs --list-rules` はモードと言語に合うルールを表示し、`--json` はルール id と件数を持つ `ruleHits` と有効な `selection` を含みます。`slop.mjs` と `check.mjs` は `--fail-on <スコア>` も受け付けます。`check.mjs` は 3 つ以上のファイルをバッチとして扱い、1 ファイルごとに 1 レポートを出し、スコア対象のファイルがしきい値に達すると終了コード 2 で終了します。作業ディレクトリか親ディレクトリの `.notjustx.json` で `mode` または `preset`、`lang`、`failOn`、`only`、`skip` を設定できます。そこに `glossary` を追加すると、`check.mjs` と `changes.mjs` で正確な用語を保護できます。プリセット表、モード別のルール数、推奨設定は [ルールガイド](docs/RULES.md) にあります。事実のハードゲートには `check.mjs original.md edited.md --fail-on-facts` を使います。`--allow-facts` の外で `changed` の事実が変わると終了コード 3 で終了します。`.notjustx.json` に `failOnFacts` と `allowFacts` を書いて固定できます。モデルを使わないスクリプトのみのデモは [examples/script-only-demo.md](examples/script-only-demo.md) にあります。`facts.mjs`、`check.mjs`、`slop.mjs`、`repro.mjs` の `--redact` は、テキストと JSON レポート内のメール、リンク、電話番号、一般的なトークン形式を伏せます。 npm バイナリでも同じコマンドを使えます。`format.mjs` は `--json`、`--redact`、`--fail` でタイポグラフィを検査し、[references/formatting.md](skills/not-just-x/references/formatting.md) がメディアごとのフォント、サイズ、行間、余白の指針を示します。`alt.mjs` は HTML・SVG・Markdown の代替テキストを `--json`、`--redact`、`--fail` で検査し、[references/mediums/ux/alt-text.md](skills/not-just-x/references/mediums/ux/alt-text.md) に指針があります。`register.mjs` は英語とインドネシア語で、下書きと編集版を `--json` と `--fail` で比較し、失われたカジュアルな表現や追加された硬い表現を確認します。指針は [references/language/register.md](skills/not-just-x/references/language/register.md) にあります。`seo.mjs` は HTML のタイトル、メタディスクリプション、H1 を `--json`、`--redact`、`--fail` で検査し、指針は [references/mediums/product/seo.md](skills/not-just-x/references/mediums/product/seo.md) にあります。`slides.mjs` は Markdown のスライドデッキを `--json`、`--redact`、`--fail` で検査し、詰め込みすぎたスライド、長すぎるまたは欠けたタイトル、長い行、バズワード、全大文字、絵文字の箇条書き、定型の締め、プレースホルダーの主張を確認します。指針は [references/mediums/formal/slides.md](skills/not-just-x/references/mediums/formal/slides.md) にあります。
 
@@ -370,7 +370,7 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 
 ## コミュニティとフィードバック
 
-メンテナーは各プラットフォーム、特に X と Threads の批判や提案を読み、役立つものをテスト、ルール、ドキュメントに反映します。2026 年 12 月 30 日のフィードバック要約とフォローアップ計画は [docs/COMMUNITY.md](docs/COMMUNITY.md) にあります。誤検出の報告、ルールの提案、ライセンスが明確なデータは [issues](https://github.com/farrashaykar/not-just-x/issues) で歓迎します。
+メンテナーは各プラットフォーム、特に X と Threads の批判や提案を読み、役立つものをテスト、ルール、ドキュメントに反映します。2026 年 12 月 30 日のフィードバック要約とフォローアップ計画は [docs/COMMUNITY.md](docs/COMMUNITY.md) にあります。誤検出の報告、ルールの提案、ライセンスが明確なデータは [issues](https://github.com/adramelech-labs/not-just-x/issues) で歓迎します。
 
 **スポンサー:** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) は、ライセンスが明確なデータ収集、GPU での検出ツール実行、ネイティブによる言語レビューを支えます。スポンサーのボタンはリポジトリ上部にも表示されます。
 

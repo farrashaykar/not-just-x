@@ -11,7 +11,7 @@ test("GitHub repository metadata names the supported languages and stays within 
   assert.match(meta.description, /Japanese/);
   assert.match(meta.description, /Korean/);
   assert.match(meta.description, /French/);
-  assert.equal(meta.homepage, "https://farrashaykar.github.io/not-just-x/");
+  assert.equal(meta.homepage, "https://adramelech-labs.github.io/not-just-x/");
   assert.ok(meta.description.length <= 350, `description is ${meta.description.length} chars`);
   assert.ok(Array.isArray(meta.topics) && meta.topics.length <= 20);
   for (const t of ["indonesian", "chinese", "mandarin", "japanese", "korean", "french", "anti-slop", "humanizer", "code-quality"]) assert.ok(meta.topics.includes(t), `topic ${t}`);

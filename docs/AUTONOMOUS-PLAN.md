@@ -51,7 +51,7 @@ Recorded 31 December 2026 after 0.31.0 and `ce405b0`:
 | Shareable texts | 1,794 human / 1,592 machine English; 2,577 / 232 Indonesian; 320 / 288 Mandarin; 100 / 68 each Japanese, Korean and French; 300 UI strings per language from Hoppscotch, Jitsi Meet and Zulip |
 | Tests | 372 unit tests, 93 behaviour cases, 10 prompt-injection cases, 37 hashed data files and 7,107 text rows |
 | Coverage floors | CI enforces 85% lines, 70% branches, 80% functions; suite is at about 92.6% lines, 82.2% branches, 89.7% functions |
-| Distribution | npm `not-just-x@0.31.0` with OIDC provenance; live playground at https://farrashaykar.github.io/not-just-x/; Claude Code and OpenCode install paths |
+| Distribution | npm `not-just-x@0.31.0` with OIDC provenance; live playground at https://adramelech-labs.github.io/not-just-x/; Claude Code and OpenCode install paths |
 | Known open gaps | Written casual Indonesian from 2016 to 2026; human Indonesian career texts; UI strings from more products; wider beta corpora and native review; Indonesian detector hand check; macOS push CI; model runs for newer behaviour cases |
 
 ## Big targets

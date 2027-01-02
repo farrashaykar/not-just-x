@@ -53,7 +53,7 @@ test("latestVersion reads the release tag and falls back to VERSION", async () =
   const original = globalThis.fetch;
   try {
     globalThis.fetch = async (url) => {
-      assert.match(String(url), /api\.github\.com\/repos\/farrashaykar\/not-just-x\/releases\/latest/);
+      assert.match(String(url), /api\.github\.com\/repos\/adramelech-labs\/not-just-x\/releases\/latest/);
       return { ok: true, status: 200, text: async () => JSON.stringify({ tag_name: "v9.9.9" }) };
     };
     assert.deepEqual(await latestVersion(), { version: "9.9.9", tag: "v9.9.9" });
@@ -73,7 +73,7 @@ test("latestVersion reads the release tag and falls back to VERSION", async () =
 test("download extracts a release tarball and rejects one without the skill folder", async () => {
   const original = globalThis.fetch, stage = mkdtempSync(join(tmpdir(), "njx-release-"));
   try {
-    const top = "farrashaykar-not-just-x-abc123";
+    const top = "adramelech-labs-not-just-x-abc123";
     mkdirSync(join(stage, top, "skills", "not-just-x", "scripts"), { recursive: true });
     writeFileSync(join(stage, top, "skills", "not-just-x", "VERSION"), "9.9.9\n");
     writeFileSync(join(stage, top, "skills", "not-just-x", "scripts", "x.mjs"), "export {};\n");
@@ -81,7 +81,7 @@ test("download extracts a release tarball and rejects one without the skill fold
     execFileSync("tar", ["-czf", archive, "-C", stage, top]);
     const bytes = readFileSync(archive);
     globalThis.fetch = async (url) => {
-      assert.match(String(url), /codeload\.github\.com\/farrashaykar\/not-just-x\/tar\.gz\/refs\/tags\/v9\.9\.9$/);
+      assert.match(String(url), /codeload\.github\.com\/adramelech-labs\/not-just-x\/tar\.gz\/refs\/tags\/v9\.9\.9$/);
       return { ok: true, status: 200, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) };
     };
     const { tmp, skill } = await download("v9.9.9");
@@ -115,13 +115,13 @@ test("gitRoot only accepts a clone whose origin is this repository", () => {
     assert.equal(gitRoot(dir), null);
     git("remote", "add", "origin", "https://github.com/other/not-just-x.git");
     assert.equal(gitRoot(dir), null);
-    git("remote", "set-url", "origin", "https://github.com/farrashaykar/not-just-x.git");
+    git("remote", "set-url", "origin", "https://github.com/adramelech-labs/not-just-x.git");
     assert.equal(realpathSync.native(gitRoot(dir)).replaceAll("\\", "/").toLowerCase(), realpathSync.native(dir).replaceAll("\\", "/").toLowerCase());
-    git("remote", "set-url", "origin", "https://evil.example/farrashaykar/not-just-x.git");
+    git("remote", "set-url", "origin", "https://evil.example/adramelech-labs/not-just-x.git");
     assert.equal(gitRoot(dir), null);
-    git("remote", "set-url", "origin", "git@evil.example:farrashaykar/not-just-x.git");
+    git("remote", "set-url", "origin", "git@evil.example:adramelech-labs/not-just-x.git");
     assert.equal(gitRoot(dir), null);
-    git("remote", "set-url", "origin", "git@github.com:farrashaykar/not-just-x.git");
+    git("remote", "set-url", "origin", "git@github.com:adramelech-labs/not-just-x.git");
     assert.notEqual(gitRoot(dir), null);
     assert.equal(gitRoot(join(dir, "missing-folder")), null);
   } finally {
